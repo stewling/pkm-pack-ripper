@@ -27,9 +27,12 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
           <span className="summary-eyebrow">
             <Sparkles size={13} />
             {pack.setName.toUpperCase()}
-            {pack.setId !== 'stewling' ? ` (${pack.seriesName.toUpperCase()})` : ''} • OPENED
+            {pack.setId !== 'stewling' ? ` (${pack.seriesName.toUpperCase()})` : ''}
+            {pack.packFormatBadge ? ` • ${pack.packFormatBadge.toUpperCase()}` : ' • OPENED'}
           </span>
-          <h2>Pack Pull Summary</h2>
+          <h2>
+            {pack.specialEventLabel ? `🔥 ${pack.specialEventLabel}` : 'Pack Pull Summary'}
+          </h2>
         </div>
 
         <div className="summary-stats">

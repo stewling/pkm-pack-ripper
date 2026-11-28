@@ -1,0 +1,177 @@
+[
+  {
+    "id": "cel25c-01",
+    "localId": "8/82",
+    "name": "Dark Gyarados",
+    "imageUrl": "/assets-cache/classic-cel25/01.jpg",
+    "marketPriceUsd": 4.6
+  },
+  {
+    "id": "cel25c-02",
+    "localId": "2/102",
+    "name": "Blastoise",
+    "imageUrl": "/assets-cache/classic-cel25/02.jpg",
+    "marketPriceUsd": 14.46
+  },
+  {
+    "id": "cel25c-03",
+    "localId": "4/102",
+    "name": "Charizard",
+    "imageUrl": "/assets-cache/classic-cel25/03.jpg",
+    "marketPriceUsd": 108.98
+  },
+  {
+    "id": "cel25c-04",
+    "localId": "15/102",
+    "name": "Venusaur",
+    "imageUrl": "/assets-cache/classic-cel25/04.jpg",
+    "marketPriceUsd": 10.61
+  },
+  {
+    "id": "cel25c-05",
+    "localId": "73/102",
+    "name": "Imposter Professor Oak",
+    "imageUrl": "/assets-cache/classic-cel25/05.jpg",
+    "marketPriceUsd": 0.36
+  },
+  {
+    "id": "cel25c-06",
+    "localId": "15/82",
+    "name": "Here Comes Team Rocket!",
+    "imageUrl": "/assets-cache/classic-cel25/06.jpg",
+    "marketPriceUsd": 0.79
+  },
+  {
+    "id": "cel25c-07",
+    "localId": "15/132",
+    "name": "Rocket's Zapdos",
+    "imageUrl": "/assets-cache/classic-cel25/07.jpg",
+    "marketPriceUsd": 2.83
+  },
+  {
+    "id": "cel25c-08",
+    "localId": "24/53",
+    "name": "______'s Pikachu",
+    "imageUrl": "/assets-cache/classic-cel25/08.jpg",
+    "marketPriceUsd": 26.41
+  },
+  {
+    "id": "cel25c-09",
+    "localId": "20/111",
+    "name": "Cleffa",
+    "imageUrl": "/assets-cache/classic-cel25/09.jpg",
+    "marketPriceUsd": 2.22
+  },
+  {
+    "id": "cel25c-10",
+    "localId": "66/64",
+    "name": "Shining Magikarp",
+    "imageUrl": "/assets-cache/classic-cel25/10.jpg",
+    "marketPriceUsd": 25.42
+  },
+  {
+    "id": "cel25c-11",
+    "localId": "9/95",
+    "name": "Team Magma's Groudon",
+    "imageUrl": "/assets-cache/classic-cel25/11.jpg",
+    "marketPriceUsd": 1.44
+  },
+  {
+    "id": "cel25c-12",
+    "localId": "86/109",
+    "name": "Rocket's Admin.",
+    "imageUrl": "/assets-cache/classic-cel25/12.jpg",
+    "marketPriceUsd": 0.46
+  },
+  {
+    "id": "cel25c-13",
+    "localId": "88/92",
+    "name": "Mew ex",
+    "imageUrl": "/assets-cache/classic-cel25/13.jpg",
+    "marketPriceUsd": 12.17
+  },
+  {
+    "id": "cel25c-14",
+    "localId": "93/101",
+    "name": "Gardevoir ex (Delta Species)",
+    "imageUrl": "/assets-cache/classic-cel25/14.jpg",
+    "marketPriceUsd": 9.05
+  },
+  {
+    "id": "cel25c-15",
+    "localId": "17/17",
+    "name": "Umbreon Star",
+    "imageUrl": "/assets-cache/classic-cel25/15.jpg",
+    "marketPriceUsd": 65.41
+  },
+  {
+    "id": "cel25c-16",
+    "localId": "15/106",
+    "name": "Claydol",
+    "imageUrl": "/assets-cache/classic-cel25/16.jpg",
+    "marketPriceUsd": 0.43
+  },
+  {
+    "id": "cel25c-17",
+    "localId": "109/111",
+    "name": "Luxray GL LV.X",
+    "imageUrl": "/assets-cache/classic-cel25/17.jpg",
+    "marketPriceUsd": 4.13
+  },
+  {
+    "id": "cel25c-18",
+    "localId": "145/147",
+    "name": "Garchomp C LV.X",
+    "imageUrl": "/assets-cache/classic-cel25/18.jpg",
+    "marketPriceUsd": 4.11
+  },
+  {
+    "id": "cel25c-19",
+    "localId": "107/123",
+    "name": "Donphan (Prime)",
+    "imageUrl": "/assets-cache/classic-cel25/19.jpg",
+    "marketPriceUsd": 1.3
+  },
+  {
+    "id": "cel25c-20",
+    "localId": "113/114",
+    "name": "Reshiram",
+    "imageUrl": "/assets-cache/classic-cel25/20.jpg",
+    "marketPriceUsd": 12.81
+  },
+  {
+    "id": "cel25c-21",
+    "localId": "114/114",
+    "name": "Zekrom",
+    "imageUrl": "/assets-cache/classic-cel25/21.jpg",
+    "marketPriceUsd": 15.31
+  },
+  {
+    "id": "cel25c-22",
+    "localId": "54/99",
+    "name": "Mewtwo EX",
+    "imageUrl": "/assets-cache/classic-cel25/22.jpg",
+    "marketPriceUsd": 12.83
+  },
+  {
+    "id": "cel25c-23",
+    "localId": "97/146",
+    "name": "Xerneas EX",
+    "imageUrl": "/assets-cache/classic-cel25/23.jpg",
+    "marketPriceUsd": 4.94
+  },
+  {
+    "id": "cel25c-24",
+    "localId": "76/108",
+    "name": "M Rayquaza EX",
+    "imageUrl": "/assets-cache/classic-cel25/24.jpg",
+    "marketPriceUsd": 23.1
+  },
+  {
+    "id": "cel25c-25",
+    "localId": "60/145",
+    "name": "Tapu Lele GX",
+    "imageUrl": "/assets-cache/classic-cel25/25.jpg",
+    "marketPriceUsd": 4.53
+  }
+]

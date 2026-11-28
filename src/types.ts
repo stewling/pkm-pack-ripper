@@ -59,6 +59,10 @@ export interface GeneratedPack {
   bestPull: PackCard
   hasBigHit: boolean
   poolStats: PoolStats
+  /** Authentic set/era pack format label (e.g. "5-Card All-Foil • 100% Pikachu Rare") */
+  packFormatBadge?: string
+  /** Special pack event callout (e.g. "KANTO STARTER DEMI-GOD PACK!" or "EEVEELUTION GOD PACK!") */
+  specialEventLabel?: string
 }
 
 export interface SavedBinderEntry {

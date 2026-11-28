@@ -3,6 +3,7 @@ import { FastForward, Sparkles } from 'lucide-react'
 import type { GeneratedPack } from '../types'
 import { PokemonCardBack } from './PokemonCardView'
 import { soundEngine } from '../lib/sound'
+import { getPackRuleProfile } from '../lib/packRules'
 
 interface PackTrickStageProps {
   pack: GeneratedPack
@@ -48,38 +49,44 @@ export const PackTrickStage: React.FC<PackTrickStageProps> = ({
   }, [pack.id, onComplete])
 
   const moveCount = pack.trickMoveCount
-  const is30thPack = pack.setId === '30th'
+  const rule = getPackRuleProfile(pack.setId, pack.seriesId, pack.trickMode)
+  const totalCards = pack.revealOrder.length
   const phaseCopy: Record<TrickPhase, { step: string; title: string; detail: string }> = {
     emerge: {
       step: 'STEP 1 OF 3',
-      title: is30thPack ? 'Sliding 5 All-Foil Cards Out Face-Down' : 'Sliding Cards Out Face-Down',
-      detail: is30thPack
-        ? 'Every card in 30th Celebration is foil — keeping your Pikachu Rare & hits hidden!'
-        : 'Keeping the rare hits hidden at the back of the stack…',
+      title: rule.isAllFoil
+        ? `Sliding ${totalCards} All-Foil Cards Out Face-Down`
+        : `Sliding ${totalCards} Cards Out Face-Down`,
+      detail: rule.summaryLine,
     },
     'toss-code': {
       step: 'STEP 2 OF 3',
-      title: 'Setting Aside the TCG Live Code Card',
-      detail: 'Removing the code card so nothing gets spoiled!',
+      title: rule.hasCodeCard
+        ? 'Setting Aside the TCG Live Code Card'
+        : 'Vintage Pack — No Code Card to Remove',
+      detail: rule.hasCodeCard
+        ? 'Removing the code card so nothing gets spoiled!'
+        : 'Authentic pre-Black & White era collation straight to the cards!',
     },
     'move-back': {
       step: 'STEP 3 OF 3',
-      title:
-        moveCount === 1
-          ? 'Pack Trick: 1 From the Back → Front!'
-          : 'Pack Trick: 4 From the Back → Front!',
-      detail: is30thPack
-        ? 'Saving your Guaranteed Holo Pikachu Rare, Classic Collection / IR slot & final hit for last!'
-        : moveCount === 1
-          ? 'Moving the Basic Energy to the front so Reverse Holos & Hits land last.'
-          : 'Classic SwSh trick! Moving Energy + 3 Uncommons to the front so Hits land last.',
+      title: `Pack Trick: ${moveCount} From the Back → Front!`,
+      detail: rule.isAllFoil
+        ? `Keeping your ${pack.setName} bonus & final foil hits hidden until last!`
+        : rule.hasBasicEnergy
+          ? moveCount === 1
+            ? 'Moving the Basic Energy to the front so Reverse Holos & Hits land last.'
+            : `Moving Basic Energy & Uncommons to the front (${moveCount}-Back trick) so Hits land last.`
+          : `Authentic ${totalCards}-card era trick (${moveCount}-Back) — moving Uncommons to the front so your Rare/Hit lands last!`,
     },
     ready: {
       step: 'PACK TRICK COMPLETE',
       title: 'Hits Locked at the Back — Time to Rip!',
-      detail: is30thPack
-        ? '5 all-foil anniversary cards ready — including your guaranteed Holo Pikachu Rare!'
-        : 'Starting with Basic Energy and building up to your final hits…',
+      detail: rule.isAllFoil
+        ? `${totalCards} all-foil ${pack.setName} cards ready to reveal!`
+        : rule.hasBasicEnergy
+          ? `${totalCards} cards ready — starting with Basic Energy and building up to your final hits…`
+          : `${totalCards} authentic era cards ready — building straight up to your final hits…`,
     },
   }
 
@@ -140,7 +147,7 @@ export const PackTrickStage: React.FC<PackTrickStageProps> = ({
               </div>
             ))}
             <div className="trick-move-callout">
-              {moveCount === 1 ? '+1 → FRONT' : '+4 → FRONT'}
+              +{moveCount} → FRONT
             </div>
           </div>
         </div>

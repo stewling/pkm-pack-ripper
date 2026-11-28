@@ -505,6 +505,7 @@ export const App: React.FC = () => {
       {showFormula && (
         <FormulaModal
           trickMode={trickMode}
+          selectedSet={selectedSet}
           poolStats={poolStats}
           onChangeMode={handleChangeTrickMode}
           onClose={() => setShowFormula(false)}

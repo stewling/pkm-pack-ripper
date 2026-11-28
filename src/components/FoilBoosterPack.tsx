@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 import { soundEngine } from '../lib/sound'
+import { getPackRuleProfile } from '../lib/packRules'
 import type { BoosterSetOption } from '../lib/seriesCatalog'
 import type { PackTrickMode } from '../types'
 
@@ -543,7 +544,11 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           </div>
         ) : (
           <div className="pack-status-pill">
-            Drag or swipe across the highlighted tear line to rip open your {setOption.name} pack
+            <span>
+              {getPackRuleProfile(setOption.id, setOption.seriesId, trickMode).shortBadge}
+            </span>
+            <span style={{ opacity: 0.45, margin: '0 8px' }}>•</span>
+            <span>Drag or swipe across the highlighted tear line to rip open</span>
           </div>
         )}
       </div>

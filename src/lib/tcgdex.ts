@@ -19,6 +19,7 @@ import {
   type BoosterSetOption,
   type SeriesId,
 } from './seriesCatalog'
+import { getPackRuleProfile, isTrainerGallerySet } from './packRules'
 
 const API_BASE = 'https://api.tcgdex.net/v2/en'
 
@@ -153,6 +154,7 @@ let cachedPools: CardPools | null = null
 let loadingPromise: Promise<CardPools> | null = null
 let cached30thPools: ThirtyAnniversaryPools | null = null
 let loading30thPromise: Promise<ThirtyAnniversaryPools> | null = null
+let cachedCel25Classic: BriefCard[] | null = null
 let cachedCatalog: BoosterCatalogSnapshot | null = null
 let catalogLoadingPromise: Promise<BoosterCatalogSnapshot> | null = null
 const directSetCardCache = new Map<string, BriefCard[]>()
@@ -162,6 +164,7 @@ export function clearBoosterCaches() {
   loadingPromise = null
   cached30thPools = null
   loading30thPromise = null
+  cachedCel25Classic = null
   cachedCatalog = null
   catalogLoadingPromise = null
   directSetCardCache.clear()
@@ -564,11 +567,36 @@ async function fetchDirectSetCards(setId: string): Promise<BriefCard[]> {
   }
 }
 
+interface ScopedSetPools extends CardPools {
+  allInSet: BriefCard[]
+  rawRare: BriefCard[]
+  rawHoloRare: BriefCard[]
+  rawDoubleRare: BriefCard[]
+  rawSpecialBonus: BriefCard[]
+  rawIllustrationRare: BriefCard[]
+  rawUltraRare: BriefCard[]
+  rawChaseRare: BriefCard[]
+  bonusSubsetCards: BriefCard[]
+}
+
 async function buildSetScopedPools(
   allPools: CardPools,
   setOption: BoosterSetOption,
-): Promise<CardPools> {
-  if (setOption.id === 'stewling') return allPools
+): Promise<ScopedSetPools> {
+  if (setOption.id === 'stewling') {
+    return {
+      ...allPools,
+      allInSet: allPools.common,
+      rawRare: allPools.rare,
+      rawHoloRare: allPools.holoRare,
+      rawDoubleRare: allPools.doubleRare,
+      rawSpecialBonus: allPools.specialBonus,
+      rawIllustrationRare: allPools.illustrationRare,
+      rawUltraRare: allPools.ultraRare,
+      rawChaseRare: allPools.chaseRare,
+      bonusSubsetCards: [],
+    }
+  }
 
   const primaryId = setOption.id
   const bonusSetIds = new Set<string>(setOption.bonusSubsetIds ?? [])
@@ -583,12 +611,21 @@ async function buildSetScopedPools(
   let common = inPrimary(allPools.common)
   let uncommon = inPrimary(allPools.uncommon)
   let rare = inPrimary(allPools.rare)
-  let holoRaw = inPrimary(allPools.holoRare)
-  let doubleRaw = inPrimaryOrBonus(allPools.doubleRare)
-  let bonusRaw = inPrimaryOrBonus(allPools.specialBonus)
-  let irRaw = inPrimaryOrBonus(allPools.illustrationRare)
-  let urRaw = inPrimaryOrBonus(allPools.ultraRare)
-  let chaseRaw = inPrimaryOrBonus(allPools.chaseRare)
+  const holoRaw = inPrimary(allPools.holoRare)
+  const doubleRaw = inPrimaryOrBonus(allPools.doubleRare)
+  const bonusRaw = inPrimaryOrBonus(allPools.specialBonus)
+  const irRaw = inPrimaryOrBonus(allPools.illustrationRare)
+  const urRaw = inPrimaryOrBonus(allPools.ultraRare)
+  const chaseRaw = inPrimaryOrBonus(allPools.chaseRare)
+
+  // Always fetch direct subset cards for sets with bonus subsets (e.g. sma Hidden Fates Shiny Vault)
+  const bonusSubsetCards: BriefCard[] = []
+  for (const bId of bonusSetIds) {
+    const subCards = await fetchDirectSetCards(bId)
+    for (const c of subCards) {
+      if (!ENERGY_NAME_REGEX.test(c.name || '')) bonusSubsetCards.push(c)
+    }
+  }
 
   // Collect all cards belonging to this set from the rarity pools
   const allInSetMap = new Map<string, BriefCard>()
@@ -602,22 +639,28 @@ async function buildSetScopedPools(
     irRaw,
     urRaw,
     chaseRaw,
+    bonusSubsetCards,
   ]) {
     for (const c of arr) allInSetMap.set(c.id, c)
   }
 
-  // If a special/brand-new set has fewer than 10 cards in rarity queries (e.g. Celebrations / Detective Pikachu),
-  // fetch the exact set's card list directly from /sets/{setId} (excluding Energy cards) so every game card is strictly from this set!
-  if (allInSetMap.size < 10) {
+  // Always ensure special mini-sets & RC/SL sets have their complete direct card list
+  const needsDirectScan =
+    allInSetMap.size < 10 ||
+    primaryId === 'cel25' ||
+    primaryId === 'det1' ||
+    primaryId === 'dv1' ||
+    primaryId === 'dc1' ||
+    primaryId === 'g1' ||
+    primaryId === 'bw11' ||
+    primaryId === 'col1' ||
+    primaryId === 'neo3' ||
+    primaryId === 'neo4'
+
+  if (needsDirectScan) {
     const directCards = await fetchDirectSetCards(primaryId)
     for (const c of directCards) {
       if (!ENERGY_NAME_REGEX.test(c.name || '')) allInSetMap.set(c.id, c)
-    }
-    for (const bId of bonusSetIds) {
-      const subCards = await fetchDirectSetCards(bId)
-      for (const c of subCards) {
-        if (!ENERGY_NAME_REGEX.test(c.name || '')) allInSetMap.set(c.id, c)
-      }
     }
   }
 
@@ -642,6 +685,7 @@ async function buildSetScopedPools(
                 ? irRaw
                 : allInSet
 
+  const rawRare = [...rare]
   const holoRare = holoRaw.length > 0 ? holoRaw : rare.length > 0 ? rare : anyRareInSet
   const ultraRare = urRaw.length > 0 ? urRaw : chaseRaw.length > 0 ? chaseRaw : holoRare
   const doubleRare = doubleRaw.length > 0 ? doubleRaw : ultraRare
@@ -677,6 +721,15 @@ async function buildSetScopedPools(
     chaseRare,
     basicEnergy,
     stats: allPools.stats,
+    allInSet,
+    rawRare,
+    rawHoloRare: holoRaw,
+    rawDoubleRare: doubleRaw,
+    rawSpecialBonus: bonusRaw,
+    rawIllustrationRare: irRaw,
+    rawUltraRare: urRaw,
+    rawChaseRare: chaseRaw,
+    bonusSubsetCards,
   }
 }
 
@@ -851,6 +904,14 @@ interface SlotPlan {
   hitTier: HitTier
   isReverseHolo: boolean
   fallbackRarity: string
+  /** Optional explicit display label override (e.g. Poké Ball Holo, Firework Reverse Holo, Classic Collection) */
+  overrideDisplayRarity?: string
+}
+
+interface BuiltPackSlots {
+  rawSlots: SlotPlan[]
+  trickMoveCount: number
+  specialEventLabel?: string
 }
 
 interface Classic30thManifestEntry {
@@ -1160,9 +1221,1343 @@ function classifyFinishAndTier(
     return { finish: 'holo', hitTier: 2, displayRarity: rarity }
   }
   if (r === 'rare') {
-    return { finish: 'holo', hitTier: 1, displayRarity: rarity }
+    return { finish: defaultFinish, hitTier: defaultTier, displayRarity: rarity }
   }
   return { finish: defaultFinish, hitTier: defaultTier, displayRarity: rarity }
+}
+
+async function fetchClassicCel25Cards(): Promise<BriefCard[]> {
+  if (cachedCel25Classic) return cachedCel25Classic
+  try {
+    const res = await fetch('/assets-cache/classic-cel25/manifest.json')
+    if (res.ok) {
+      const entries = (await res.json()) as Classic30thManifestEntry[]
+      if (Array.isArray(entries) && entries.length > 0) {
+        cachedCel25Classic = entries.map((e) => ({
+          id: e.id,
+          localId: e.localId,
+          name: e.name,
+          directImageUrl: e.imageUrl,
+          fallbackMarketPriceUsd: e.marketPriceUsd,
+          fallbackSetName: 'Celebrations: Classic Collection',
+          fallbackSetId: 'cel25c',
+        }))
+        return cachedCel25Classic
+      }
+    }
+  } catch {
+    // Fallback handled gracefully below
+  }
+  cachedCel25Classic = []
+  return cachedCel25Classic
+}
+
+function makeFallbackArrays(pools: ScopedSetPools): BriefCard[][] {
+  return [
+    pools.common,
+    pools.uncommon,
+    pools.rare,
+    pools.holoRare,
+    pools.doubleRare,
+    pools.ultraRare,
+    pools.illustrationRare,
+    pools.chaseRare,
+    pools.allInSet,
+  ]
+}
+
+/** 1. Celebrations 25th Anniversary (cel25): 4-Card All-Foil Pack with 37% Classic Collection */
+async function buildCel25CelebrationsSlots(pools: ScopedSetPools): Promise<BuiltPackSlots> {
+  const classicCards = await fetchClassicCel25Cards()
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const mainHolos = [...pools.rawRare, ...pools.rawHoloRare].filter((c) => Boolean(c.image))
+  const mainPool = mainHolos.length > 0 ? mainHolos : pools.allInSet
+  const vCards = pools.rawDoubleRare.filter((c) => !/vmax/i.test(c.name))
+  const vmaxOrUr = [
+    ...pools.rawDoubleRare.filter((c) => /vmax/i.test(c.name)),
+    ...pools.rawUltraRare,
+  ]
+  const secretMew = pools.rawChaseRare
+
+  // Pick Card 4 (Main Final Hit) and Card 3 (Classic Collection) first so main holos never block names
+  const finalRoll = Math.random()
+  let card4: SlotPlan
+  if (finalRoll < 0.015 && secretMew.length > 0) {
+    card4 = {
+      brief: pickRandomUnique(secretMew, used, usedNames, fallback),
+      slotLabel: 'Secret Gold Mew Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+    }
+  } else if (finalRoll < 0.07 && vmaxOrUr.length > 0) {
+    card4 = {
+      brief: pickRandomUnique(vmaxOrUr, used, usedNames, fallback),
+      slotLabel: 'Celebrations VMAX / Full Art!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (finalRoll < 0.25 && vCards.length > 0) {
+    card4 = {
+      brief: pickRandomUnique(vCards, used, usedNames, fallback),
+      slotLabel: 'Celebrations Pokémon V Hit!',
+      finish: 'double-rare',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare V',
+    }
+  } else {
+    card4 = {
+      brief: pickRandomUnique(mainPool, used, usedNames, fallback),
+      slotLabel: 'Celebrations Foil Holo',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+      overrideDisplayRarity: 'Celebrations Holo',
+    }
+  }
+
+  // Card 3: 37% Classic Collection subset
+  const ccRoll = Math.random()
+  const card3: SlotPlan =
+    ccRoll < 0.37 && classicCards.length > 0
+      ? {
+          brief: pickRandomUnique(classicCards, used, usedNames, fallback),
+          slotLabel: 'Classic Collection Hit!',
+          finish: 'hyper-rare',
+          hitTier: 4,
+          isReverseHolo: false,
+          fallbackRarity: 'Classic Collection',
+          overrideDisplayRarity: 'Classic Collection',
+        }
+      : {
+          brief: pickRandomUnique(mainPool, used, usedNames, fallback),
+          slotLabel: 'Celebrations Foil #3',
+          finish: 'holo',
+          hitTier: 2,
+          isReverseHolo: false,
+          fallbackRarity: 'Holo Rare',
+          overrideDisplayRarity: 'Celebrations Holo',
+        }
+
+  const card1: SlotPlan = {
+    brief: pickRandomUnique(mainPool, used, usedNames, fallback),
+    slotLabel: 'Celebrations Foil #1',
+    finish: 'holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Holo Rare',
+    overrideDisplayRarity: 'Celebrations Holo',
+  }
+  const card2: SlotPlan = {
+    brief: pickRandomUnique(mainPool, used, usedNames, fallback),
+    slotLabel: 'Celebrations Foil #2',
+    finish: 'holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Holo Rare',
+    overrideDisplayRarity: 'Celebrations Holo',
+  }
+
+  // 1-from-back reveals: [card1, card2, card3 (Classic Collection slot), card4 (Main Hit)]
+  return { rawSlots: [card2, card3, card4, card1], trickMoveCount: 1 }
+}
+
+/** 2. Detective Pikachu (det1): 4-Card All-Foil Mini Pack */
+function buildDet1DetectivePikachuSlots(pools: ScopedSetPools): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const urRoll = Math.random()
+  const card4: SlotPlan =
+    urRoll < 0.25 && pools.rawUltraRare.length > 0
+      ? {
+          brief: pickRandomUnique(pools.rawUltraRare, used, usedNames, fallback),
+          slotLabel: 'Detective Pikachu Ultra Rare!',
+          finish: 'ultra-rare',
+          hitTier: 3,
+          isReverseHolo: false,
+          fallbackRarity: 'Ultra Rare',
+        }
+      : {
+          brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.allInSet, used, usedNames, fallback),
+          slotLabel: 'Detective Pikachu Holo Rare',
+          finish: 'holo',
+          hitTier: 2,
+          isReverseHolo: false,
+          fallbackRarity: 'Holo Rare',
+          overrideDisplayRarity: 'Detective Pikachu Holo Rare',
+        }
+
+  const basePool = pools.common.length > 0 ? pools.common : pools.allInSet
+  const c1: SlotPlan = {
+    brief: pickRandomUnique(basePool, used, usedNames, fallback),
+    slotLabel: 'Detective Pikachu Foil #1',
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+    overrideDisplayRarity: 'Detective Pikachu Foil',
+  }
+  const c2: SlotPlan = {
+    brief: pickRandomUnique(basePool, used, usedNames, fallback),
+    slotLabel: 'Detective Pikachu Foil #2',
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+    overrideDisplayRarity: 'Detective Pikachu Foil',
+  }
+  const c3: SlotPlan = {
+    brief: pickRandomUnique(basePool, used, usedNames, fallback),
+    slotLabel: 'Detective Pikachu Foil #3',
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+    overrideDisplayRarity: 'Detective Pikachu Foil',
+  }
+
+  return { rawSlots: [c2, c3, card4, c1], trickMoveCount: 1 }
+}
+
+/** 3. Dragon Vault (dv1): 5-Card All-Foil Mini Pack */
+function buildDv1DragonVaultSlots(pools: ScopedSetPools): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+  const secretKyurem = pools.allInSet.filter((c) => c.localId === '21' || /kyurem/i.test(c.name))
+  const regulars = pools.allInSet.filter((c) => c.localId !== '21')
+  const mainPool = regulars.length > 0 ? regulars : pools.allInSet
+
+  const card5: SlotPlan =
+    Math.random() < 0.1 && secretKyurem.length > 0
+      ? {
+          brief: pickRandomUnique(secretKyurem, used, usedNames, fallback),
+          slotLabel: 'Secret Rare Kyurem Hit!',
+          finish: 'hyper-rare',
+          hitTier: 4,
+          isReverseHolo: false,
+          fallbackRarity: 'Secret Rare',
+          overrideDisplayRarity: 'Secret Rare (Dragon Vault)',
+        }
+      : {
+          brief: pickRandomUnique(mainPool, used, usedNames, fallback),
+          slotLabel: 'Dragon Vault Holo Rare',
+          finish: 'holo',
+          hitTier: 2,
+          isReverseHolo: false,
+          fallbackRarity: 'Holo Rare',
+          overrideDisplayRarity: 'Dragon Vault Holo Rare',
+        }
+
+  const foils: SlotPlan[] = Array.from({ length: 4 }, (_, i) => ({
+    brief: pickRandomUnique(mainPool, used, usedNames, fallback),
+    slotLabel: `Dragon Vault Foil #${i + 1}`,
+    finish: 'holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Holo Rare',
+    overrideDisplayRarity: 'Dragon Vault Foil',
+  }))
+
+  return { rawSlots: [foils[1], foils[2], foils[3], card5, foils[0]], trickMoveCount: 1 }
+}
+
+/** 4. Double Crisis (dc1): 7-Card All-Foil Mini Pack */
+function buildDc1DoubleCrisisSlots(pools: ScopedSetPools): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const card7: SlotPlan =
+    Math.random() < 0.22 && pools.rawUltraRare.length > 0
+      ? {
+          brief: pickRandomUnique(pools.rawUltraRare, used, usedNames, fallback),
+          slotLabel: 'Full Art Team Magma/Aqua EX!',
+          finish: 'ultra-rare',
+          hitTier: 4,
+          isReverseHolo: false,
+          fallbackRarity: 'Ultra Rare',
+        }
+      : {
+          brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.allInSet, used, usedNames, fallback),
+          slotLabel: 'Double Crisis Holo Rare',
+          finish: 'holo',
+          hitTier: 2,
+          isReverseHolo: false,
+          fallbackRarity: 'Holo Rare',
+          overrideDisplayRarity: 'Double Crisis Holo Rare',
+        }
+
+  const uncommons: SlotPlan[] = Array.from({ length: 2 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Double Crisis Foil Uncommon #${i + 1}`,
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+    overrideDisplayRarity: 'Double Crisis Foil',
+  }))
+  const commons: SlotPlan[] = Array.from({ length: 4 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Double Crisis Foil Common #${i + 1}`,
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+    overrideDisplayRarity: 'Double Crisis Foil',
+  }))
+
+  return {
+    rawSlots: [commons[1], commons[2], commons[3], ...uncommons, card7, commons[0]],
+    trickMoveCount: 1,
+  }
+}
+
+/** 5. Generations (g1) & Legendary Treasures (bw11): 10-Card Pack with 2 Dedicated Radiant Collection Slots */
+function buildRadiantCollection10Slots(pools: ScopedSetPools): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const isRc = (c: BriefCard) => /^RC/i.test(c.localId)
+  const rcAll = pools.allInSet.filter(isRc)
+  const rcHits = rcAll.filter(
+    (c) =>
+      /\b(EX|M\s|Full Art|Mew|Charizard|Sylveon|Gardevoir|Flareon|Jirachi|Pikachu|Shaymin|Reshiram|Meloetta)\b/i.test(
+        c.name,
+      ) || pools.rawUltraRare.some((u) => u.id === c.id) || pools.rawHoloRare.some((h) => h.id === c.id),
+  )
+  const rcCommons = rcAll.filter((c) => !rcHits.some((h) => h.id === c.id))
+
+  const mainCommons = pools.common.filter((c) => !isRc(c))
+  const mainUncommons = pools.uncommon.filter((c) => !isRc(c))
+  const mainRares = pools.rawRare.filter((c) => !isRc(c))
+  const mainHolos = pools.rawHoloRare.filter((c) => !isRc(c))
+  const mainHits = [...pools.rawUltraRare, ...pools.rawChaseRare, ...pools.rawDoubleRare].filter(
+    (c) => !isRc(c),
+  )
+
+  // Pick RC slots & Main Rare first so duplicates don't collide
+  const rcSlot2: SlotPlan = {
+    brief: pickRandomUnique(rcHits.length > 0 ? rcHits : rcAll, used, usedNames, fallback),
+    slotLabel: 'Radiant Collection Hit!',
+    finish: 'illustration-rare',
+    hitTier: 3,
+    isReverseHolo: false,
+    fallbackRarity: 'Radiant Collection',
+    overrideDisplayRarity: 'Radiant Collection Rare',
+  }
+  const rcSlot1: SlotPlan = {
+    brief: pickRandomUnique(rcCommons.length > 0 ? rcCommons : rcAll, used, usedNames, fallback),
+    slotLabel: 'Radiant Collection Foil',
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Radiant Collection',
+    overrideDisplayRarity: 'Radiant Collection Foil',
+  }
+
+  const rareRoll = Math.random()
+  let mainRare: SlotPlan
+  if (rareRoll < 0.05 && pools.rawChaseRare.length > 0) {
+    mainRare = {
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: 'Secret / Gold Chase Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+    }
+  } else if (rareRoll < 0.26 && mainHits.length > 0) {
+    mainRare = {
+      brief: pickRandomUnique(mainHits, used, usedNames, fallback),
+      slotLabel: 'Pokémon-EX / Ultra Rare!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (rareRoll < 0.48 && mainHolos.length > 0) {
+    mainRare = {
+      brief: pickRandomUnique(mainHolos, used, usedNames, fallback),
+      slotLabel: 'Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  } else {
+    mainRare = {
+      brief: pickRandomUnique(mainRares.length > 0 ? mainRares : pools.rare, used, usedNames, fallback),
+      slotLabel: 'Rare',
+      finish: 'normal',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Rare',
+    }
+  }
+
+  const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
+    brief: pickRandomUnique(mainCommons.length > 0 ? mainCommons : pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+  const uncommons: SlotPlan[] = Array.from({ length: 2 }, (_, i) => ({
+    brief: pickRandomUnique(mainUncommons.length > 0 ? mainUncommons : pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+
+  // 3-from-back reveals: [uncommon1, uncommon2, common1, common2, common3, common4, common5, rc1, rc2, mainRare]
+  return {
+    rawSlots: [commons[1], commons[2], commons[3], commons[4], rcSlot1, rcSlot2, mainRare, ...uncommons, commons[0]],
+    trickMoveCount: 3,
+  }
+}
+
+/** 6. Wizards of the Coast Vintage (Base, Jungle, Fossil, Base 2, Rocket, Gym, Neo): 11 Cards, NO Reverse Holo, 1-in-3 Holo */
+function buildWotcVintage11Slots(pools: ScopedSetPools, setId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const shiningCards = pools.allInSet.filter((c) => /^Shining\s/i.test(c.name))
+  const rareRoll = Math.random()
+  let rareSlot: SlotPlan
+  if ((setId === 'neo3' || setId === 'neo4') && rareRoll < 0.032 && shiningCards.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(shiningCards, used, usedNames, fallback),
+      slotLabel: 'SHINING POKÉMON SECRET RARE!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+      overrideDisplayRarity: 'Shining Secret Rare',
+    }
+  } else if (rareRoll < 0.333 && pools.rawHoloRare.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawHoloRare, used, usedNames, fallback),
+      slotLabel: 'Vintage Holo Rare!',
+      finish: 'holo',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  } else {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.rare, used, usedNames, fallback),
+      slotLabel: 'Vintage Non-Holo Rare',
+      finish: 'normal',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Rare',
+    }
+  }
+
+  const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+
+  const commons: SlotPlan[] = Array.from({ length: 6 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+
+  const energy: SlotPlan = {
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
+    slotLabel: 'Basic Energy',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Basic Energy',
+  }
+
+  // 3-from-back reveals: [energy, uncommon1, uncommon2, uncommon3, common1..6, rareSlot] -> wait: move 4? No, keep 3-Back: [energy, u1, u2] moved, or put energy first!
+  // Let's put [u1, u2, u3] at back with energy so 4-from-back or 3-from-back puts Energy first and Rare LAST!
+  // With trickMoveCount = 3: moved = [energy, u1, u2], remaining = [u3, c1..6, rareSlot] -> Energy is #1, Rare is #11!
+  return {
+    rawSlots: [uncommons[2], ...commons, rareSlot, energy, uncommons[0], uncommons[1]],
+    trickMoveCount: 3,
+  }
+}
+
+/** 7. Legendary Collection (lc): 11 Cards with 100% Guaranteed Firework Reverse Holo */
+function buildLcFirework11Slots(pools: ScopedSetPools): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const rareSlot: SlotPlan =
+    Math.random() < 0.333 && pools.rawHoloRare.length > 0
+      ? {
+          brief: pickRandomUnique(pools.rawHoloRare, used, usedNames, fallback),
+          slotLabel: 'Vintage Holo Rare!',
+          finish: 'holo',
+          hitTier: 3,
+          isReverseHolo: false,
+          fallbackRarity: 'Holo Rare',
+        }
+      : {
+          brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.rare, used, usedNames, fallback),
+          slotLabel: 'Non-Holo Rare',
+          finish: 'normal',
+          hitTier: 1,
+          isReverseHolo: false,
+          fallbackRarity: 'Rare',
+        }
+
+  const fireworkReverse: SlotPlan = {
+    brief: pickRandomUnique(pools.allInSet, used, usedNames, fallback),
+    slotLabel: 'Firework Reverse Holo!',
+    finish: 'reverse-holo',
+    hitTier: 2,
+    isReverseHolo: true,
+    fallbackRarity: 'Firework Reverse Holo',
+    overrideDisplayRarity: 'Firework Reverse Holo',
+  }
+
+  const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+  const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+  const energy: SlotPlan = {
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
+    slotLabel: 'Basic Energy',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Basic Energy',
+  }
+
+  return {
+    rawSlots: [uncommons[2], ...commons, fireworkReverse, rareSlot, energy, uncommons[0], uncommons[1]],
+    trickMoveCount: 3,
+  }
+}
+
+/** 8. e-Card & EX Series (2002–2007): Authentic 9-Card Booster Pack (0 Energy, 2-Back) */
+function buildExEcard9Slots(pools: ScopedSetPools, seriesId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+  const isEcard = seriesId === 'ecard'
+
+  const goldStarOrSecret = [
+    ...pools.rawChaseRare,
+    ...pools.allInSet.filter((c) => /☆|star/i.test(c.name)),
+  ]
+  const exOrUltra = [
+    ...pools.rawUltraRare,
+    ...pools.allInSet.filter((c) => /\bex\b/i.test(c.name) && !pools.common.some((x) => x.id === c.id)),
+  ]
+
+  const rareRoll = Math.random()
+  let rareSlot: SlotPlan
+  if (rareRoll < (isEcard ? 0.06 : 0.032) && goldStarOrSecret.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(goldStarOrSecret, used, usedNames, fallback),
+      slotLabel: isEcard ? 'Crystal Secret Rare!' : 'GOLD STAR ☆ / SECRET RARE!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+    }
+  } else if (!isEcard && rareRoll < 0.20 && exOrUltra.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(exOrUltra, used, usedNames, fallback),
+      slotLabel: 'Silver-Border Pokémon-ex!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (rareRoll < 0.44 && pools.rawHoloRare.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawHoloRare, used, usedNames, fallback),
+      slotLabel: 'Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  } else {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.rare, used, usedNames, fallback),
+      slotLabel: 'Non-Holo Rare',
+      finish: 'normal',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Rare',
+    }
+  }
+
+  const reverseSlot: SlotPlan = {
+    brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+    slotLabel: isEcard ? 'e-Card Reverse Holo' : 'Stamped EX Reverse Holo',
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: true,
+    fallbackRarity: 'Reverse Holo',
+    overrideDisplayRarity: isEcard ? 'e-Card Reverse Holo' : 'Stamped EX Reverse Holo',
+  }
+
+  const uncommons: SlotPlan[] = Array.from({ length: 2 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+  const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+
+  // 2-from-back reveals: [u1, u2, c1..5, reverseSlot, rareSlot] (9 cards total!)
+  return {
+    rawSlots: [...commons, reverseSlot, rareSlot, ...uncommons],
+    trickMoveCount: 2,
+  }
+}
+
+/** 9. DP, Platinum, HGSS, Call of Legends, BW, XY (2007–2016): Authentic 10-Card Pack (0 Energy, 3-Back) */
+function buildClassic10Slots(pools: ScopedSetPools, setId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const slCards = setId === 'col1' ? pools.allInSet.filter((c) => /^SL/i.test(c.localId)) : []
+  const breakCards = ['xy8', 'xy9', 'xy10', 'xy11'].includes(setId)
+    ? pools.allInSet.filter((c) => /\bBREAK\b/.test(c.name))
+    : []
+
+  // Reverse Holo slot (with authentic SL1-SL11 / BREAK / Shiny bonus chance)
+  const revRoll = Math.random()
+  let reverseSlot: SlotPlan
+  if (setId === 'col1' && revRoll < 0.09 && slCards.length > 0) {
+    reverseSlot = {
+      brief: pickRandomUnique(slCards, used, usedNames, fallback),
+      slotLabel: 'SHINY LEGENDARY (SL) HIT!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Shiny Legendary',
+      overrideDisplayRarity: 'Shiny Legendary (SL)',
+    }
+  } else if (breakCards.length > 0 && revRoll < 0.08) {
+    reverseSlot = {
+      brief: pickRandomUnique(breakCards, used, usedNames, fallback),
+      slotLabel: 'Gold Pokémon BREAK Hit!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare BREAK',
+      overrideDisplayRarity: 'Gold Pokémon BREAK',
+    }
+  } else {
+    reverseSlot = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Reverse Holo',
+      finish: 'reverse-holo',
+      hitTier: 1,
+      isReverseHolo: true,
+      fallbackRarity: 'Reverse Holo',
+    }
+  }
+
+  // Rare slot: authentic ~60% Non-Holo Rare, ~21% Holo Rare, ~15% Ultra/EX/Prime/LV.X, ~4% Secret/LEGEND
+  const rareRoll = Math.random()
+  let rareSlot: SlotPlan
+  if (rareRoll < 0.04 && pools.rawChaseRare.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: 'Secret / Chase Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+    }
+  } else if (rareRoll < 0.19 && (pools.rawUltraRare.length > 0 || pools.rawDoubleRare.length > 0)) {
+    const urPool = pools.rawUltraRare.length > 0 ? pools.rawUltraRare : pools.rawDoubleRare
+    rareSlot = {
+      brief: pickRandomUnique(urPool, used, usedNames, fallback),
+      slotLabel: 'Ultra Rare / EX / Prime / LV.X!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (rareRoll < 0.40 && pools.rawHoloRare.length > 0) {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawHoloRare, used, usedNames, fallback),
+      slotLabel: 'Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  } else {
+    rareSlot = {
+      brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.rare, used, usedNames, fallback),
+      slotLabel: 'Non-Holo Rare',
+      finish: 'normal',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Rare',
+    }
+  }
+
+  const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+  const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+
+  // 3-from-back reveals: [u1, u2, u3, c1..5, reverseSlot, rareSlot] (10 cards total!)
+  return {
+    rawSlots: [...commons, reverseSlot, rareSlot, ...uncommons],
+    trickMoveCount: 3,
+  }
+}
+
+/** 10. SM / SwSh Special Holiday Sets (sm115, swsh3.5, swsh4.5, swsh10.5, swsh12.5): 11 Cards, 100% Guaranteed Holo+, Elevated Subset Rates */
+function buildSmSwshHoliday11Slots(pools: ScopedSetPools, setId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const revRoll = Math.random()
+  let reverseSlot: SlotPlan
+  if (setId === 'sm115' && revRoll < 0.26 && pools.bonusSubsetCards.length > 0) {
+    reverseSlot = {
+      brief: pickRandomUnique(pools.bonusSubsetCards, used, usedNames, fallback),
+      slotLabel: 'Shiny Vault Hit!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Shiny Vault',
+      overrideDisplayRarity: 'Hidden Fates Shiny Vault',
+    }
+  } else if (setId === 'swsh12.5' && revRoll < 0.36) {
+    const ggPool =
+      pools.bonusSubsetCards.length > 0
+        ? pools.bonusSubsetCards
+        : [...pools.rawIllustrationRare, ...pools.rawSpecialBonus, ...pools.rawUltraRare]
+    reverseSlot =
+      ggPool.length > 0
+        ? {
+            brief: pickRandomUnique(ggPool, used, usedNames, fallback),
+            slotLabel: 'Galarian Gallery Hit!',
+            finish: 'illustration-rare',
+            hitTier: 3,
+            isReverseHolo: false,
+            fallbackRarity: 'Galarian Gallery',
+          }
+        : {
+            brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+            slotLabel: 'Reverse Holo',
+            finish: 'reverse-holo',
+            hitTier: 1,
+            isReverseHolo: true,
+            fallbackRarity: 'Reverse Holo',
+          }
+  } else if (setId === 'swsh4.5' && revRoll < 0.26 && (pools.bonusSubsetCards.length > 0 || pools.rawSpecialBonus.length > 0)) {
+    const svPool = pools.bonusSubsetCards.length > 0 ? pools.bonusSubsetCards : pools.rawSpecialBonus
+    reverseSlot = {
+      brief: pickRandomUnique(svPool, used, usedNames, fallback),
+      slotLabel: 'Shiny Vault Hit!',
+      finish: 'double-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Shiny rare',
+    }
+  } else if (setId === 'swsh10.5' && revRoll < 0.10 && pools.rawSpecialBonus.length > 0) {
+    reverseSlot = {
+      brief: pickRandomUnique(pools.rawSpecialBonus, used, usedNames, fallback),
+      slotLabel: 'Radiant Rare Hit!',
+      finish: 'double-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Radiant Rare',
+    }
+  } else {
+    reverseSlot = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Reverse Holo',
+      finish: 'reverse-holo',
+      hitTier: 1,
+      isReverseHolo: true,
+      fallbackRarity: 'Reverse Holo',
+    }
+  }
+
+  // Card 11: 100% Guaranteed Holo Rare+
+  const rareRoll = Math.random()
+  let rareHit: SlotPlan
+  if (rareRoll < 0.045 && pools.rawChaseRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: 'Secret / Chase Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+    }
+  } else if (rareRoll < 0.14 && pools.rawUltraRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawUltraRare, used, usedNames, fallback),
+      slotLabel: 'Ultra Rare Hit!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (rareRoll < 0.34 && pools.rawDoubleRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawDoubleRare, used, usedNames, fallback),
+      slotLabel: 'V / VMAX / VSTAR / GX Hit!',
+      finish: 'double-rare',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare V',
+    }
+  } else {
+    rareHit = {
+      brief: pickRandomUnique(pools.holoRare, used, usedNames, fallback),
+      slotLabel: 'Guaranteed Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  }
+
+  const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+  const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+  const energy: SlotPlan = {
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
+    slotLabel: 'Basic Energy',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Basic Energy',
+  }
+
+  return { rawSlots: [...commons, reverseSlot, rareHit, energy, ...uncommons], trickMoveCount: 4 }
+}
+
+/** 11. SM / SwSh Standard Sets (11 Cards, 4-Back, Authentic Non-Holo Rare ~56% / Holo ~20% / Hit ~24%) */
+function buildSmSwshStandard11Slots(pools: ScopedSetPools, setId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const revRoll = Math.random()
+  let reverseSlot: SlotPlan
+  const tgOrGalleryPool = pools.bonusSubsetCards.length > 0 ? pools.bonusSubsetCards : pools.rawIllustrationRare
+  if (isTrainerGallerySet(setId) && revRoll < 0.135 && tgOrGalleryPool.length > 0) {
+    reverseSlot = {
+      brief: pickRandomUnique(tgOrGalleryPool, used, usedNames, fallback),
+      slotLabel: 'Trainer Gallery Hit!',
+      finish: 'illustration-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Trainer Gallery',
+    }
+  } else if (setId === 'swsh4' && revRoll < 0.08 && pools.rawSpecialBonus.length > 0) {
+    reverseSlot = {
+      brief: pickRandomUnique(pools.rawSpecialBonus, used, usedNames, fallback),
+      slotLabel: 'Amazing Rare Hit!',
+      finish: 'double-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Amazing Rare',
+    }
+  } else if (pools.rawSpecialBonus.length > 0 && revRoll < 0.065) {
+    reverseSlot = {
+      brief: pickRandomUnique(pools.rawSpecialBonus, used, usedNames, fallback),
+      slotLabel: 'Radiant / Bonus Hit!',
+      finish: 'double-rare',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Radiant Rare',
+    }
+  } else {
+    reverseSlot = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Reverse Holo',
+      finish: 'reverse-holo',
+      hitTier: 1,
+      isReverseHolo: true,
+      fallbackRarity: 'Reverse Holo',
+    }
+  }
+
+  // Authentic SM / SwSh Rare Slot (~56% Non-Holo Rare, ~20% Holo Rare, ~15% V/GX, ~6% Ultra, ~3% Secret)
+  const rareRoll = Math.random()
+  let rareHit: SlotPlan
+  if (rareRoll < 0.032 && pools.rawChaseRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: 'Secret / Alt Chase Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Secret Rare',
+    }
+  } else if (rareRoll < 0.095 && pools.rawUltraRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawUltraRare, used, usedNames, fallback),
+      slotLabel: 'Full Art / Ultra Rare!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (rareRoll < 0.24 && pools.rawDoubleRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawDoubleRare, used, usedNames, fallback),
+      slotLabel: 'V / VMAX / VSTAR / GX Hit!',
+      finish: 'double-rare',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare V',
+    }
+  } else if (rareRoll < 0.44 && pools.rawHoloRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawHoloRare, used, usedNames, fallback),
+      slotLabel: 'Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  } else {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawRare.length > 0 ? pools.rawRare : pools.rare, used, usedNames, fallback),
+      slotLabel: 'Non-Holo Rare',
+      finish: 'normal',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Rare',
+    }
+  }
+
+  const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+  const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+  const energy: SlotPlan = {
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
+    slotLabel: 'Basic Energy',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Basic Energy',
+  }
+
+  return { rawSlots: [...commons, reverseSlot, rareHit, energy, ...uncommons], trickMoveCount: 4 }
+}
+
+/** 12. Scarlet & Violet & Mega Evolution (11 Cards, 1-Back, Guaranteed Holo Rare+ + Special Set Mechanics) */
+function buildSvMegaModern11Slots(pools: ScopedSetPools, setId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+  const cardById = new Map(pools.allInSet.map((c) => [c.id, c]))
+
+  const energy: SlotPlan = {
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
+    slotLabel: 'Basic Energy',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Basic Energy',
+  }
+
+  // SPECIAL EVENT #1: Prismatic Evolutions (sv08.5) — 9-Eeveelution God Pack (~0.08%)!
+  if (setId === 'sv08.5' && Math.random() < 0.0008) {
+    const eeveeSirIds = [
+      'sv08.5-167', // Eevee ex
+      'sv08.5-144', // Leafeon ex
+      'sv08.5-146', // Flareon ex
+      'sv08.5-149', // Vaporeon ex
+      'sv08.5-150', // Glaceon ex
+      'sv08.5-153', // Jolteon ex
+      'sv08.5-155', // Espeon ex
+      'sv08.5-156', // Sylveon ex
+      'sv08.5-161', // Umbreon ex
+    ]
+    const eeveeCards = eeveeSirIds.map((id) => cardById.get(id)).filter((c): c is BriefCard => Boolean(c))
+    if (eeveeCards.length === 9) {
+      for (const c of eeveeCards) {
+        used.add(c.id)
+        usedNames.add(normalizeCardName(c.name))
+      }
+      const mbSlot: SlotPlan = {
+        brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+        slotLabel: 'Master Ball Reverse Holo!',
+        finish: 'ultra-rare',
+        hitTier: 3,
+        isReverseHolo: true,
+        fallbackRarity: 'Master Ball Holo',
+        overrideDisplayRarity: 'Master Ball Reverse Holo',
+      }
+      const godSlots: SlotPlan[] = eeveeCards.map((c, idx) => ({
+        brief: c,
+        slotLabel: `GOD PACK SIR #${idx + 1}!`,
+        finish: 'special-illustration-rare',
+        hitTier: 4,
+        isReverseHolo: false,
+        fallbackRarity: 'Special illustration rare',
+      }))
+      return {
+        rawSlots: [mbSlot, ...godSlots, energy],
+        trickMoveCount: 1,
+        specialEventLabel: 'EEVEELUTION GOD PACK! (9 SIRs)',
+      }
+    }
+  }
+
+  // SPECIAL EVENT #2: Prismatic Evolutions (sv08.5) — Demi-God Pack (~0.4%: 3 SIRs in final 3 slots!)
+  if (setId === 'sv08.5' && Math.random() < 0.004 && pools.rawChaseRare.length >= 3) {
+    const sirSlots: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: `DEMI-GOD PACK SIR #${i + 1}!`,
+      finish: 'special-illustration-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Special illustration rare',
+    }))
+    const commons: SlotPlan[] = Array.from({ length: 4 }, (_, i) => ({
+      brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+      slotLabel: `Common #${i + 1}`,
+      finish: 'normal',
+      hitTier: 0,
+      isReverseHolo: false,
+      fallbackRarity: 'Common',
+    }))
+    const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+      brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+      slotLabel: `Uncommon #${i + 1}`,
+      finish: 'normal',
+      hitTier: 0,
+      isReverseHolo: false,
+      fallbackRarity: 'Uncommon',
+    }))
+    return {
+      rawSlots: [...commons, ...uncommons, ...sirSlots, energy],
+      trickMoveCount: 1,
+      specialEventLabel: 'PRISMATIC DEMI-GOD PACK! (3 SIRs)',
+    }
+  }
+
+  // SPECIAL EVENT #3: Scarlet & Violet 151 (sv03.5) — Kanto Starter Demi-God Pack (~0.25%)!
+  if (setId === 'sv03.5' && Math.random() < 0.0025) {
+    const starterLines = [
+      { label: 'KANTO BULBASAUR DEMI-GOD PACK!', ids: ['sv03.5-166', 'sv03.5-167', 'sv03.5-198'] },
+      { label: 'KANTO CHARMANDER DEMI-GOD PACK!', ids: ['sv03.5-168', 'sv03.5-169', 'sv03.5-199'] },
+      { label: 'KANTO SQUIRTLE DEMI-GOD PACK!', ids: ['sv03.5-170', 'sv03.5-171', 'sv03.5-200'] },
+    ]
+    const chosen = starterLines[Math.floor(Math.random() * starterLines.length)]
+    const lineCards = chosen.ids.map((id) => cardById.get(id)).filter((c): c is BriefCard => Boolean(c))
+    if (lineCards.length === 3) {
+      for (const c of lineCards) {
+        used.add(c.id)
+        usedNames.add(normalizeCardName(c.name))
+      }
+      const lineSlots: SlotPlan[] = [
+        {
+          brief: lineCards[0],
+          slotLabel: 'Demi-God Starter IR #1!',
+          finish: 'illustration-rare',
+          hitTier: 3,
+          isReverseHolo: false,
+          fallbackRarity: 'Illustration rare',
+        },
+        {
+          brief: lineCards[1],
+          slotLabel: 'Demi-God Starter IR #2!',
+          finish: 'illustration-rare',
+          hitTier: 3,
+          isReverseHolo: false,
+          fallbackRarity: 'Illustration rare',
+        },
+        {
+          brief: lineCards[2],
+          slotLabel: 'Demi-God Final Evo SIR!',
+          finish: 'special-illustration-rare',
+          hitTier: 4,
+          isReverseHolo: false,
+          fallbackRarity: 'Special illustration rare',
+        },
+      ]
+      const commons: SlotPlan[] = Array.from({ length: 4 }, (_, i) => ({
+        brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+        slotLabel: `Common #${i + 1}`,
+        finish: 'normal',
+        hitTier: 0,
+        isReverseHolo: false,
+        fallbackRarity: 'Common',
+      }))
+      const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+        brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+        slotLabel: `Uncommon #${i + 1}`,
+        finish: 'normal',
+        hitTier: 0,
+        isReverseHolo: false,
+        fallbackRarity: 'Uncommon',
+      }))
+      return {
+        rawSlots: [...commons, ...uncommons, ...lineSlots, energy],
+        trickMoveCount: 1,
+        specialEventLabel: chosen.label,
+      }
+    }
+  }
+
+  // Standard & Special S&V / Mega Evolution 11-card slots
+  const isPaldeanFates = setId === 'sv04.5'
+  const isPrismatic = setId === 'sv08.5'
+  const isBlackWhiteSpecial = setId === 'sv10.5b' || setId === 'sv10.5w'
+  const bwrIds = new Set(['sv10.5b-171', 'sv10.5b-172', 'sv10.5w-172', 'sv10.5w-173'])
+  const bwrCards = isBlackWhiteSpecial ? pools.allInSet.filter((c) => bwrIds.has(c.id)) : []
+
+  // Reverse Holo Slot #1
+  const rev1Roll = Math.random()
+  let reverse1: SlotPlan
+  if (isPaldeanFates && rev1Roll < 0.26 && pools.rawSpecialBonus.length > 0) {
+    reverse1 = {
+      brief: pickRandomUnique(pools.rawSpecialBonus, used, usedNames, fallback),
+      slotLabel: 'Paldean Fates Baby Shiny!',
+      finish: 'double-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Shiny rare',
+    }
+  } else if ((isPrismatic || isBlackWhiteSpecial) && rev1Roll < 0.05) {
+    reverse1 = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Master Ball Reverse Holo!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: true,
+      fallbackRarity: 'Master Ball Holo',
+      overrideDisplayRarity: 'Master Ball Reverse Holo',
+    }
+  } else if ((isPrismatic || isBlackWhiteSpecial) && rev1Roll < 0.36) {
+    reverse1 = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Poké Ball Reverse Holo',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: true,
+      fallbackRarity: 'Poké Ball Holo',
+      overrideDisplayRarity: 'Poké Ball Reverse Holo',
+    }
+  } else if (rev1Roll < 0.055 && pools.rawSpecialBonus.length > 0) {
+    reverse1 = {
+      brief: pickRandomUnique(pools.rawSpecialBonus, used, usedNames, fallback),
+      slotLabel: 'ACE SPEC / Bonus Hit!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'ACE SPEC Rare',
+    }
+  } else {
+    reverse1 = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Reverse Holo #1',
+      finish: 'reverse-holo',
+      hitTier: 1,
+      isReverseHolo: true,
+      fallbackRarity: 'Reverse Holo',
+    }
+  }
+
+  // Reverse Holo Slot #2 (IR / SIR / Hyper / BWR upgrade slot)
+  const rev2Roll = Math.random()
+  let reverse2: SlotPlan
+  if (isBlackWhiteSpecial && rev2Roll < 0.006 && bwrCards.length > 0) {
+    reverse2 = {
+      brief: pickRandomUnique(bwrCards, used, usedNames, fallback),
+      slotLabel: 'BLACK WHITE RARE (BWR) CHASE!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Black White Rare',
+    }
+  } else if (rev2Roll < (isPrismatic ? 0.033 : 0.042) && pools.rawChaseRare.length > 0) {
+    reverse2 = {
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: 'SIR / Hyper Chase Hit!',
+      finish: 'special-illustration-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Special illustration rare',
+    }
+  } else if (rev2Roll < (isBlackWhiteSpecial ? 0.25 : 0.125) && pools.rawIllustrationRare.length > 0) {
+    reverse2 = {
+      brief: pickRandomUnique(pools.rawIllustrationRare, used, usedNames, fallback),
+      slotLabel: 'Illustration Rare Hit!',
+      finish: 'illustration-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Illustration rare',
+    }
+  } else {
+    reverse2 = {
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, fallback),
+      slotLabel: 'Reverse Holo #2',
+      finish: 'reverse-holo',
+      hitTier: 1,
+      isReverseHolo: true,
+      fallbackRarity: 'Reverse Holo',
+    }
+  }
+
+  // Card 11: 100% Guaranteed Holo Rare+
+  const rareRoll = Math.random()
+  let rareHit: SlotPlan
+  if (rareRoll < 0.025 && pools.rawChaseRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawChaseRare, used, usedNames, fallback),
+      slotLabel: 'Hyper / Chase Rare Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Hyper rare',
+    }
+  } else if (rareRoll < 0.105 && pools.rawUltraRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawUltraRare, used, usedNames, fallback),
+      slotLabel: 'Ultra Rare Hit!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (rareRoll < 0.285 && pools.rawDoubleRare.length > 0) {
+    rareHit = {
+      brief: pickRandomUnique(pools.rawDoubleRare, used, usedNames, fallback),
+      slotLabel: 'Double Rare ex Hit!',
+      finish: 'double-rare',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Double rare',
+    }
+  } else {
+    rareHit = {
+      brief: pickRandomUnique(pools.holoRare, used, usedNames, fallback),
+      slotLabel: 'Guaranteed Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+      overrideDisplayRarity: 'Holo Rare',
+    }
+  }
+
+  const commons: SlotPlan[] = Array.from({ length: 4 }, (_, i) => ({
+    brief: pickRandomUnique(pools.common, used, usedNames, fallback),
+    slotLabel: `Common #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }))
+  const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, fallback),
+    slotLabel: `Uncommon #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Uncommon',
+  }))
+
+  return {
+    rawSlots: [...commons, ...uncommons, reverse1, reverse2, rareHit, energy],
+    trickMoveCount: 1,
+  }
 }
 
 function extractMarketPriceUsd(
@@ -1508,22 +2903,66 @@ export async function generateStandardBoosterPack(
   setOption: BoosterSetOption = STEWLING_SET_OPTION,
 ): Promise<GeneratedPack> {
   const allPools = await ensureCardPools()
+  const ruleProfile = getPackRuleProfile(setOption.id, setOption.seriesId, trickMode)
   let rawSlots: SlotPlan[]
   let trickMoveCount: number
+  let specialEventLabel: string | undefined
 
-  if (setOption.id === '30th') {
+  if (ruleProfile.kind === '30th-celebration') {
     const pools30 = await ensure30thAnniversaryPools(allPools)
     const built30 = build30thCelebrationSlots(pools30)
     rawSlots = built30.rawSlots
     trickMoveCount = built30.trickMoveCount
   } else {
     const pools = await buildSetScopedPools(allPools, setOption)
-    const built =
-      trickMode === 'modern'
-        ? buildModernStandardSlots(pools)
-        : buildClassicStandardSlots(pools)
+    let built: BuiltPackSlots
+    switch (ruleProfile.kind) {
+      case 'cel25-celebrations':
+        built = await buildCel25CelebrationsSlots(pools)
+        break
+      case 'det1-detective-pikachu':
+        built = buildDet1DetectivePikachuSlots(pools)
+        break
+      case 'dv1-dragon-vault':
+        built = buildDv1DragonVaultSlots(pools)
+        break
+      case 'dc1-double-crisis':
+        built = buildDc1DoubleCrisisSlots(pools)
+        break
+      case 'radiant-collection-10':
+        built = buildRadiantCollection10Slots(pools)
+        break
+      case 'wotc-vintage-11':
+        built = buildWotcVintage11Slots(pools, setOption.id)
+        break
+      case 'lc-firework-11':
+        built = buildLcFirework11Slots(pools)
+        break
+      case 'ex-ecard-9':
+        built = buildExEcard9Slots(pools, setOption.seriesId)
+        break
+      case 'classic-10':
+        built = buildClassic10Slots(pools, setOption.id)
+        break
+      case 'sm-swsh-holiday-11':
+        built = buildSmSwshHoliday11Slots(pools, setOption.id)
+        break
+      case 'sm-swsh-standard-11':
+        built = buildSmSwshStandard11Slots(pools, setOption.id)
+        break
+      case 'sv-mega-modern-11':
+        built = buildSvMegaModern11Slots(pools, setOption.id)
+        break
+      default:
+        built =
+          trickMode === 'modern'
+            ? buildModernStandardSlots(pools)
+            : buildClassicStandardSlots(pools)
+        break
+    }
     rawSlots = built.rawSlots
     trickMoveCount = built.trickMoveCount
+    specialEventLabel = built.specialEventLabel
   }
 
   const detailedResults = await Promise.allSettled(
@@ -1556,11 +2995,13 @@ export async function generateStandardBoosterPack(
     const classified =
       slot.slotLabel === 'Basic Energy'
         ? { finish: 'normal' as CardFinish, hitTier: 0 as HitTier, displayRarity: 'Basic Energy' }
-        : rarity === 'Common (30th Foil)'
-          ? { finish: 'reverse-holo' as CardFinish, hitTier: 1 as HitTier, displayRarity: '30th Anniversary Foil' }
-          : slot.slotLabel === '30th Holo Rare'
-            ? { finish: 'holo' as CardFinish, hitTier: 2 as HitTier, displayRarity: '30th Holo Rare' }
-            : classifyFinishAndTier(rarity, slot.finish, slot.hitTier, slot.isReverseHolo)
+        : slot.overrideDisplayRarity
+          ? { finish: slot.finish, hitTier: slot.hitTier, displayRarity: slot.overrideDisplayRarity }
+          : rarity === 'Common (30th Foil)'
+            ? { finish: 'reverse-holo' as CardFinish, hitTier: 1 as HitTier, displayRarity: '30th Anniversary Foil' }
+            : slot.slotLabel === '30th Holo Rare'
+              ? { finish: 'holo' as CardFinish, hitTier: 2 as HitTier, displayRarity: '30th Holo Rare' }
+              : classifyFinishAndTier(rarity, slot.finish, slot.hitTier, slot.isReverseHolo)
 
     const price =
       slot.brief.fallbackMarketPriceUsd !== undefined
@@ -1627,5 +3068,7 @@ export async function generateStandardBoosterPack(
     bestPull,
     hasBigHit,
     poolStats: allPools.stats,
+    packFormatBadge: ruleProfile.shortBadge,
+    specialEventLabel,
   }
 }
