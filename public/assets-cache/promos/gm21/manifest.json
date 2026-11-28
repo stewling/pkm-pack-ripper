@@ -1,0 +1,56 @@
+[
+  {
+    "id": "gm21-01",
+    "localId": "SWSH039",
+    "name": "Pikachu",
+    "rarity": "Sequins Holo Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/gm21/01.jpg",
+    "marketPriceUsd": 4.77
+  },
+  {
+    "id": "gm21-02",
+    "localId": "SWSH010",
+    "name": "Gossifleur",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm21/02.jpg",
+    "marketPriceUsd": 1.35
+  },
+  {
+    "id": "gm21-03",
+    "localId": "SWSH012",
+    "name": "Morpeko",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm21/03.jpg",
+    "marketPriceUsd": 9.87
+  },
+  {
+    "id": "gm21-04",
+    "localId": "SWSH013",
+    "name": "Galarian Ponyta",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm21/04.jpg",
+    "marketPriceUsd": 12.56
+  },
+  {
+    "id": "gm21-05",
+    "localId": "SWSH040",
+    "name": "Hatenna",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm21/05.jpg",
+    "marketPriceUsd": 1.82
+  },
+  {
+    "id": "gm21-06",
+    "localId": "SWSH011",
+    "name": "Wooloo",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm21/06.jpg",
+    "marketPriceUsd": 1.51
+  }
+]

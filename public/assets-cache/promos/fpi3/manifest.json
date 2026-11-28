@@ -1,0 +1,83 @@
+[
+  {
+    "id": "fpi3-01",
+    "localId": "MEP 055",
+    "name": "Treecko",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/01.jpg",
+    "marketPriceUsd": 5.18
+  },
+  {
+    "id": "fpi3-02",
+    "localId": "MEP 056",
+    "name": "Torchic",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/02.jpg",
+    "marketPriceUsd": 5.44
+  },
+  {
+    "id": "fpi3-03",
+    "localId": "MEP 057",
+    "name": "Mudkip",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/03.jpg",
+    "marketPriceUsd": 9.66
+  },
+  {
+    "id": "fpi3-04",
+    "localId": "MEP 058",
+    "name": "Chespin",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/04.jpg",
+    "marketPriceUsd": 1.94
+  },
+  {
+    "id": "fpi3-05",
+    "localId": "MEP 059",
+    "name": "Fennekin",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/05.jpg",
+    "marketPriceUsd": 2.49
+  },
+  {
+    "id": "fpi3-06",
+    "localId": "MEP 060",
+    "name": "Froakie",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/06.jpg",
+    "marketPriceUsd": 3.31
+  },
+  {
+    "id": "fpi3-07",
+    "localId": "MEP 061",
+    "name": "Sprigatito",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/07.jpg",
+    "marketPriceUsd": 4.59
+  },
+  {
+    "id": "fpi3-08",
+    "localId": "MEP 062",
+    "name": "Fuecoco",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/08.jpg",
+    "marketPriceUsd": 3.92
+  },
+  {
+    "id": "fpi3-09",
+    "localId": "MEP 063",
+    "name": "Quaxly",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi3/09.jpg",
+    "marketPriceUsd": 2.47
+  }
+]

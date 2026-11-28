@@ -1,0 +1,218 @@
+[
+  {
+    "id": "fpp21-01",
+    "localId": "044/102",
+    "name": "Bulbasaur",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/01.jpg",
+    "marketPriceUsd": 6.01
+  },
+  {
+    "id": "fpp21-02",
+    "localId": "046/102",
+    "name": "Charmander",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/02.jpg",
+    "marketPriceUsd": 3.96
+  },
+  {
+    "id": "fpp21-03",
+    "localId": "XY01",
+    "name": "Chespin",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/03.jpg",
+    "marketPriceUsd": 1.81
+  },
+  {
+    "id": "fpp21-04",
+    "localId": "054/111",
+    "name": "Chikorita",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/04.jpg",
+    "marketPriceUsd": 2.02
+  },
+  {
+    "id": "fpp21-05",
+    "localId": "076/130",
+    "name": "Chimchar",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/05.jpg",
+    "marketPriceUsd": 1.66
+  },
+  {
+    "id": "fpp21-06",
+    "localId": "057/111",
+    "name": "Cyndaquil",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/06.jpg",
+    "marketPriceUsd": 2
+  },
+  {
+    "id": "fpp21-07",
+    "localId": "XY02",
+    "name": "Fennekin",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/07.jpg",
+    "marketPriceUsd": 2.17
+  },
+  {
+    "id": "fpp21-08",
+    "localId": "XY03",
+    "name": "Froakie",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/08.jpg",
+    "marketPriceUsd": 2.6
+  },
+  {
+    "id": "fpp21-09",
+    "localId": "SWSH001",
+    "name": "Grookey",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/09.jpg",
+    "marketPriceUsd": 2.96
+  },
+  {
+    "id": "fpp21-10",
+    "localId": "SM02",
+    "name": "Litten",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/10.jpg",
+    "marketPriceUsd": 3.71
+  },
+  {
+    "id": "fpp21-11",
+    "localId": "059/109",
+    "name": "Mudkip",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/11.jpg",
+    "marketPriceUsd": 3.41
+  },
+  {
+    "id": "fpp21-12",
+    "localId": "BW03",
+    "name": "Oshawott",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/12.jpg",
+    "marketPriceUsd": 2.18
+  },
+  {
+    "id": "fpp21-13",
+    "localId": "093/130",
+    "name": "Piplup",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/13.jpg",
+    "marketPriceUsd": 2.71
+  },
+  {
+    "id": "fpp21-14",
+    "localId": "SM03",
+    "name": "Popplio",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/14.jpg",
+    "marketPriceUsd": 2.23
+  },
+  {
+    "id": "fpp21-15",
+    "localId": "SM01",
+    "name": "Rowlet",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/15.jpg",
+    "marketPriceUsd": 2.49
+  },
+  {
+    "id": "fpp21-16",
+    "localId": "SWSH002",
+    "name": "Scorbunny",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/16.jpg",
+    "marketPriceUsd": 4.19
+  },
+  {
+    "id": "fpp21-17",
+    "localId": "BW01",
+    "name": "Snivy",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/17.jpg",
+    "marketPriceUsd": 1.98
+  },
+  {
+    "id": "fpp21-18",
+    "localId": "SWSH003",
+    "name": "Sobble",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/18.jpg",
+    "marketPriceUsd": 2.41
+  },
+  {
+    "id": "fpp21-19",
+    "localId": "063/102",
+    "name": "Squirtle",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/19.jpg",
+    "marketPriceUsd": 4.11
+  },
+  {
+    "id": "fpp21-20",
+    "localId": "BW02",
+    "name": "Tepig",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/20.jpg",
+    "marketPriceUsd": 1.56
+  },
+  {
+    "id": "fpp21-21",
+    "localId": "074/109",
+    "name": "Torchic",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/21.jpg",
+    "marketPriceUsd": 2.05
+  },
+  {
+    "id": "fpp21-22",
+    "localId": "081/111",
+    "name": "Totodile",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/22.jpg",
+    "marketPriceUsd": 2.37
+  },
+  {
+    "id": "fpp21-23",
+    "localId": "076/109",
+    "name": "Treecko",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/23.jpg",
+    "marketPriceUsd": 2.12
+  },
+  {
+    "id": "fpp21-24",
+    "localId": "103/130",
+    "name": "Turtwig",
+    "rarity": "First Partner Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpp21/24.jpg",
+    "marketPriceUsd": 1.88
+  }
+]

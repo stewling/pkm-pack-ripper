@@ -8,9 +8,14 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ## Full Feature List
 
-### 1. All 128 Released Booster Sets + Signature Stewling Pack
-- **Stewling Pokemon Card Booster Pack (All-Era Live Pool):** Draws randomly across `18,830+` released English Pokémon TCG cards spanning every era from 1999 through 2026.
-- **128 Individual Expansion Booster Packs:** Every released booster set (from *Base Set*, *Jungle*, *Fossil*, and *Team Rocket* through *Evolving Skies*, *Crown Zenith*, *151*, *Surging Sparks*, *Prismatic Evolutions*, and *Mega Evolution*) has its own dedicated booster pack.
+### 1. All 150 Released Booster & Limited Promo Mini-Pack Sets + Signature Stewling Pack
+- **Stewling Pokemon Card Booster Pack (All-Era Live Pool):** Draws randomly across `18,500+` released English Pokémon TCG cards spanning every era from 1999 through 2026.
+- **128 Individual Expansion Booster Packs + 22 Limited & Promo Mini-Packs:** Every released expansion (from *Base Set*, *Jungle*, *Fossil*, and *Team Rocket* through *Evolving Skies*, *Crown Zenith*, *151*, *Prismatic Evolutions*, *Mega Evolution*, and *30th Celebration*) **plus** a dedicated **Promo & Mini Packs** section featuring:
+  - **First Partner Illustration Collection Series 1–3 (2026) & First Partner Pack (2021):** 3-card Full-Art Starter Illustration Rare packs & 3-card regional starter trios!
+  - **Halloween — Trick or Trade BOOster Packs (2022, 2023, 2024):** 3-card packs with 2 Non-Holos + **100% Guaranteed Pumpkin-Stamped Holo**!
+  - **McDonald's Collection Happy Meal Packs (2021, 2022, 2023, 2024):** 4-card packs with 3 Non-Holos + **100% Guaranteed Confetti Holo**!
+  - **General Mills Cereal Promo Packs (2019 & 2021):** 3-card cereal mini-packs with **100% Guaranteed Sequins Holo Pikachu**!
+  - **POP Series 1–9 (2004–2009):** 2-card Organized Play league promo packs (including POP Series 5 **Umbreon ☆ & Espeon ☆**)!
 - **Strict Set-Only Card Pulls:** Opening any expansion pack pulls **exclusively from cards belonging to that exact set** (with official subsets like Trainer Gallery, Galarian Gallery, and Shiny Vault folded into their parent set's bonus hit slots).
 - **Uncropped Real Booster Pack Fronts + Top Chase Card Showcase:** Every expansion pack on the shelf displays the full, uncropped **actual physical booster pack front (`600×600`)** with the **official set logo positioned cleanly above the pack**, a **large gold-bordered preview of the set's top chase card** in the bottom-left corner (just under half the pack width), and the official set symbol in the bottom-right.
 - **100% Locally Cached Pack Assets (`/assets-cache/`):** All `128` pack covers, `128` top chase cards, `123` set logos, `16` series logos, and `101` set symbols are cached locally inside `public/assets-cache/`—so the pack shelf and rip screen load instantaneously with **zero external image requests**.
@@ -68,6 +73,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### Expansion Booster Pack Shelf — Uncropped Real Pack Fronts, Logos Above & Bottom-Left Chase Cards
 ![Expansion Booster Pack Shelf](docs/screenshots/01b-expansion-shelf.png)
 
+### Limited & Promo Mini-Packs Section — First Partner Illustration, Halloween Trick or Trade, McDonald's, General Mills & POP Series
+![Promo & Mini Packs Shelf](docs/screenshots/01c-promo-mini-packs.png)
+
 ### Signature Stewling Foil Booster Pack (Swipe Across Highlighted Tear Line)
 ![Stewling Pokemon Card Booster Pack](docs/screenshots/02-stewling-foil-pack.png)
 
@@ -91,6 +99,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ### Celebrations 25th Anniversary — 4-Card All-Foil Pack Pull Summary
 ![Celebrations 4-Card All-Foil Summary](docs/screenshots/06c-celebrations-4card-summary.png)
+
+### First Partner Illustration Series 1 — 3-Card All-IR Promo Pack Pull Summary (No Pack Trick)
+![First Partner Illustration 3-Card Promo Summary](docs/screenshots/06d-promo-pack-summary.png)
 
 ### Cookie-Based Per-User Pull Binder
 ![Cookie-Based Pull Binder](docs/screenshots/07-cookie-binder.png)

@@ -30,6 +30,7 @@ const ERA_FILTERS: Array<{ id: EraFilter; label: string }> = [
   { id: 'mid', label: 'Mid-Era (2011–2019)' },
   { id: 'classic', label: 'Classic (2003–2011)' },
   { id: 'vintage', label: 'Vintage WotC (1999–2003)' },
+  { id: 'promo', label: 'Promo & Mini Packs' },
 ]
 
 export const PackSelector: React.FC<PackSelectorProps> = ({

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "fpi1-01",
+    "localId": "MEP 037",
+    "name": "Bulbasaur",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/01.jpg",
+    "marketPriceUsd": 18.39
+  },
+  {
+    "id": "fpi1-02",
+    "localId": "MEP 038",
+    "name": "Charmander",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/02.jpg",
+    "marketPriceUsd": 22.09
+  },
+  {
+    "id": "fpi1-03",
+    "localId": "MEP 039",
+    "name": "Squirtle",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/03.jpg",
+    "marketPriceUsd": 20.73
+  },
+  {
+    "id": "fpi1-04",
+    "localId": "MEP 040",
+    "name": "Turtwig",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/04.jpg",
+    "marketPriceUsd": 4.82
+  },
+  {
+    "id": "fpi1-05",
+    "localId": "MEP 041",
+    "name": "Chimchar",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/05.jpg",
+    "marketPriceUsd": 5.27
+  },
+  {
+    "id": "fpi1-06",
+    "localId": "MEP 042",
+    "name": "Piplup",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/06.jpg",
+    "marketPriceUsd": 9.2
+  },
+  {
+    "id": "fpi1-07",
+    "localId": "MEP 043",
+    "name": "Rowlet",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/07.jpg",
+    "marketPriceUsd": 4.79
+  },
+  {
+    "id": "fpi1-08",
+    "localId": "MEP 044",
+    "name": "Litten",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/08.jpg",
+    "marketPriceUsd": 6.37
+  },
+  {
+    "id": "fpi1-09",
+    "localId": "MEP 045",
+    "name": "Popplio",
+    "rarity": "Illustration rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/fpi1/09.jpg",
+    "marketPriceUsd": 4.36
+  }
+]

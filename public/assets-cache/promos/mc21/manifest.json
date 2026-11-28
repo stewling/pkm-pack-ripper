@@ -1,0 +1,227 @@
+[
+  {
+    "id": "mc21-01",
+    "localId": "001/025",
+    "name": "Bulbasaur - 1/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/01.jpg",
+    "marketPriceUsd": 6.36
+  },
+  {
+    "id": "mc21-02",
+    "localId": "002/025",
+    "name": "Chikorita - 2/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/02.jpg",
+    "marketPriceUsd": 1.71
+  },
+  {
+    "id": "mc21-03",
+    "localId": "003/025",
+    "name": "Treecko - 3/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/03.jpg",
+    "marketPriceUsd": 3.59
+  },
+  {
+    "id": "mc21-04",
+    "localId": "004/025",
+    "name": "Turtwig - 4/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/04.jpg",
+    "marketPriceUsd": 1.65
+  },
+  {
+    "id": "mc21-05",
+    "localId": "005/025",
+    "name": "Snivy - 5/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/05.jpg",
+    "marketPriceUsd": 1.29
+  },
+  {
+    "id": "mc21-06",
+    "localId": "006/025",
+    "name": "Chespin - 6/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/06.jpg",
+    "marketPriceUsd": 1.12
+  },
+  {
+    "id": "mc21-07",
+    "localId": "007/025",
+    "name": "Rowlet - 7/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/07.jpg",
+    "marketPriceUsd": 1.43
+  },
+  {
+    "id": "mc21-08",
+    "localId": "008/025",
+    "name": "Grookey - 8/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/08.jpg",
+    "marketPriceUsd": 1.14
+  },
+  {
+    "id": "mc21-09",
+    "localId": "009/025",
+    "name": "Charmander - 9/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/09.jpg",
+    "marketPriceUsd": 4.92
+  },
+  {
+    "id": "mc21-10",
+    "localId": "010/025",
+    "name": "Cyndaquil - 10/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/10.jpg",
+    "marketPriceUsd": 2.2
+  },
+  {
+    "id": "mc21-11",
+    "localId": "011/025",
+    "name": "Torchic - 11/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/11.jpg",
+    "marketPriceUsd": 1.97
+  },
+  {
+    "id": "mc21-12",
+    "localId": "012/025",
+    "name": "Chimchar - 12/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/12.jpg",
+    "marketPriceUsd": 1.51
+  },
+  {
+    "id": "mc21-13",
+    "localId": "013/025",
+    "name": "Tepig - 13/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/13.jpg",
+    "marketPriceUsd": 1.24
+  },
+  {
+    "id": "mc21-14",
+    "localId": "014/025",
+    "name": "Fennekin - 14/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/14.jpg",
+    "marketPriceUsd": 1.29
+  },
+  {
+    "id": "mc21-15",
+    "localId": "016/025",
+    "name": "Scorbunny - 16/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/15.jpg",
+    "marketPriceUsd": 1.77
+  },
+  {
+    "id": "mc21-16",
+    "localId": "017/025",
+    "name": "Squirtle - 17/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/16.jpg",
+    "marketPriceUsd": 8.3
+  },
+  {
+    "id": "mc21-17",
+    "localId": "018/025",
+    "name": "Totodile - 18/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/17.jpg",
+    "marketPriceUsd": 3.76
+  },
+  {
+    "id": "mc21-18",
+    "localId": "019/025",
+    "name": "Mudkip - 19/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/18.jpg",
+    "marketPriceUsd": 11.75
+  },
+  {
+    "id": "mc21-19",
+    "localId": "020/025",
+    "name": "Piplup - 20/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/19.jpg",
+    "marketPriceUsd": 6.63
+  },
+  {
+    "id": "mc21-20",
+    "localId": "021/025",
+    "name": "Oshawott - 21/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/20.jpg",
+    "marketPriceUsd": 2.02
+  },
+  {
+    "id": "mc21-21",
+    "localId": "022/025",
+    "name": "Froakie - 22/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/21.jpg",
+    "marketPriceUsd": 1.52
+  },
+  {
+    "id": "mc21-22",
+    "localId": "023/025",
+    "name": "Popplio - 23/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/22.jpg",
+    "marketPriceUsd": 2.42
+  },
+  {
+    "id": "mc21-23",
+    "localId": "024/025",
+    "name": "Sobble - 24/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/23.jpg",
+    "marketPriceUsd": 3.22
+  },
+  {
+    "id": "mc21-24",
+    "localId": "025/025",
+    "name": "Pikachu - 25/25",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc21/24.jpg",
+    "marketPriceUsd": 23.62
+  },
+  {
+    "id": "mc21-25",
+    "localId": "015/025",
+    "name": "Litten - 15/25",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc21/25.jpg",
+    "marketPriceUsd": 1.19
+  }
+]

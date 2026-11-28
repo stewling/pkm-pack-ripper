@@ -54,11 +54,14 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({
           )}
 
           <div className="formula-list">
-            <h3>All-Foil Mini &amp; Anniversary Packs (No Pack Trick — Straight to Reveal)</h3>
+            <h3>All-Foil Mini, Anniversary &amp; Promo Packs (No Pack Trick — Straight to Reveal)</h3>
             <ol>
               <li><strong>30th Celebration (5-Card All-Foil):</strong> 2 Foils, <strong>100% Holo Pikachu Rare</strong>, Bonus Slot (<strong>10%</strong> Gold-Border Classic Collection, <strong>18%</strong> IR), Main Hit (<strong>21.7%</strong> ex, <strong>5.5%</strong> SIR, <strong>1.2%</strong> Futuristic, <strong>0.15%</strong> RGB Mew).</li>
               <li><strong>Celebrations 25th (4-Card All-Foil):</strong> 2 Legendary Holos, <strong>37% Classic Collection</strong> reprint slot (Base Charizard, Umbreon ☆, Shining Magikarp), Final Hit (Pokémon V, VMAX, Secret Gold Mew).</li>
-              <li><strong>Detective Pikachu (4-Card), Dragon Vault (5-Card) &amp; Double Crisis (7-Card):</strong> All-foil mini-packs with zero Energy cards, set-accurate Ultra/Secret Rare chase rates, and instant card reveal.</li>
+              <li><strong>First Partner Illustration Series 1–3 &amp; 2021 Pack (3 Cards):</strong> 3 unique Full-Art Starter Illustration Rares (2026 Series 1–3) or a complete 3-starter regional trio (2021 25th Anniversary).</li>
+              <li><strong>Halloween Trick or Trade 2022–2024 (3 Cards):</strong> 2 Pumpkin-Stamped Non-Holos + <strong>100% Guaranteed Pumpkin-Stamped Cosmos Holo</strong>.</li>
+              <li><strong>McDonald’s Happy Meal 2021–2024 (4 Cards) &amp; General Mills Cereal 2019–2021 (3 Cards):</strong> Non-Holo Promos + <strong>100% Guaranteed Confetti Holo</strong> (McDonald’s) or <strong>Sequins Holo Pikachu</strong> (General Mills).</li>
+              <li><strong>POP Series 1–9 (2 Cards), Detective Pikachu (4), Dragon Vault (5) &amp; Double Crisis (7):</strong> Authentic league &amp; mini promo packs (including POP Series 5 <strong>Umbreon ☆ &amp; Espeon ☆</strong>).</li>
             </ol>
           </div>
 

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "tt23-01",
+    "localId": "016/196",
+    "name": "Phantump",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/01.jpg",
+    "marketPriceUsd": 0.19
+  },
+  {
+    "id": "tt23-02",
+    "localId": "017/196",
+    "name": "Trevenant",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/02.jpg",
+    "marketPriceUsd": 0.16
+  },
+  {
+    "id": "tt23-03",
+    "localId": "019/185",
+    "name": "Dhelmise",
+    "rarity": "Uncommon",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/03.jpg",
+    "marketPriceUsd": 0.16
+  },
+  {
+    "id": "tt23-04",
+    "localId": "034/198",
+    "name": "Houndoom",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/04.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "tt23-05",
+    "localId": "024/196",
+    "name": "Litwick",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/05.jpg",
+    "marketPriceUsd": 0.21
+  },
+  {
+    "id": "tt23-06",
+    "localId": "025/196",
+    "name": "Lampent",
+    "rarity": "Uncommon",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/06.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt23-07",
+    "localId": "026/196",
+    "name": "Chandelure",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/07.jpg",
+    "marketPriceUsd": 0.23
+  },
+  {
+    "id": "tt23-08",
+    "localId": "062/193",
+    "name": "Pikachu",
+    "rarity": "Common",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/08.jpg",
+    "marketPriceUsd": 0.37
+  },
+  {
+    "id": "tt23-09",
+    "localId": "095/185",
+    "name": "Lycanroc",
+    "rarity": "Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/09.jpg",
+    "marketPriceUsd": 0.16
+  },
+  {
+    "id": "tt23-10",
+    "localId": "102/192",
+    "name": "Galarian Runerigus",
+    "rarity": "Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/10.jpg",
+    "marketPriceUsd": 0.23
+  },
+  {
+    "id": "tt23-11",
+    "localId": "064/196",
+    "name": "Gastly",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/11.jpg",
+    "marketPriceUsd": 0.21
+  },
+  {
+    "id": "tt23-12",
+    "localId": "065/196",
+    "name": "Haunter",
+    "rarity": "Uncommon",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/12.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "tt23-13",
+    "localId": "066/196",
+    "name": "Gengar (2022 Copyright Date)",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/13.jpg",
+    "marketPriceUsd": 0.93
+  },
+  {
+    "id": "tt23-14",
+    "localId": "069/185",
+    "name": "Duskull",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/14.jpg",
+    "marketPriceUsd": 0.15
+  },
+  {
+    "id": "tt23-15",
+    "localId": "070/185",
+    "name": "Dusclops",
+    "rarity": "Uncommon",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/15.jpg",
+    "marketPriceUsd": 0.14
+  },
+  {
+    "id": "tt23-16",
+    "localId": "071/185",
+    "name": "Dusknoir",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/16.jpg",
+    "marketPriceUsd": 0.14
+  },
+  {
+    "id": "tt23-17",
+    "localId": "087/198",
+    "name": "Shuppet",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/17.jpg",
+    "marketPriceUsd": 0.12
+  },
+  {
+    "id": "tt23-18",
+    "localId": "073/196",
+    "name": "Banette",
+    "rarity": "Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/18.jpg",
+    "marketPriceUsd": 0.21
+  },
+  {
+    "id": "tt23-19",
+    "localId": "088/193",
+    "name": "Mismagius",
+    "rarity": "Uncommon",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/19.jpg",
+    "marketPriceUsd": 0.15
+  },
+  {
+    "id": "tt23-20",
+    "localId": "089/198",
+    "name": "Drifloon",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/20.jpg",
+    "marketPriceUsd": 0.13
+  },
+  {
+    "id": "tt23-21",
+    "localId": "090/198",
+    "name": "Drifblim",
+    "rarity": "Uncommon",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/21.jpg",
+    "marketPriceUsd": 0.1
+  },
+  {
+    "id": "tt23-22",
+    "localId": "097/193",
+    "name": "Mimikyu",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/22.jpg",
+    "marketPriceUsd": 0.34
+  },
+  {
+    "id": "tt23-23",
+    "localId": "080/203",
+    "name": "Marshadow",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/23.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt23-24",
+    "localId": "081/196",
+    "name": "Spectrier",
+    "rarity": "Holo Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/24.jpg",
+    "marketPriceUsd": 0.23
+  },
+  {
+    "id": "tt23-25",
+    "localId": "089/202",
+    "name": "Sinistea",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/25.jpg",
+    "marketPriceUsd": 0.19
+  },
+  {
+    "id": "tt23-26",
+    "localId": "090/202",
+    "name": "Polteageist",
+    "rarity": "Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/26.jpg",
+    "marketPriceUsd": 0.16
+  },
+  {
+    "id": "tt23-27",
+    "localId": "104/198",
+    "name": "Greavard",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/27.jpg",
+    "marketPriceUsd": 0.13
+  },
+  {
+    "id": "tt23-28",
+    "localId": "106/198",
+    "name": "Houndstone",
+    "rarity": "Rare",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt23/28.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt23-29",
+    "localId": "103/195",
+    "name": "Zubat",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/29.jpg",
+    "marketPriceUsd": 0.19
+  },
+  {
+    "id": "tt23-30",
+    "localId": "131/193",
+    "name": "Murkrow",
+    "rarity": "Common",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt23/30.jpg",
+    "marketPriceUsd": 0.11
+  }
+]

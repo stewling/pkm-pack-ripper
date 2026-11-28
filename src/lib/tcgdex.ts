@@ -13,6 +13,8 @@ import {
   OFFICIAL_BOOSTER_SERIES,
   OFFICIAL_SET_PACK_ART,
   PARENT_TO_BONUS_SUBSETS,
+  PROMO_MINI_SERIES,
+  PROMO_MINI_SETS,
   STEWLING_SET_OPTION,
   buildDynamicSeriesConfig,
   type BoosterSeriesConfig,
@@ -28,11 +30,13 @@ interface BriefCard {
   localId: string
   name: string
   image?: string
-  /** Optional direct full image URL (e.g. locally cached 30th Classic Collection card art) */
+  /** Optional direct full image URL (e.g. locally cached Classic Collection / Promo Mini-Pack art) */
   directImageUrl?: string
   fallbackMarketPriceUsd?: number | null
   fallbackSetName?: string
   fallbackSetId?: string
+  /** Used by promo mini-packs (Trick or Trade, McDonald's, General Mills) to mark Holo slot candidates */
+  isHoloCandidate?: boolean
 }
 
 interface TcgPlayerPriceBucket {
@@ -158,6 +162,7 @@ let cachedCel25Classic: BriefCard[] | null = null
 let cachedCatalog: BoosterCatalogSnapshot | null = null
 let catalogLoadingPromise: Promise<BoosterCatalogSnapshot> | null = null
 const directSetCardCache = new Map<string, BriefCard[]>()
+const promoManifestCache = new Map<string, BriefCard[]>()
 
 export function clearBoosterCaches() {
   cachedPools = null
@@ -168,6 +173,7 @@ export function clearBoosterCaches() {
   cachedCatalog = null
   catalogLoadingPromise = null
   directSetCardCache.clear()
+  promoManifestCache.clear()
 }
 
 async function fetchJson<T>(url: string, retries = 1): Promise<T> {
@@ -535,6 +541,14 @@ export async function ensureAllBoosterSets(
       }
     })
 
+    // Append all 22 Limited & Promo Mini-Pack sets (First Partner Illustration, Halloween Trick or Trade, McDonald's, General Mills, POP Series 1-9)
+    for (const ps of PROMO_MINI_SETS) {
+      result.push(ps)
+    }
+    for (const pSeries of PROMO_MINI_SERIES) {
+      populatedSeries.push(pSeries)
+    }
+
     cachedCatalog = {
       sets: result,
       seriesList: populatedSeries,
@@ -644,7 +658,7 @@ async function buildSetScopedPools(
     for (const c of arr) allInSetMap.set(c.id, c)
   }
 
-  // Always ensure special mini-sets & RC/SL sets have their complete direct card list
+  // Always ensure special mini-sets, POP Series & RC/SL sets have their complete direct card list
   const needsDirectScan =
     allInSetMap.size < 10 ||
     primaryId === 'cel25' ||
@@ -655,7 +669,8 @@ async function buildSetScopedPools(
     primaryId === 'bw11' ||
     primaryId === 'col1' ||
     primaryId === 'neo3' ||
-    primaryId === 'neo4'
+    primaryId === 'neo4' ||
+    /^pop[1-9]$/.test(primaryId)
 
   if (needsDirectScan) {
     const directCards = await fetchDirectSetCards(primaryId)
@@ -2563,6 +2578,280 @@ function buildSvMegaModern11Slots(pools: ScopedSetPools, setId: string): BuiltPa
   }
 }
 
+interface PromoManifestEntry {
+  id: string
+  localId: string
+  name: string
+  rarity?: string
+  isHoloCandidate?: boolean
+  imageUrl: string
+  marketPriceUsd: number | null
+}
+
+async function fetchPromoManifestCards(setId: string, setName: string): Promise<BriefCard[]> {
+  const cached = promoManifestCache.get(setId)
+  if (cached) return cached
+  const res = await fetch(`/assets-cache/promos/${encodeURIComponent(setId)}/manifest.json`)
+  if (!res.ok) {
+    throw new Error(`Could not load promo pack catalog for ${setName} (${setId})`)
+  }
+  const entries = (await res.json()) as PromoManifestEntry[]
+  const cards: BriefCard[] = entries.map((e) => ({
+    id: e.id,
+    localId: e.localId,
+    name: e.name,
+    directImageUrl: e.imageUrl,
+    fallbackMarketPriceUsd: e.marketPriceUsd,
+    fallbackSetName: setName,
+    fallbackSetId: setId,
+    isHoloCandidate: e.isHoloCandidate,
+  }))
+  promoManifestCache.set(setId, cards)
+  return cards
+}
+
+/** Promo #1: First Partner Illustration Collection (2026) — 3-Card All-IR Starter Pack (No Pack Trick) */
+async function buildFirstPartnerIllustration3Slots(
+  setId: string,
+  setName: string,
+): Promise<BuiltPackSlots> {
+  const cards = await fetchPromoManifestCards(setId, setName)
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const slots: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(cards, used, usedNames),
+    slotLabel: `First Partner Illustration #${i + 1}`,
+    finish: 'illustration-rare',
+    hitTier: 3,
+    isReverseHolo: false,
+    fallbackRarity: 'Illustration rare',
+    overrideDisplayRarity: 'First Partner Illustration Rare',
+  }))
+  return { rawSlots: slots, trickMoveCount: 0 }
+}
+
+/** Promo #2: First Partner Pack 2021 (25th Anniv.) — 3-Card Regional Starter Trio (No Pack Trick) */
+async function buildFirstPartner2021Slots(
+  setId: string,
+  setName: string,
+): Promise<BuiltPackSlots> {
+  const cards = await fetchPromoManifestCards(setId, setName)
+  const regions: Array<{ region: string; names: string[] }> = [
+    { region: 'Kanto', names: ['Bulbasaur', 'Charmander', 'Squirtle'] },
+    { region: 'Johto', names: ['Chikorita', 'Cyndaquil', 'Totodile'] },
+    { region: 'Hoenn', names: ['Treecko', 'Torchic', 'Mudkip'] },
+    { region: 'Sinnoh', names: ['Turtwig', 'Chimchar', 'Piplup'] },
+    { region: 'Unova', names: ['Snivy', 'Tepig', 'Oshawott'] },
+    { region: 'Kalos', names: ['Chespin', 'Fennekin', 'Froakie'] },
+    { region: 'Alola', names: ['Rowlet', 'Litten', 'Popplio'] },
+    { region: 'Galar', names: ['Grookey', 'Scorbunny', 'Sobble'] },
+  ]
+  const chosen = regions[Math.floor(Math.random() * regions.length)]
+  const trio = chosen.names
+    .map((n) => cards.find((c) => c.name.toLowerCase() === n.toLowerCase()))
+    .filter((c): c is BriefCard => Boolean(c))
+
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const finalThree =
+    trio.length === 3
+      ? trio
+      : Array.from({ length: 3 }, () => pickRandomUnique(cards, used, usedNames))
+
+  const slots: SlotPlan[] = finalThree.map((c, i) => ({
+    brief: c,
+    slotLabel: `${chosen.region} First Partner #${i + 1}`,
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'First Partner Promo',
+    overrideDisplayRarity: `25th ${chosen.region} Starter Promo`,
+  }))
+  return { rawSlots: slots, trickMoveCount: 0 }
+}
+
+/** Promo #3: Halloween Trick or Trade BOOster Pack (2022–2024) — 3 Cards: 2 Non-Holo + 1 Guaranteed Pumpkin Holo */
+async function buildTrickOrTrade3Slots(
+  setId: string,
+  setName: string,
+): Promise<BuiltPackSlots> {
+  const cards = await fetchPromoManifestCards(setId, setName)
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const holoPool = cards.filter((c) => c.isHoloCandidate)
+  const nonHoloPool = cards.filter((c) => !c.isHoloCandidate)
+
+  // Pick Guaranteed Pumpkin-Stamped Holo first so non-holos never duplicate it
+  const holoSlot: SlotPlan = {
+    brief: pickRandomUnique(holoPool.length > 0 ? holoPool : cards, used, usedNames, [cards]),
+    slotLabel: 'Guaranteed Pumpkin-Stamped Holo!',
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Holo Rare',
+    overrideDisplayRarity: 'Pumpkin-Stamped Holo',
+  }
+  const c1: SlotPlan = {
+    brief: pickRandomUnique(nonHoloPool.length > 0 ? nonHoloPool : cards, used, usedNames, [cards]),
+    slotLabel: 'Trick or Trade Card #1',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Promo',
+    overrideDisplayRarity: 'Trick or Trade Stamp',
+  }
+  const c2: SlotPlan = {
+    brief: pickRandomUnique(nonHoloPool.length > 0 ? nonHoloPool : cards, used, usedNames, [cards]),
+    slotLabel: 'Trick or Trade Card #2',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Promo',
+    overrideDisplayRarity: 'Trick or Trade Stamp',
+  }
+  return { rawSlots: [c1, c2, holoSlot], trickMoveCount: 0 }
+}
+
+/** Promo #4: McDonald's Collection Happy Meal Pack (2021–2024) — 4 Cards: 3 Non-Holo + 1 Guaranteed Confetti Holo */
+async function buildMcDonalds4Slots(setId: string, setName: string): Promise<BuiltPackSlots> {
+  const cards = await fetchPromoManifestCards(setId, setName)
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+
+  // Pick Guaranteed Confetti Holo first (in real McDonald's packs, any card can be the Confetti Holo!)
+  const holoSlot: SlotPlan = {
+    brief: pickRandomUnique(cards, used, usedNames),
+    slotLabel: "Guaranteed McDonald's Confetti Holo!",
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Confetti Holo',
+    overrideDisplayRarity: "McDonald's Confetti Holo",
+  }
+  const nonHolos: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
+    brief: pickRandomUnique(cards, used, usedNames),
+    slotLabel: `Happy Meal Card #${i + 1}`,
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Promo',
+    overrideDisplayRarity: "McDonald's Promo",
+  }))
+  return { rawSlots: [...nonHolos, holoSlot], trickMoveCount: 0 }
+}
+
+/** Promo #5: General Mills Cereal Promo Pack (2019 & 2021) — 3 Cards: 2 Non-Holo + 1 Guaranteed Sequins Holo Pikachu */
+async function buildGeneralMills3Slots(setId: string, setName: string): Promise<BuiltPackSlots> {
+  const cards = await fetchPromoManifestCards(setId, setName)
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const pikachuPool = cards.filter((c) => c.isHoloCandidate || /pikachu/i.test(c.name))
+  const othersPool = cards.filter((c) => !pikachuPool.some((p) => p.id === c.id))
+
+  const holoPikachu: SlotPlan = {
+    brief: pickRandomUnique(pikachuPool.length > 0 ? pikachuPool : cards, used, usedNames, [cards]),
+    slotLabel: 'Guaranteed Sequins Holo Pikachu!',
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Sequins Holo Promo',
+    overrideDisplayRarity: 'Sequins Holo Promo',
+  }
+  const c1: SlotPlan = {
+    brief: pickRandomUnique(othersPool.length > 0 ? othersPool : cards, used, usedNames, [cards]),
+    slotLabel: 'Cereal Promo Card #1',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Promo',
+    overrideDisplayRarity: 'General Mills Promo',
+  }
+  const c2: SlotPlan = {
+    brief: pickRandomUnique(othersPool.length > 0 ? othersPool : cards, used, usedNames, [cards]),
+    slotLabel: 'Cereal Promo Card #2',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Promo',
+    overrideDisplayRarity: 'General Mills Promo',
+  }
+  return { rawSlots: [c1, c2, holoPikachu], trickMoveCount: 0 }
+}
+
+/** Promo #6: POP Series 1–9 (2004–2009) — 2-Card Organized Play Promo Pack (No Pack Trick) */
+function buildPopSeries2Slots(pools: ScopedSetPools, setId: string): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = makeFallbackArrays(pools)
+
+  const goldStars = pools.allInSet.filter((c) => /★|☆|star/i.test(c.name))
+  const exOrUltra = [
+    ...pools.rawUltraRare,
+    ...pools.allInSet.filter((c) => /\bex\b/i.test(c.name) && !goldStars.some((g) => g.id === c.id)),
+  ]
+  const rarePool = [...pools.rawHoloRare, ...pools.rawRare]
+  const commonUncommonPool = [...pools.common, ...pools.uncommon]
+
+  // Card 2 (Hit Slot): Gold Star (~3% in POP 5) / Pokémon-ex (~12%) / POP Holo or Rare
+  const hitRoll = Math.random()
+  let card2: SlotPlan
+  if (setId === 'pop5' && hitRoll < 0.035 && goldStars.length > 0) {
+    card2 = {
+      brief: pickRandomUnique(goldStars, used, usedNames, fallback),
+      slotLabel: 'POP SERIES 5 GOLD STAR ☆ CHASE!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Gold Star',
+      overrideDisplayRarity: 'POP Gold Star ☆',
+    }
+  } else if (hitRoll < 0.14 && exOrUltra.length > 0) {
+    card2 = {
+      brief: pickRandomUnique(exOrUltra, used, usedNames, fallback),
+      slotLabel: 'POP Series Pokémon-ex Hit!',
+      finish: 'ultra-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Ultra Rare',
+    }
+  } else if (hitRoll < 0.48 && rarePool.length > 0) {
+    card2 = {
+      brief: pickRandomUnique(rarePool, used, usedNames, fallback),
+      slotLabel: 'POP Series Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+      overrideDisplayRarity: 'POP Series Holo Rare',
+    }
+  } else {
+    card2 = {
+      brief: pickRandomUnique(rarePool.length > 0 ? rarePool : pools.allInSet, used, usedNames, fallback),
+      slotLabel: 'POP Series Rare',
+      finish: 'normal',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Rare',
+    }
+  }
+
+  const card1: SlotPlan = {
+    brief: pickRandomUnique(
+      commonUncommonPool.length > 0 ? commonUncommonPool : pools.allInSet,
+      used,
+      usedNames,
+      fallback,
+    ),
+    slotLabel: 'POP Promo Card #1',
+    finish: 'normal',
+    hitTier: 0,
+    isReverseHolo: false,
+    fallbackRarity: 'Common',
+  }
+
+  return { rawSlots: [card1, card2], trickMoveCount: 0 }
+}
+
 function extractMarketPriceUsd(
   detail: DetailedCardResponse | null,
   finish: CardFinish,
@@ -2916,10 +3205,33 @@ export async function generateStandardBoosterPack(
     const built30 = build30thCelebrationSlots(pools30)
     rawSlots = built30.rawSlots
     trickMoveCount = built30.trickMoveCount
+  } else if (ruleProfile.kind === 'firstpartner-illustration-3') {
+    const built = await buildFirstPartnerIllustration3Slots(setOption.id, setOption.name)
+    rawSlots = built.rawSlots
+    trickMoveCount = built.trickMoveCount
+  } else if (ruleProfile.kind === 'firstpartner-2021-3') {
+    const built = await buildFirstPartner2021Slots(setOption.id, setOption.name)
+    rawSlots = built.rawSlots
+    trickMoveCount = built.trickMoveCount
+  } else if (ruleProfile.kind === 'trick-or-trade-3') {
+    const built = await buildTrickOrTrade3Slots(setOption.id, setOption.name)
+    rawSlots = built.rawSlots
+    trickMoveCount = built.trickMoveCount
+  } else if (ruleProfile.kind === 'mcdonalds-4') {
+    const built = await buildMcDonalds4Slots(setOption.id, setOption.name)
+    rawSlots = built.rawSlots
+    trickMoveCount = built.trickMoveCount
+  } else if (ruleProfile.kind === 'general-mills-3') {
+    const built = await buildGeneralMills3Slots(setOption.id, setOption.name)
+    rawSlots = built.rawSlots
+    trickMoveCount = built.trickMoveCount
   } else {
     const pools = await buildSetScopedPools(allPools, setOption)
     let built: BuiltPackSlots
     switch (ruleProfile.kind) {
+      case 'pop-series-2':
+        built = buildPopSeries2Slots(pools, setOption.id)
+        break
       case 'cel25-celebrations':
         built = await buildCel25CelebrationsSlots(pools)
         break

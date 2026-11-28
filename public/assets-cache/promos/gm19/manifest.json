@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gm19-01",
+    "localId": "28/73",
+    "name": "Pikachu",
+    "rarity": "Sequins Holo Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/gm19/01.jpg",
+    "marketPriceUsd": 21.04
+  },
+  {
+    "id": "gm19-02",
+    "localId": "1/73",
+    "name": "Bulbasaur",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm19/02.jpg",
+    "marketPriceUsd": 38.31
+  },
+  {
+    "id": "gm19-03",
+    "localId": "18a/147",
+    "name": "Charmander",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm19/03.jpg",
+    "marketPriceUsd": 15.68
+  },
+  {
+    "id": "gm19-04",
+    "localId": "57/131",
+    "name": "Cubone",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm19/04.jpg",
+    "marketPriceUsd": 34.13
+  },
+  {
+    "id": "gm19-05",
+    "localId": "101/149",
+    "name": "Eevee",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/gm19/05.jpg",
+    "marketPriceUsd": 15.35
+  }
+]

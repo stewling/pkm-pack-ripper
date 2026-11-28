@@ -1,0 +1,272 @@
+[
+  {
+    "id": "tt22-01",
+    "localId": "057/198",
+    "name": "Gengar (2021 Copyright Date)",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt22/01.jpg",
+    "marketPriceUsd": 1.46
+  },
+  {
+    "id": "tt22-02",
+    "localId": "056/172",
+    "name": "Mewtwo",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt22/02.jpg",
+    "marketPriceUsd": 0.79
+  },
+  {
+    "id": "tt22-03",
+    "localId": "059/189",
+    "name": "Mismagius",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/03.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "tt22-04",
+    "localId": "062/172",
+    "name": "Dusknoir",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/04.jpg",
+    "marketPriceUsd": 0.22
+  },
+  {
+    "id": "tt22-05",
+    "localId": "105/189",
+    "name": "Darkrai",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt22/05.jpg",
+    "marketPriceUsd": 0.3
+  },
+  {
+    "id": "tt22-06",
+    "localId": "033/192",
+    "name": "Chandelure",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt22/06.jpg",
+    "marketPriceUsd": 0.24
+  },
+  {
+    "id": "tt22-07",
+    "localId": "015/192",
+    "name": "Trevenant",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/07.jpg",
+    "marketPriceUsd": 0.22
+  },
+  {
+    "id": "tt22-08",
+    "localId": "077/203",
+    "name": "Gourgeist",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/08.jpg",
+    "marketPriceUsd": 0.23
+  },
+  {
+    "id": "tt22-09",
+    "localId": "081/189",
+    "name": "Mimikyu",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt22/09.jpg",
+    "marketPriceUsd": 0.69
+  },
+  {
+    "id": "tt22-10",
+    "localId": "073/198",
+    "name": "Hatterene",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/10.jpg",
+    "marketPriceUsd": 0.24
+  },
+  {
+    "id": "tt22-11",
+    "localId": "049/203",
+    "name": "Pikachu",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/tt22/11.jpg",
+    "marketPriceUsd": 0.49
+  },
+  {
+    "id": "tt22-12",
+    "localId": "069/163",
+    "name": "Cubone",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/12.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "tt22-13",
+    "localId": "089/163",
+    "name": "Zubat",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/13.jpg",
+    "marketPriceUsd": 0.33
+  },
+  {
+    "id": "tt22-14",
+    "localId": "055/198",
+    "name": "Gastly",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/14.jpg",
+    "marketPriceUsd": 0.23
+  },
+  {
+    "id": "tt22-15",
+    "localId": "056/198",
+    "name": "Haunter",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/15.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "tt22-16",
+    "localId": "102/189",
+    "name": "Spinarak",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/16.jpg",
+    "marketPriceUsd": 0.16
+  },
+  {
+    "id": "tt22-17",
+    "localId": "103/189",
+    "name": "Ariados",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/17.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt22-18",
+    "localId": "093/163",
+    "name": "Murkrow",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/18.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt22-19",
+    "localId": "058/189",
+    "name": "Misdreavus",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/19.jpg",
+    "marketPriceUsd": 0.17
+  },
+  {
+    "id": "tt22-20",
+    "localId": "060/172",
+    "name": "Duskull",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/20.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt22-21",
+    "localId": "061/172",
+    "name": "Dusclops",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/21.jpg",
+    "marketPriceUsd": 0.15
+  },
+  {
+    "id": "tt22-22",
+    "localId": "031/192",
+    "name": "Litwick",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/22.jpg",
+    "marketPriceUsd": 0.17
+  },
+  {
+    "id": "tt22-23",
+    "localId": "032/192",
+    "name": "Lampent",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/23.jpg",
+    "marketPriceUsd": 0.21
+  },
+  {
+    "id": "tt22-24",
+    "localId": "016/264",
+    "name": "Phantump",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/24.jpg",
+    "marketPriceUsd": 0.18
+  },
+  {
+    "id": "tt22-25",
+    "localId": "076/203",
+    "name": "Pumpkaboo",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/25.jpg",
+    "marketPriceUsd": 0.27
+  },
+  {
+    "id": "tt22-26",
+    "localId": "103/189",
+    "name": "Nickit",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/26.jpg",
+    "marketPriceUsd": 0.19
+  },
+  {
+    "id": "tt22-27",
+    "localId": "018/073",
+    "name": "Hatenna",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/27.jpg",
+    "marketPriceUsd": 0.17
+  },
+  {
+    "id": "tt22-28",
+    "localId": "072/198",
+    "name": "Hattrem",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/28.jpg",
+    "marketPriceUsd": 0.21
+  },
+  {
+    "id": "tt22-29",
+    "localId": "082/189",
+    "name": "Sinistea",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/29.jpg",
+    "marketPriceUsd": 0.2
+  },
+  {
+    "id": "tt22-30",
+    "localId": "083/189",
+    "name": "Polteageist",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/tt22/30.jpg",
+    "marketPriceUsd": 0.19
+  }
+]

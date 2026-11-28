@@ -1,0 +1,137 @@
+[
+  {
+    "id": "mc24-01",
+    "localId": "001/015",
+    "name": "Charizard",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/01.jpg",
+    "marketPriceUsd": 2.63
+  },
+  {
+    "id": "mc24-02",
+    "localId": "002/015",
+    "name": "Pikachu",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/02.jpg",
+    "marketPriceUsd": 3.91
+  },
+  {
+    "id": "mc24-03",
+    "localId": "003/015",
+    "name": "Miraidon",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/03.jpg",
+    "marketPriceUsd": 0.7
+  },
+  {
+    "id": "mc24-04",
+    "localId": "004/015",
+    "name": "Jigglypuff",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/04.jpg",
+    "marketPriceUsd": 0.28
+  },
+  {
+    "id": "mc24-05",
+    "localId": "005/015",
+    "name": "Hatenna",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/05.jpg",
+    "marketPriceUsd": 0.34
+  },
+  {
+    "id": "mc24-06",
+    "localId": "006/015",
+    "name": "Dragapult",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/06.jpg",
+    "marketPriceUsd": 0.35
+  },
+  {
+    "id": "mc24-07",
+    "localId": "007/015",
+    "name": "Quagsire",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/07.jpg",
+    "marketPriceUsd": 0.23
+  },
+  {
+    "id": "mc24-08",
+    "localId": "008/015",
+    "name": "Koraidon",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/08.jpg",
+    "marketPriceUsd": 0.61
+  },
+  {
+    "id": "mc24-09",
+    "localId": "009/015",
+    "name": "Umbreon",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/09.jpg",
+    "marketPriceUsd": 1.49
+  },
+  {
+    "id": "mc24-10",
+    "localId": "010/015",
+    "name": "Hydreigon",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/10.jpg",
+    "marketPriceUsd": 0.62
+  },
+  {
+    "id": "mc24-11",
+    "localId": "011/015",
+    "name": "Roaring Moon",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/11.jpg",
+    "marketPriceUsd": 0.56
+  },
+  {
+    "id": "mc24-12",
+    "localId": "012/015",
+    "name": "Dragonite",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/12.jpg",
+    "marketPriceUsd": 5.28
+  },
+  {
+    "id": "mc24-13",
+    "localId": "013/015",
+    "name": "Eevee",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/13.jpg",
+    "marketPriceUsd": 0.4
+  },
+  {
+    "id": "mc24-14",
+    "localId": "014/015",
+    "name": "Rayquaza",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc24/14.jpg",
+    "marketPriceUsd": 1.44
+  },
+  {
+    "id": "mc24-15",
+    "localId": "015/015",
+    "name": "Drampa",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc24/15.jpg",
+    "marketPriceUsd": 1.11
+  }
+]

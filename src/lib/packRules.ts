@@ -7,6 +7,12 @@ export type PackRuleKind =
   | 'det1-detective-pikachu'
   | 'dv1-dragon-vault'
   | 'dc1-double-crisis'
+  | 'firstpartner-illustration-3'
+  | 'firstpartner-2021-3'
+  | 'trick-or-trade-3'
+  | 'mcdonalds-4'
+  | 'general-mills-3'
+  | 'pop-series-2'
   | 'radiant-collection-10'
   | 'wotc-vintage-11'
   | 'lc-firework-11'
@@ -83,6 +89,138 @@ export function getPackRuleProfile(
             'Card 10: Reverse Holo (with Trainer Gallery / Radiant / Amazing Rare bonus chance)',
             'Card 11: Rare Hit Slot (Holo Rare, V/VMAX/VSTAR/GX/EX, Ultra Rare, or Secret Rare)',
           ],
+    }
+  }
+
+  // Promo & Mini Packs: First Partner Illustration Collection (2026) — 3-Card All-IR Starter Pack
+  if (setId === 'fpi1' || setId === 'fpi2' || setId === 'fpi3') {
+    return {
+      kind: 'firstpartner-illustration-3',
+      title: 'First Partner Illustration Collection (3-Card All-IR Promo Pack)',
+      shortBadge: '3-Card All-IR • Starter Promos • No Pack Trick',
+      cardCount: 3,
+      hasBasicEnergy: false,
+      isAllFoil: true,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: true,
+      summaryLine:
+        '3 full-art Illustration Rare First Partner starter cards (no Energy, no Pack Trick)',
+      slotsDescription: [
+        'Cards 1–3: 3 unique Full-Art Illustration Rare First Partner Pokémon from this 9-card Series',
+      ],
+    }
+  }
+
+  // Promo & Mini Packs: First Partner Pack (2021 25th Anniversary) — 3-Card Regional Starter Pack
+  if (setId === 'fpp21') {
+    return {
+      kind: 'firstpartner-2021-3',
+      title: 'First Partner Pack 2021 (3-Card Regional Starter Promo Pack)',
+      shortBadge: '3-Card Regional Starters • 25th Stamp • No Pack Trick',
+      cardCount: 3,
+      hasBasicEnergy: false,
+      isAllFoil: true,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: true,
+      summaryLine:
+        '3 classic First Partner starters from a matching region (Kanto through Galar) with 25th Anniversary stamp',
+      slotsDescription: [
+        'Cards 1–3: Complete 3-starter Grass / Fire / Water trio from one random region (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, or Galar)',
+      ],
+    }
+  }
+
+  // Promo & Mini Packs: Halloween Trick or Trade BOOster Packs (2022–2024) — 3-Card Mini Pack
+  if (seriesId === 'trickortrade' || setId === 'tt22' || setId === 'tt23' || setId === 'tt24') {
+    return {
+      kind: 'trick-or-trade-3',
+      title: 'Halloween Trick or Trade BOOster Pack (3-Card Mini Pack)',
+      shortBadge: '3-Card Halloween Pack • 100% Pumpkin Holo • No Pack Trick',
+      cardCount: 3,
+      hasBasicEnergy: false,
+      isAllFoil: false,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: true,
+      summaryLine:
+        '3 Pikachu-pumpkin-stamped Halloween cards (2 Non-Holo + 1 Guaranteed Cosmos Holo, no Pack Trick)',
+      slotsDescription: [
+        'Cards 1–2: 2 × Trick or Trade Pumpkin-Stamped Non-Holo cards',
+        'Card 3 (100% Guaranteed): Trick or Trade Pumpkin-Stamped Cosmos Holo Rare!',
+      ],
+    }
+  }
+
+  // Promo & Mini Packs: McDonald's Collection Happy Meal Packs (2021–2024) — 4-Card Promo Pack
+  if (seriesId === 'mcdonalds' || /^mc2\d$/.test(setId)) {
+    return {
+      kind: 'mcdonalds-4',
+      title: "McDonald's Collection Happy Meal Pack (4-Card Promo Pack)",
+      shortBadge: '4-Card Happy Meal • 100% Confetti Holo • No Pack Trick',
+      cardCount: 4,
+      hasBasicEnergy: false,
+      isAllFoil: false,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: true,
+      summaryLine:
+        "4 McDonald's Happy Meal cards (3 Non-Holo + 1 Guaranteed Confetti Holo, no Pack Trick)",
+      slotsDescription: [
+        "Cards 1–3: 3 × McDonald's Collection Non-Holo Promo cards",
+        "Card 4 (100% Guaranteed): McDonald's Exclusive Confetti Holo!",
+      ],
+    }
+  }
+
+  // Promo & Mini Packs: General Mills Cereal Promo Packs (2019 & 2021) — 3-Card Cereal Pack
+  if (seriesId === 'generalmills' || setId === 'gm19' || setId === 'gm21') {
+    return {
+      kind: 'general-mills-3',
+      title: 'General Mills Cereal Promo Pack (3-Card Mini Pack)',
+      shortBadge: '3-Card Cereal Pack • 100% Sequins Holo Pikachu • No Pack Trick',
+      cardCount: 3,
+      hasBasicEnergy: false,
+      isAllFoil: false,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: true,
+      summaryLine:
+        '3 General Mills cereal promo cards: 2 Non-Holo Promos + 1 Guaranteed Sequins Holo Pikachu!',
+      slotsDescription: [
+        'Cards 1–2: 2 × General Mills Cereal Non-Holo Promo cards',
+        'Card 3 (100% Guaranteed): Sequins Holo Promo Pikachu!',
+      ],
+    }
+  }
+
+  // Promo & Mini Packs: POP Series 1–9 (2004–2009) — 2-Card Organized Play Promo Pack
+  if (seriesId === 'pop' || /^pop[1-9]$/.test(setId)) {
+    const isPop5 = setId === 'pop5'
+    return {
+      kind: 'pop-series-2',
+      title: isPop5
+        ? 'POP Series 5 (2-Card League Pack • Umbreon ☆ & Espeon ☆ Chase)'
+        : 'POP Series (2-Card Organized Play Promo Pack)',
+      shortBadge: isPop5
+        ? '2-Card POP Pack • Gold Star Chase • No Pack Trick'
+        : '2-Card POP Promo Pack • No Pack Trick',
+      cardCount: 2,
+      hasBasicEnergy: false,
+      isAllFoil: false,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: false,
+      summaryLine: isPop5
+        ? '2 Organized Play promo cards (1 Common/Uncommon + 1 Rare / Delta Holo / Umbreon ☆ or Espeon ☆!)'
+        : '2 Organized Play promo cards (1 Common/Uncommon + 1 Rare / Holo / Pokémon-ex, no Pack Trick)',
+      slotsDescription: [
+        'Card 1: 1 × POP Series Common or Uncommon promo card',
+        isPop5
+          ? 'Card 2 (Hit Slot): POP Series 5 Rare / Holo — upgrades to ultra-scarce Gold Star Umbreon ☆ or Espeon ☆ (~3%)!'
+          : 'Card 2 (Hit Slot): POP Series Rare / Holo — upgrades to Pokémon-ex (~12%)!',
+      ],
     }
   }
 

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "mc23-01",
+    "localId": "001/015",
+    "name": "Sprigatito",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/01.jpg",
+    "marketPriceUsd": 2.07
+  },
+  {
+    "id": "mc23-02",
+    "localId": "002/015",
+    "name": "Fuecoco",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/02.jpg",
+    "marketPriceUsd": 1.7
+  },
+  {
+    "id": "mc23-03",
+    "localId": "003/015",
+    "name": "Quaxly",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/03.jpg",
+    "marketPriceUsd": 1.28
+  },
+  {
+    "id": "mc23-04",
+    "localId": "004/015",
+    "name": "Cetoddle",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/04.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "mc23-05",
+    "localId": "005/015",
+    "name": "Cetitan",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/05.jpg",
+    "marketPriceUsd": 0.49
+  },
+  {
+    "id": "mc23-06",
+    "localId": "006/015",
+    "name": "Pikachu",
+    "rarity": "Promo",
+    "isHoloCandidate": true,
+    "imageUrl": "/assets-cache/promos/mc23/06.jpg",
+    "marketPriceUsd": 9.2
+  },
+  {
+    "id": "mc23-07",
+    "localId": "007/015",
+    "name": "Pawmi",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/07.jpg",
+    "marketPriceUsd": 0.31
+  },
+  {
+    "id": "mc23-08",
+    "localId": "008/015",
+    "name": "Kilowattrel",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/08.jpg",
+    "marketPriceUsd": 0.27
+  },
+  {
+    "id": "mc23-09",
+    "localId": "009/015",
+    "name": "Flittle",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/09.jpg",
+    "marketPriceUsd": 0.27
+  },
+  {
+    "id": "mc23-10",
+    "localId": "010/015",
+    "name": "Sandaconda",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/10.jpg",
+    "marketPriceUsd": 0.27
+  },
+  {
+    "id": "mc23-11",
+    "localId": "011/015",
+    "name": "Klawf",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/11.jpg",
+    "marketPriceUsd": 0.48
+  },
+  {
+    "id": "mc23-12",
+    "localId": "012/015",
+    "name": "Blissey",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/12.jpg",
+    "marketPriceUsd": 0.28
+  },
+  {
+    "id": "mc23-13",
+    "localId": "013/015",
+    "name": "Tandemaus",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/13.jpg",
+    "marketPriceUsd": 0.75
+  },
+  {
+    "id": "mc23-14",
+    "localId": "014/015",
+    "name": "Cyclizar",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/14.jpg",
+    "marketPriceUsd": 0.25
+  },
+  {
+    "id": "mc23-15",
+    "localId": "015/015",
+    "name": "Kirlia",
+    "rarity": "Promo",
+    "isHoloCandidate": false,
+    "imageUrl": "/assets-cache/promos/mc23/15.jpg",
+    "marketPriceUsd": 0.67
+  }
+]

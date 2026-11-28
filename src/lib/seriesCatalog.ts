@@ -2,7 +2,7 @@ import type { PackTrickMode } from '../types'
 
 export type SeriesId = string
 
-export type EraGroup = 'featured' | 'modern' | 'mid' | 'classic' | 'vintage'
+export type EraGroup = 'featured' | 'modern' | 'mid' | 'classic' | 'vintage' | 'promo'
 
 export interface BoosterSeriesConfig {
   id: SeriesId
@@ -370,6 +370,134 @@ export const EXCLUDED_SERIES_IDS = new Set<string>([
   'mc',
   'tcgp',
 ])
+
+/** Dedicated Limited & Promo Mini-Pack Series (Halloween, McDonald's, First Partner Illustration, General Mills, POP Series) */
+export const PROMO_MINI_SERIES: BoosterSeriesConfig[] = [
+  {
+    id: 'firstpartner',
+    name: 'First Partner Illustration & Packs',
+    shortName: 'First Partner',
+    years: '2021–2026',
+    era: 'promo',
+    tagline: '3-Card Starter Illustration Rare & 25th Anniversary First Partner Promo Packs',
+    defaultTrickMode: 'modern',
+    accentPrimary: '#34d399',
+    accentSecondary: '#facc15',
+    foilBg: 'linear-gradient(165deg, #064e3b 0%, #0f766e 48%, #1e3a8a 100%)',
+  },
+  {
+    id: 'trickortrade',
+    name: 'Halloween — Trick or Trade BOOster',
+    shortName: 'Trick or Trade',
+    years: '2022–2024',
+    era: 'promo',
+    tagline: '3-Card Halloween BOOster Packs with Guaranteed Pumpkin-Stamped Holo',
+    defaultTrickMode: 'modern',
+    accentPrimary: '#fb923c',
+    accentSecondary: '#a855f7',
+    foilBg: 'linear-gradient(165deg, #2e1065 0%, #581c87 48%, #9a3412 100%)',
+  },
+  {
+    id: 'mcdonalds',
+    name: "McDonald's Collection Happy Meal",
+    shortName: "McDonald's",
+    years: '2021–2024',
+    era: 'promo',
+    tagline: '4-Card Happy Meal Promo Packs with Guaranteed Confetti Holo',
+    defaultTrickMode: 'modern',
+    accentPrimary: '#facc15',
+    accentSecondary: '#ef4444',
+    foilBg: 'linear-gradient(165deg, #7f1d1d 0%, #b91c1c 48%, #a16207 100%)',
+  },
+  {
+    id: 'generalmills',
+    name: 'General Mills Cereal Promos',
+    shortName: 'General Mills',
+    years: '2019–2021',
+    era: 'promo',
+    tagline: '3-Card Cereal Box Mini Packs with Guaranteed Sequins Holo Pikachu',
+    defaultTrickMode: 'modern',
+    accentPrimary: '#fde047',
+    accentSecondary: '#38bdf8',
+    foilBg: 'linear-gradient(165deg, #1e3a8a 0%, #0369a1 48%, #ca8a04 100%)',
+  },
+  {
+    id: 'pop',
+    name: 'POP Series (Organized Play)',
+    shortName: 'POP Series',
+    years: '2004–2009',
+    era: 'promo',
+    tagline: '2-Card League Promo Packs — Pokémon-ex & Legendary Umbreon ☆ / Espeon ☆',
+    defaultTrickMode: 'classic',
+    accentPrimary: '#38bdf8',
+    accentSecondary: '#f472b6',
+    foilBg: 'linear-gradient(165deg, #0f172a 0%, #1d4ed8 46%, #7e22ce 100%)',
+  },
+]
+
+const promoSeriesById = new Map(PROMO_MINI_SERIES.map((s) => [s.id, s]))
+
+function makePromoSet(
+  id: string,
+  name: string,
+  seriesId: string,
+  years: string,
+  cardCount: number,
+  opts?: { chaseExt?: 'jpg' | 'webp'; hasLogo?: boolean },
+): BoosterSetOption {
+  const s = promoSeriesById.get(seriesId)!
+  const chaseExt = opts?.chaseExt ?? 'jpg'
+  return {
+    id,
+    name,
+    seriesId: s.id,
+    seriesName: s.name,
+    era: 'promo',
+    years,
+    cardCount,
+    logoUrl: opts?.hasLogo ? `/assets-cache/logos/${id}.webp` : undefined,
+    officialPackArtUrl: `/assets-cache/packs/${id}.jpg`,
+    featuredCardImageUrl: `/assets-cache/chase/${id}.${chaseExt}`,
+    defaultTrickMode: s.defaultTrickMode,
+    accentPrimary: s.accentPrimary,
+    accentSecondary: s.accentSecondary,
+    foilBg: s.foilBg,
+  }
+}
+
+export const PROMO_MINI_SETS: BoosterSetOption[] = [
+  // First Partner Illustration Collection (2026) & First Partner Pack (2021)
+  makePromoSet('fpi3', 'First Partner Illustration Series 3', 'firstpartner', '2026', 9),
+  makePromoSet('fpi2', 'First Partner Illustration Series 2', 'firstpartner', '2026', 9),
+  makePromoSet('fpi1', 'First Partner Illustration Series 1', 'firstpartner', '2026', 9),
+  makePromoSet('fpp21', 'First Partner Pack (25th Anniv.)', 'firstpartner', '2021', 24),
+
+  // Halloween — Trick or Trade BOOster Packs (2022–2024)
+  makePromoSet('tt24', 'Trick or Trade 2024', 'trickortrade', '2024', 30),
+  makePromoSet('tt23', 'Trick or Trade 2023', 'trickortrade', '2023', 30),
+  makePromoSet('tt22', 'Trick or Trade 2022', 'trickortrade', '2022', 30),
+
+  // McDonald's Collection Happy Meal 4-Card Packs (2021–2024)
+  makePromoSet('mc24', "McDonald's Dragon Discovery 2024", 'mcdonalds', '2024', 15),
+  makePromoSet('mc23', "McDonald's Match Battle 2023", 'mcdonalds', '2023', 15),
+  makePromoSet('mc22', "McDonald's Match Battle 2022", 'mcdonalds', '2022', 15),
+  makePromoSet('mc21', "McDonald's 25th Anniversary 2021", 'mcdonalds', '2021', 25),
+
+  // General Mills Cereal 3-Card Promo Packs (2019 & 2021)
+  makePromoSet('gm21', 'General Mills 25th Anniversary', 'generalmills', '2021', 6),
+  makePromoSet('gm19', 'General Mills Kanto Promo', 'generalmills', '2019', 5),
+
+  // POP Series 1–9 (2004–2009 — 2-Card Organized Play Packs)
+  makePromoSet('pop9', 'POP Series 9', 'pop', '2009', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop8', 'POP Series 8', 'pop', '2008', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop7', 'POP Series 7', 'pop', '2008', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop6', 'POP Series 6', 'pop', '2007', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop5', 'POP Series 5', 'pop', '2007', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop4', 'POP Series 4', 'pop', '2006', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop3', 'POP Series 3', 'pop', '2006', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop2', 'POP Series 2', 'pop', '2005', 17, { chaseExt: 'webp', hasLogo: true }),
+  makePromoSet('pop1', 'POP Series 1', 'pop', '2004', 17, { chaseExt: 'webp', hasLogo: true }),
+]
 
 export function buildDynamicSeriesConfig(
   id: string,
