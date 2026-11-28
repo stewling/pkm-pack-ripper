@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { CalendarClock, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
+import { ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
   STEWLING_SERIES,
@@ -10,7 +10,6 @@ import {
   type SeriesId,
 } from '../lib/seriesCatalog'
 import { ensurePackPricesLoaded, formatGbp, getPackPricingGbp } from '../lib/packPricing'
-import { formatSyncDate, getNextSundayMidnight } from '../lib/weeklySync'
 import type { PoolStats } from '../types'
 
 interface PackSelectorProps {
@@ -18,7 +17,6 @@ interface PackSelectorProps {
   seriesList: BoosterSeriesConfig[]
   poolStats: PoolStats | null
   loading: boolean
-  lastCheckedAt: Date | null
   newlyDiscoveredNames: string[]
   onSelectSet: (setOption: BoosterSetOption) => void
 }
@@ -39,7 +37,6 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   seriesList,
   poolStats,
   loading,
-  lastCheckedAt,
   newlyDiscoveredNames,
   onSelectSet,
 }) => {
@@ -55,7 +52,6 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   }, [])
 
   const activeSeriesList = seriesList.length > 0 ? seriesList : OFFICIAL_BOOSTER_SERIES
-  const nextSundayText = useMemo(() => formatSyncDate(getNextSundayMidnight()), [])
 
   const availableSeriesInEra = useMemo(() => {
     if (eraFilter === 'all') return activeSeriesList
@@ -187,18 +183,6 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 <X size={14} />
               </button>
             )}
-          </div>
-        </div>
-
-        {/* Weekly Sunday Midnight Auto-Sync Status Bar (read-only schedule display) */}
-        <div className="weekly-sync-bar">
-          <div className="weekly-sync-left">
-            <CalendarClock size={15} />
-            <span>
-              <strong>Weekly Auto-Sync (Sets &amp; Pack Prices):</strong> Every Sunday at 12:00 AM • Next update:{' '}
-              <em>{nextSundayText}</em>
-              {lastCheckedAt && <> • Last updated: {formatSyncDate(lastCheckedAt)}</>}
-            </span>
           </div>
         </div>
 

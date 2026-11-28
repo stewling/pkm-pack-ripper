@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen,
+  CalendarClock,
   LayoutGrid,
   Palette,
   RefreshCw,
@@ -19,7 +20,9 @@ import {
   type BoosterSetOption,
 } from './lib/seriesCatalog'
 import {
+  formatSyncDate,
   getLastBrowserSyncTime,
+  getNextSundayMidnight,
   isDueForSundaySync,
   recordBrowserSyncTime,
   scheduleSundayMidnightCheck,
@@ -119,6 +122,7 @@ export const App: React.FC = () => {
   const [, setFxLoadedTick] = useState(0)
 
   const activeThemeDef = getThemeById(themeId)
+  const nextSundayText = useMemo(() => formatSyncDate(getNextSundayMidnight()), [])
 
   useEffect(() => {
     void ensureExchangeRatesLoaded().then(() => {
@@ -409,7 +413,6 @@ export const App: React.FC = () => {
             seriesList={seriesList}
             poolStats={poolStats}
             loading={catalogLoading}
-            lastCheckedAt={lastCheckedAt}
             newlyDiscoveredNames={newlyDiscoveredNames}
             onSelectSet={handleSelectSet}
           />
@@ -443,63 +446,74 @@ export const App: React.FC = () => {
         </main>
 
         <footer className="app-footer">
-          <span className="footer-credit">Vibecoded with Google Antigravity</span>
+          <div className="footer-main-row">
+            <span className="footer-credit">Vibecoded with Google Antigravity</span>
 
-          <div
-            className="footer-session-stats"
-            title="Compares today's current sealed booster pack market selling prices vs original UK retail RRP when each ripped pack was released"
-          >
-            <span>
-              Session:{' '}
-              <strong>
-                {sessionStats.packsOpened}{' '}
-                {sessionStats.packsOpened === 1 ? 'pack' : 'packs'}
-              </strong>{' '}
-              opened
-            </span>
-            <span className="footer-sep">•</span>
-            <span>
-              Cost to open today:{' '}
-              <strong className="footer-cost-value">
-                {formatGbp(sessionStats.todayCostGbp)}
-              </strong>
-            </span>
-            <span className="footer-sep">•</span>
-            <span>
-              Release RRP total:{' '}
-              <strong className="footer-rrp-value">
-                {formatGbp(sessionStats.releaseRrpGbp)}
-              </strong>
-            </span>
+            <div
+              className="footer-session-stats"
+              title="Compares today's current sealed booster pack market selling prices vs original UK retail RRP when each ripped pack was released"
+            >
+              <span>
+                Session:{' '}
+                <strong>
+                  {sessionStats.packsOpened}{' '}
+                  {sessionStats.packsOpened === 1 ? 'pack' : 'packs'}
+                </strong>{' '}
+                opened
+              </span>
+              <span className="footer-sep">•</span>
+              <span>
+                Cost to open today:{' '}
+                <strong className="footer-cost-value">
+                  {formatGbp(sessionStats.todayCostGbp)}
+                </strong>
+              </span>
+              <span className="footer-sep">•</span>
+              <span>
+                Release RRP total:{' '}
+                <strong className="footer-rrp-value">
+                  {formatGbp(sessionStats.releaseRrpGbp)}
+                </strong>
+              </span>
+            </div>
+
+            <div className="footer-controls">
+              <button
+                type="button"
+                className="nav-pill-btn theme-trigger-btn"
+                onClick={() => setShowThemes(true)}
+                title={`Theme: ${activeThemeDef.name}`}
+              >
+                <Palette size={15} />
+                <span>Theme: {activeThemeDef.name}</span>
+                <span
+                  className="theme-nav-swatch"
+                  style={{
+                    background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
+                  }}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={handleToggleMute}
+                aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+                title={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+              >
+                {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+              </button>
+            </div>
           </div>
 
-          <div className="footer-controls">
-            <button
-              type="button"
-              className="nav-pill-btn theme-trigger-btn"
-              onClick={() => setShowThemes(true)}
-              title={`Theme: ${activeThemeDef.name}`}
-            >
-              <Palette size={15} />
-              <span>Theme: {activeThemeDef.name}</span>
-              <span
-                className="theme-nav-swatch"
-                style={{
-                  background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
-                }}
-                aria-hidden="true"
-              />
-            </button>
-
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={handleToggleMute}
-              aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-              title={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            >
-              {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-            </button>
+          <div className="footer-sync-row">
+            <CalendarClock size={14} />
+            <span>
+              <strong>Weekly Auto-Sync (Sets &amp; Pack Prices):</strong> Every Sunday at 12:00 AM • Next update:{' '}
+              <em>{nextSundayText}</em>
+              {lastCheckedAt && <> • Last updated: {formatSyncDate(lastCheckedAt)}</>}
+            </span>
           </div>
         </footer>
       </div>
