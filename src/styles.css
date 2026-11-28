@@ -4943,3 +4943,36 @@ body,
   align-items: center;
   gap: 8px;
 }
+
+
+.footer-session-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--card-surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-session-stats strong {
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.footer-cost-value {
+  color: var(--gold) !important;
+}
+
+.footer-session-stats small {
+  opacity: 0.78;
+  font-size: 0.72rem;
+}
+
+.footer-sep {
+  opacity: 0.45;
+}

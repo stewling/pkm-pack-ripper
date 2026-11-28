@@ -59,6 +59,19 @@ import { ThemeModal } from './components/ThemeModal'
 
 type Stage = 'selector' | 'sealed' | 'pack-trick' | 'revealing' | 'summary'
 
+const UK_PACK_RRP_GBP = 4.29
+const SESSION_PACKS_KEY = 'stewling_session_packs_v1'
+
+function loadSessionPacksOpened(): number {
+  try {
+    const raw = sessionStorage.getItem(SESSION_PACKS_KEY)
+    const parsed = raw ? Number.parseInt(raw, 10) : 0
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+  } catch {
+    return 0
+  }
+}
+
 export const App: React.FC = () => {
   const [stage, setStage] = useState<Stage>('selector')
   const [allSets, setAllSets] = useState<BoosterSetOption[]>([])
@@ -78,6 +91,9 @@ export const App: React.FC = () => {
   const [userCookieId] = useState<string>(() => getOrCreateUserCookieId())
   const [binder, setBinder] = useState<SavedBinderEntry[]>(() => loadBinderFromCookies())
   const [packsRipped, setPacksRipped] = useState<number>(() => loadPacksRippedFromCookie())
+  const [sessionPacksOpened, setSessionPacksOpened] = useState<number>(() =>
+    loadSessionPacksOpened(),
+  )
   const [showBinder, setShowBinder] = useState(false)
   const [showFormula, setShowFormula] = useState(false)
   const [showThemes, setShowThemes] = useState(false)
@@ -234,6 +250,16 @@ export const App: React.FC = () => {
     setPacksRipped((prev) => {
       const next = prev + 1
       savePacksRippedToCookie(next)
+      return next
+    })
+
+    setSessionPacksOpened((prev) => {
+      const next = prev + 1
+      try {
+        sessionStorage.setItem(SESSION_PACKS_KEY, String(next))
+      } catch {
+        // Ignore storage errors
+      }
       return next
     })
   }, [])
@@ -412,6 +438,27 @@ export const App: React.FC = () => {
 
         <footer className="app-footer">
           <span className="footer-credit">Vibecoded with Google Antigravity</span>
+
+          <div
+            className="footer-session-stats"
+            title={`Calculated using £${UK_PACK_RRP_GBP.toFixed(2)} UK RRP per single English Pokémon TCG booster pack`}
+          >
+            <span>
+              Session:{' '}
+              <strong>
+                {sessionPacksOpened} {sessionPacksOpened === 1 ? 'pack' : 'packs'}
+              </strong>{' '}
+              opened
+            </span>
+            <span className="footer-sep">•</span>
+            <span>
+              Est. Cost:{' '}
+              <strong className="footer-cost-value">
+                £{(sessionPacksOpened * UK_PACK_RRP_GBP).toFixed(2)}
+              </strong>{' '}
+              <small>(£{UK_PACK_RRP_GBP.toFixed(2)} UK RRP)</small>
+            </span>
+          </div>
 
           <div className="footer-controls">
             <button
