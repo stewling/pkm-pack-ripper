@@ -1,0 +1,10 @@
+services:
+  pkm-pack-ripper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stewling-pkm-pack-ripper:latest
+    container_name: stewling-pkm-pack-ripper
+    ports:
+      - "6733:6733"
+    restart: unless-stopped

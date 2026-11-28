@@ -1,0 +1,341 @@
+import React, { useMemo, useState } from 'react'
+import { ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
+import {
+  OFFICIAL_BOOSTER_SERIES,
+  STEWLING_SERIES,
+  STEWLING_SET_OPTION,
+  type BoosterSeriesConfig,
+  type BoosterSetOption,
+  type EraGroup,
+  type SeriesId,
+} from '../lib/seriesCatalog'
+import type { PoolStats } from '../types'
+
+interface PackSelectorProps {
+  sets: BoosterSetOption[]
+  poolStats: PoolStats | null
+  loading: boolean
+  onSelectSet: (setOption: BoosterSetOption) => void
+}
+
+type EraFilter = 'all' | Exclude<EraGroup, 'featured'>
+
+const ERA_FILTERS: Array<{ id: EraFilter; label: string }> = [
+  { id: 'all', label: 'All Eras' },
+  { id: 'modern', label: 'Modern (2020–2026)' },
+  { id: 'mid', label: 'Mid-Era (2011–2019)' },
+  { id: 'classic', label: 'Classic (2003–2011)' },
+  { id: 'vintage', label: 'Vintage WotC (1999–2003)' },
+]
+
+export const PackSelector: React.FC<PackSelectorProps> = ({
+  sets,
+  poolStats,
+  loading,
+  onSelectSet,
+}) => {
+  const [eraFilter, setEraFilter] = useState<EraFilter>('all')
+  const [seriesFilter, setSeriesFilter] = useState<SeriesId | 'all'>('all')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const availableSeriesInEra = useMemo(() => {
+    if (eraFilter === 'all') return OFFICIAL_BOOSTER_SERIES
+    return OFFICIAL_BOOSTER_SERIES.filter((s) => s.era === eraFilter)
+  }, [eraFilter])
+
+  const handleSelectEra = (nextEra: EraFilter) => {
+    setEraFilter(nextEra)
+    setSeriesFilter('all')
+  }
+
+  const groupedBySeries = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    const groups: Array<{ series: BoosterSeriesConfig; sets: BoosterSetOption[] }> = []
+
+    for (const series of availableSeriesInEra) {
+      if (seriesFilter !== 'all' && series.id !== seriesFilter) continue
+      const matchingSets = sets.filter((st) => {
+        if (st.seriesId !== series.id) return false
+        if (!q) return true
+        return (
+          st.name.toLowerCase().includes(q) ||
+          st.id.toLowerCase().includes(q) ||
+          series.name.toLowerCase().includes(q) ||
+          series.years.toLowerCase().includes(q)
+        )
+      })
+      if (matchingSets.length > 0) {
+        groups.push({ series, sets: matchingSets })
+      }
+    }
+    return groups
+  }, [availableSeriesInEra, seriesFilter, sets, searchQuery])
+
+  const totalVisibleSets = useMemo(
+    () => groupedBySeries.reduce((sum, g) => sum + g.sets.length, 0),
+    [groupedBySeries],
+  )
+
+  const setCountBySeries = useMemo(() => {
+    const map: Record<string, number> = {}
+    for (const st of sets) {
+      map[st.seriesId] = (map[st.seriesId] || 0) + 1
+    }
+    return map
+  }, [sets])
+
+  return (
+    <div className="selector-stage">
+      {/* Featured Hero: Signature Stewling Pokemon Card Booster Pack */}
+      <section
+        className="stewling-hero-card"
+        onClick={() => onSelectSet(STEWLING_SET_OPTION)}
+      >
+        <div className="stewling-hero-mini-pack" aria-hidden="true">
+          <div className="mini-foil-crimp" />
+          <div className="mini-foil-body">
+            <div className="mini-foil-shine" />
+            <span className="mini-foil-badge">ALL SETS</span>
+            <div className="mini-foil-orb" />
+            <div className="mini-foil-title">STEWLING</div>
+            <div className="mini-foil-sub">POKEMON CARD BOOSTER PACK</div>
+          </div>
+          <div className="mini-foil-crimp" />
+        </div>
+
+        <div className="stewling-hero-copy">
+          <span className="hero-eyebrow">
+            <Sparkles size={13} />
+            SIGNATURE COLLECTOR PACK • ALL RELEASED SETS
+          </span>
+          <h2>{STEWLING_SERIES.name}</h2>
+          <p>{STEWLING_SERIES.tagline}</p>
+
+          <div className="hero-meta-pills">
+            <span className="hero-pill">
+              <Layers size={13} />
+              {poolStats
+                ? `${poolStats.totalCardsAvailable.toLocaleString()} Live Cards • ${sets.length || poolStats.setsCount} Booster Sets`
+                : 'Connecting to Live Pokémon TCG Catalog…'}
+            </span>
+            <span className="hero-pill">Standard Booster Formula</span>
+            <span className="hero-pill">1-From-Back Pack Trick</span>
+          </div>
+
+          <button
+            type="button"
+            className="btn-primary hero-rip-btn"
+            onClick={(e) => {
+              e.stopPropagation()
+              onSelectSet(STEWLING_SET_OPTION)
+            }}
+          >
+            Rip Stewling Booster Pack
+            <ChevronRight size={17} />
+          </button>
+        </div>
+      </section>
+
+      {/* All Released Booster Sets Grouped by Era & Series */}
+      <section className="series-shelf-section">
+        <div className="series-shelf-header">
+          <div>
+            <h3>
+              All Released Booster Pack Sets
+              {sets.length > 0 && <span className="sets-total-count"> ({totalVisibleSets})</span>}
+            </h3>
+            <p>
+              Every expansion has its own foil pack and pulls exclusively from cards released in that set
+            </p>
+          </div>
+
+          <div className="set-search-box">
+            <Search size={15} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search set (e.g. 151, Base Set, Evolving Skies)…"
+              aria-label="Search booster pack sets"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Era Tabs */}
+        <div className="filter-stack">
+          <div className="era-filter-bar" role="tablist" aria-label="Filter booster sets by era">
+            {ERA_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={eraFilter === f.id}
+                className={eraFilter === f.id ? 'active' : ''}
+                onClick={() => handleSelectEra(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Series Quick-Filter Chips */}
+          <div className="series-jump-bar" role="tablist" aria-label="Filter by series">
+            <button
+              type="button"
+              className={seriesFilter === 'all' ? 'active' : ''}
+              onClick={() => setSeriesFilter('all')}
+            >
+              All Series
+            </button>
+            {availableSeriesInEra.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={seriesFilter === s.id ? 'active' : ''}
+                onClick={() => setSeriesFilter(s.id)}
+              >
+                <span>{s.shortName}</span>
+                {setCountBySeries[s.id] ? (
+                  <small>{setCountBySeries[s.id]}</small>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {loading && sets.length === 0 ? (
+          <div className="sets-loading-box">
+            <span className="spinner-dot" />
+            <span>Loading all released Pokémon TCG booster sets…</span>
+          </div>
+        ) : groupedBySeries.length === 0 ? (
+          <div className="sets-empty-box">
+            <p>No booster sets matched &ldquo;{searchQuery}&rdquo;. Try another set or clear filters.</p>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => {
+                setSearchQuery('')
+                setEraFilter('all')
+                setSeriesFilter('all')
+              }}
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="series-groups-list">
+            {groupedBySeries.map(({ series, sets: seriesSets }) => (
+              <div key={series.id} className="series-group-block">
+                <div className="series-group-heading">
+                  <div className="series-group-title-wrap">
+                    {series.logoUrl && (
+                      <img
+                        src={series.logoUrl}
+                        alt={`${series.name} series logo`}
+                        className="series-group-logo"
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    )}
+                    <div>
+                      <h4>{series.name} Series</h4>
+                      <span>
+                        {series.years} • {seriesSets.length}{' '}
+                        {seriesSets.length === 1 ? 'Booster Set' : 'Booster Sets'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="set-pack-grid">
+                  {seriesSets.map((setItem) => (
+                    <button
+                      key={setItem.id}
+                      type="button"
+                      className="set-pack-card"
+                      style={
+                        {
+                          '--series-accent': setItem.accentPrimary,
+                          '--series-accent-2': setItem.accentSecondary,
+                          '--series-foil-bg': setItem.foilBg,
+                        } as React.CSSProperties
+                      }
+                      onClick={() => onSelectSet(setItem)}
+                    >
+                      {/* Miniature Metallic Foil Booster Pack Preview: Top Chase Card BG + Centered Set Logo */}
+                      <div className="set-mini-foil-wrap">
+                        <div className="set-mini-crimp" />
+                        <div className="set-mini-foil-body">
+                          <div className="set-mini-sheen" aria-hidden="true" />
+
+                          {setItem.featuredCardImageUrl && (
+                            <img
+                              src={setItem.featuredCardImageUrl}
+                              alt=""
+                              aria-hidden="true"
+                              className="set-mini-cover-bg"
+                              loading="lazy"
+                              draggable={false}
+                            />
+                          )}
+                          <div className="set-mini-cover-scrim" aria-hidden="true" />
+
+                          <div className="set-mini-logo-stage">
+                            {setItem.logoUrl ? (
+                              <img
+                                src={setItem.logoUrl}
+                                alt={`${setItem.name} logo`}
+                                className="set-mini-logo-img"
+                                loading="lazy"
+                                draggable={false}
+                              />
+                            ) : (
+                              <span className="set-mini-text-logo">{setItem.name}</span>
+                            )}
+                          </div>
+
+                          {setItem.symbolUrl && (
+                            <img
+                              src={setItem.symbolUrl}
+                              alt=""
+                              aria-hidden="true"
+                              className="set-mini-symbol"
+                              loading="lazy"
+                              draggable={false}
+                            />
+                          )}
+                        </div>
+                        <div className="set-mini-crimp" />
+                      </div>
+
+                      <div className="set-pack-meta">
+                        <strong title={setItem.name}>{setItem.name}</strong>
+                        <div className="set-pack-meta-row">
+                          <span>{setItem.cardCount} cards</span>
+                          <span className="series-rip-cta">
+                            Rip <ChevronRight size={13} />
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}
