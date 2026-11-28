@@ -3416,3 +3416,106 @@ select {
     gap: 10px;
   }
 }
+
+
+/* ======================================================
+   WEEKLY SUNDAY MIDNIGHT AUTO-SYNC BAR & NEW SET BADGE
+   ====================================================== */
+.weekly-sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  flex-wrap: wrap;
+}
+
+.weekly-sync-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weekly-sync-left svg {
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.weekly-sync-left strong {
+  color: #f8fafc;
+}
+
+.weekly-sync-left em {
+  font-style: normal;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.sync-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sync-now-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.75);
+}
+
+.sync-now-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.spin-icon {
+  animation: spin 0.9s linear infinite;
+}
+
+.new-sets-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(56, 189, 248, 0.16));
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+  font-size: 0.84rem;
+}
+
+.new-sets-banner strong {
+  color: #ecfdf5;
+}
+
+.set-mini-foil-wrap {
+  position: relative;
+}
+
+.set-new-badge {
+  position: absolute;
+  top: 14px;
+  left: 7px;
+  z-index: 8;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #022c22;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.55);
+}

@@ -1,23 +1,6 @@
 import type { PackTrickMode } from '../types'
 
-export type SeriesId =
-  | 'stewling'
-  | 'me'
-  | 'sv'
-  | 'swsh'
-  | 'sm'
-  | 'xy'
-  | 'bw'
-  | 'col'
-  | 'hgss'
-  | 'pl'
-  | 'dp'
-  | 'ex'
-  | 'ecard'
-  | 'lc'
-  | 'neo'
-  | 'gym'
-  | 'base'
+export type SeriesId = string
 
 export type EraGroup = 'featured' | 'modern' | 'mid' | 'classic' | 'vintage'
 
@@ -57,6 +40,8 @@ export interface BoosterSetOption {
   foilBg: string
   /** Optional official gallery/vault subsets folded into this pack's bonus hit slots */
   bonusSubsetIds?: string[]
+  /** Highlighted when discovered by the weekly Sunday midnight set sync */
+  isNew?: boolean
 }
 
 export const STEWLING_SERIES: BoosterSeriesConfig = {
@@ -377,6 +362,35 @@ export const PARENT_TO_BONUS_SUBSETS: Record<string, string[]> = {
 export const BONUS_SUBSET_IDS = new Set<string>(
   Object.values(PARENT_TO_BONUS_SUBSETS).flat(),
 )
+
+export const EXCLUDED_SERIES_IDS = new Set<string>([
+  'misc',
+  'pop',
+  'tk',
+  'mc',
+  'tcgp',
+])
+
+export function buildDynamicSeriesConfig(
+  id: string,
+  name: string,
+  logoUrl?: string,
+): BoosterSeriesConfig {
+  const year = new Date().getFullYear()
+  return {
+    id,
+    name,
+    shortName: name,
+    years: `${year}+`,
+    era: 'modern',
+    tagline: `Newly released ${name} Pokémon TCG booster expansions`,
+    defaultTrickMode: 'modern',
+    logoUrl,
+    accentPrimary: '#34d399',
+    accentSecondary: '#38bdf8',
+    foilBg: 'linear-gradient(165deg, #064e3b 0%, #0f766e 45%, #1e3a8a 100%)',
+  }
+}
 
 export const ALL_BOOSTER_SERIES: BoosterSeriesConfig[] = [
   STEWLING_SERIES,

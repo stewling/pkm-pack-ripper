@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:sets": "node scripts/sync-sets.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",

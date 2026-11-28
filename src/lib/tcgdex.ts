@@ -9,10 +9,13 @@ import type {
 import {
   BONUS_SUBSET_IDS,
   EXCLUDED_NON_BOOSTER_SET_IDS,
+  EXCLUDED_SERIES_IDS,
   OFFICIAL_BOOSTER_SERIES,
   OFFICIAL_SET_PACK_ART,
   PARENT_TO_BONUS_SUBSETS,
   STEWLING_SET_OPTION,
+  buildDynamicSeriesConfig,
+  type BoosterSeriesConfig,
   type BoosterSetOption,
   type SeriesId,
 } from './seriesCatalog'
@@ -105,11 +108,31 @@ interface SetDetailApiResponse {
   cards?: BriefCard[]
 }
 
+interface CatalogSyncFile {
+  lastCheckedAt?: string
+  newlyAddedSetIds?: string[]
+}
+
+export interface BoosterCatalogSnapshot {
+  sets: BoosterSetOption[]
+  seriesList: BoosterSeriesConfig[]
+  newlyAddedIds: string[]
+  serverLastCheckedAt: string | null
+}
+
 let cachedPools: CardPools | null = null
 let loadingPromise: Promise<CardPools> | null = null
-let cachedBoosterSets: BoosterSetOption[] | null = null
-let setsLoadingPromise: Promise<BoosterSetOption[]> | null = null
+let cachedCatalog: BoosterCatalogSnapshot | null = null
+let catalogLoadingPromise: Promise<BoosterCatalogSnapshot> | null = null
 const directSetCardCache = new Map<string, BriefCard[]>()
+
+export function clearBoosterCaches() {
+  cachedPools = null
+  loadingPromise = null
+  cachedCatalog = null
+  catalogLoadingPromise = null
+  directSetCardCache.clear()
+}
 
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url)
@@ -278,19 +301,59 @@ function pickFeaturedCardBySet(pools: CardPools): Map<string, string> {
   return featured
 }
 
-export async function ensureAllBoosterSets(): Promise<BoosterSetOption[]> {
-  if (cachedBoosterSets) return cachedBoosterSets
-  if (setsLoadingPromise) return setsLoadingPromise
+async function fetchServerSyncFile(): Promise<CatalogSyncFile | null> {
+  if (typeof window === 'undefined') return null
+  try {
+    const res = await fetch(`/catalog-sync.json?t=${Date.now()}`, {
+      cache: 'no-store',
+    })
+    if (!res.ok) return null
+    return (await res.json()) as CatalogSyncFile
+  } catch {
+    return null
+  }
+}
 
-  setsLoadingPromise = (async () => {
-    const [pools, seriesResponses] = await Promise.all([
+export async function ensureAllBoosterSets(
+  forceRefresh = false,
+): Promise<BoosterCatalogSnapshot> {
+  if (forceRefresh) {
+    clearBoosterCaches()
+  }
+  if (cachedCatalog) return cachedCatalog
+  if (catalogLoadingPromise) return catalogLoadingPromise
+
+  catalogLoadingPromise = (async () => {
+    const [pools, liveSeriesList, serverSync] = await Promise.all([
       ensureCardPools(),
-      Promise.allSettled(
-        OFFICIAL_BOOSTER_SERIES.map((series) =>
-          fetchJson<SeriesApiResponse>(`${API_BASE}/series/${series.id}`),
-        ),
+      fetchJson<Array<{ id: string; name: string; logo?: string }>>(`${API_BASE}/series`).catch(
+        () => [],
       ),
+      fetchServerSyncFile(),
     ])
+
+    // Merge known official series configs with any brand-new future series dynamically discovered from TCGdex!
+    const knownById = new Map<string, BoosterSeriesConfig>(
+      OFFICIAL_BOOSTER_SERIES.map((s) => [s.id, s]),
+    )
+    const dynamicNewSeries: BoosterSeriesConfig[] = []
+    for (const s of liveSeriesList) {
+      if (EXCLUDED_SERIES_IDS.has(s.id) || knownById.has(s.id)) continue
+      dynamicNewSeries.push(
+        buildDynamicSeriesConfig(s.id, s.name, s.logo ? `${s.logo}.webp` : undefined),
+      )
+    }
+
+    const activeSeriesConfigs: BoosterSeriesConfig[] = [
+      ...dynamicNewSeries,
+      ...OFFICIAL_BOOSTER_SERIES,
+    ]
+
+    const seriesResponses = await Promise.allSettled(
+      activeSeriesConfigs.map((series) =>
+        fetchJson<SeriesApiResponse>(`${API_BASE}/series/${encodeURIComponent(series.id)}`),
+      ),
+    )
 
     const featuredBySet = pickFeaturedCardBySet(pools)
     const setCardCounts = new Map<string, number>()
@@ -323,14 +386,16 @@ export async function ensureAllBoosterSets(): Promise<BoosterSetOption[]> {
       setCardCounts.set(sid, setObj.size)
     }
 
+    const serverNewIds = new Set<string>(serverSync?.newlyAddedSetIds ?? [])
     const result: BoosterSetOption[] = []
+    const populatedSeries: BoosterSeriesConfig[] = []
 
-    OFFICIAL_BOOSTER_SERIES.forEach((seriesMeta, idx) => {
+    activeSeriesConfigs.forEach((seriesMeta, idx) => {
       const res = seriesResponses[idx]
       if (res.status !== 'fulfilled' || !Array.isArray(res.value.sets)) return
 
-      // Reverse so newest sets in each series appear first
       const rawSets = [...res.value.sets].reverse()
+      let addedForSeries = 0
 
       for (const s of rawSets) {
         if (EXCLUDED_NON_BOOSTER_SET_IDS.has(s.id) || BONUS_SUBSET_IDS.has(s.id)) {
@@ -350,6 +415,7 @@ export async function ensureAllBoosterSets(): Promise<BoosterSetOption[]> {
           featuredBySet.get(s.id) ??
           (bonusSubsetIds?.map((bId) => featuredBySet.get(bId)).find(Boolean) || undefined)
 
+        addedForSeries += 1
         result.push({
           id: s.id,
           name: s.name,
@@ -367,18 +433,28 @@ export async function ensureAllBoosterSets(): Promise<BoosterSetOption[]> {
           accentSecondary: seriesMeta.accentSecondary,
           foilBg: seriesMeta.foilBg,
           bonusSubsetIds,
+          isNew: serverNewIds.has(s.id),
         })
+      }
+
+      if (addedForSeries > 0) {
+        populatedSeries.push(seriesMeta)
       }
     })
 
-    cachedBoosterSets = result
-    return result
+    cachedCatalog = {
+      sets: result,
+      seriesList: populatedSeries,
+      newlyAddedIds: Array.from(serverNewIds),
+      serverLastCheckedAt: serverSync?.lastCheckedAt ?? null,
+    }
+    return cachedCatalog
   })()
 
   try {
-    return await setsLoadingPromise
+    return await catalogLoadingPromise
   } catch (err) {
-    setsLoadingPromise = null
+    catalogLoadingPromise = null
     throw err
   }
 }

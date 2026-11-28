@@ -1,0 +1,37 @@
+name: Weekly Booster Set Sync
+
+on:
+  schedule:
+    # Runs every Sunday at 00:00 UTC (midnight)
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-sets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check TCGdex for newly released booster sets
+        run: npm run sync:sets
+
+      - name: Commit newly discovered sets if catalog changed
+        run: |
+          if git diff --quiet public/catalog-sync.json; then
+            echo "No new booster sets detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/catalog-sync.json
+          git commit -m "chore: weekly Sunday sync — add newly released Pokémon TCG booster sets"
+          git push

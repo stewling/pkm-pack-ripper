@@ -15,8 +15,15 @@ import {
 } from './lib/tcgdex'
 import {
   STEWLING_SET_OPTION,
+  type BoosterSeriesConfig,
   type BoosterSetOption,
 } from './lib/seriesCatalog'
+import {
+  getLastBrowserSyncTime,
+  isDueForSundaySync,
+  recordBrowserSyncTime,
+  scheduleSundayMidnightCheck,
+} from './lib/weeklySync'
 import {
   clearBinderCookies,
   getOrCreateUserCookieId,
@@ -47,12 +54,16 @@ type Stage = 'selector' | 'sealed' | 'pack-trick' | 'revealing' | 'summary'
 export const App: React.FC = () => {
   const [stage, setStage] = useState<Stage>('selector')
   const [allSets, setAllSets] = useState<BoosterSetOption[]>([])
+  const [seriesList, setSeriesList] = useState<BoosterSeriesConfig[]>([])
   const [selectedSet, setSelectedSet] = useState<BoosterSetOption>(STEWLING_SET_OPTION)
   const [trickMode, setTrickMode] = useState<PackTrickMode>('modern')
   const [pack, setPack] = useState<GeneratedPack | null>(null)
   const [packKey, setPackKey] = useState(0)
   const [poolStats, setPoolStats] = useState<PoolStats | null>(null)
   const [catalogLoading, setCatalogLoading] = useState(true)
+  const [syncingNow, setSyncingNow] = useState(false)
+  const [lastCheckedAt, setLastCheckedAt] = useState<Date | null>(() => getLastBrowserSyncTime())
+  const [newlyDiscoveredNames, setNewlyDiscoveredNames] = useState<string[]>([])
   const [loadingText, setLoadingText] = useState('Connecting to live Pokémon TCG catalog…')
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
@@ -65,29 +76,67 @@ export const App: React.FC = () => {
   const [inspectedCard, setInspectedCard] = useState<PackCard | null>(null)
 
   const requestSeqRef = useRef(0)
+  const knownSetIdsRef = useRef<Set<string>>(new Set())
 
-  // Load all released sets & warm live TCGdex card pools on startup
-  useEffect(() => {
-    let cancelled = false
-    setCatalogLoading(true)
-    Promise.all([ensureCardPools(), ensureAllBoosterSets()])
-      .then(([pools, sets]) => {
-        if (!cancelled) {
-          setPoolStats(pools.stats)
-          setAllSets(sets)
-          setCatalogLoading(false)
+  const syncCatalog = useCallback(async (forceRefresh = false) => {
+    setSyncingNow(true)
+    try {
+      const catalog = await ensureAllBoosterSets(forceRefresh)
+      const pools = await ensureCardPools()
+      const prevIds = knownSetIdsRef.current
+
+      const foundNewNames: string[] = []
+      if (prevIds.size > 0) {
+        for (const st of catalog.sets) {
+          if (!prevIds.has(st.id)) {
+            foundNewNames.push(st.name)
+          }
         }
-      })
-      .catch((err) => {
-        console.error(err)
-        if (!cancelled) {
-          setCatalogLoading(false)
+      }
+
+      const newlyTagged = catalog.sets.map((st) =>
+        foundNewNames.includes(st.name) ? { ...st, isNew: true } : st,
+      )
+
+      knownSetIdsRef.current = new Set(catalog.sets.map((s) => s.id))
+      setPoolStats(pools.stats)
+      setAllSets(newlyTagged)
+      setSeriesList(catalog.seriesList)
+
+      const now = new Date()
+      recordBrowserSyncTime(now)
+      setLastCheckedAt(
+        catalog.serverLastCheckedAt && Date.parse(catalog.serverLastCheckedAt) > now.getTime()
+          ? new Date(catalog.serverLastCheckedAt)
+          : now,
+      )
+
+      if (foundNewNames.length > 0) {
+        setNewlyDiscoveredNames(foundNewNames)
+      } else if (catalog.newlyAddedIds.length > 0) {
+        const serverNewNames = catalog.sets
+          .filter((s) => catalog.newlyAddedIds.includes(s.id))
+          .map((s) => s.name)
+        if (serverNewNames.length > 0) {
+          setNewlyDiscoveredNames(serverNewNames)
         }
-      })
-    return () => {
-      cancelled = true
+      }
+    } catch (err) {
+      console.error(err)
+    } finally {
+      setCatalogLoading(false)
+      setSyncingNow(false)
     }
   }, [])
+
+  // Initial load (forcing a fresh check if a Sunday midnight window passed) + recurring Sunday 00:00 timer
+  useEffect(() => {
+    void syncCatalog(isDueForSundaySync())
+    const cancelSchedule = scheduleSundayMidnightCheck(() => {
+      void syncCatalog(true)
+    })
+    return cancelSchedule
+  }, [syncCatalog])
 
   const prepareFreshPack = useCallback(
     async (setOption: BoosterSetOption, mode: PackTrickMode) => {
@@ -313,8 +362,13 @@ export const App: React.FC = () => {
         ) : stage === 'selector' ? (
           <PackSelector
             sets={allSets}
+            seriesList={seriesList}
             poolStats={poolStats}
             loading={catalogLoading}
+            syncingNow={syncingNow}
+            lastCheckedAt={lastCheckedAt}
+            newlyDiscoveredNames={newlyDiscoveredNames}
+            onCheckNow={() => void syncCatalog(true)}
             onSelectSet={handleSelectSet}
           />
         ) : stage === 'sealed' ? (

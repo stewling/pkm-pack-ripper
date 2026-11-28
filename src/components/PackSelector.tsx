@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
+import { CalendarClock, ChevronRight, Layers, RefreshCw, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
   STEWLING_SERIES,
@@ -9,12 +9,18 @@ import {
   type EraGroup,
   type SeriesId,
 } from '../lib/seriesCatalog'
+import { formatSyncDate, getNextSundayMidnight } from '../lib/weeklySync'
 import type { PoolStats } from '../types'
 
 interface PackSelectorProps {
   sets: BoosterSetOption[]
+  seriesList: BoosterSeriesConfig[]
   poolStats: PoolStats | null
   loading: boolean
+  syncingNow: boolean
+  lastCheckedAt: Date | null
+  newlyDiscoveredNames: string[]
+  onCheckNow: () => void
   onSelectSet: (setOption: BoosterSetOption) => void
 }
 
@@ -30,18 +36,26 @@ const ERA_FILTERS: Array<{ id: EraFilter; label: string }> = [
 
 export const PackSelector: React.FC<PackSelectorProps> = ({
   sets,
+  seriesList,
   poolStats,
   loading,
+  syncingNow,
+  lastCheckedAt,
+  newlyDiscoveredNames,
+  onCheckNow,
   onSelectSet,
 }) => {
   const [eraFilter, setEraFilter] = useState<EraFilter>('all')
   const [seriesFilter, setSeriesFilter] = useState<SeriesId | 'all'>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
+  const activeSeriesList = seriesList.length > 0 ? seriesList : OFFICIAL_BOOSTER_SERIES
+  const nextSundayText = useMemo(() => formatSyncDate(getNextSundayMidnight()), [])
+
   const availableSeriesInEra = useMemo(() => {
-    if (eraFilter === 'all') return OFFICIAL_BOOSTER_SERIES
-    return OFFICIAL_BOOSTER_SERIES.filter((s) => s.era === eraFilter)
-  }, [eraFilter])
+    if (eraFilter === 'all') return activeSeriesList
+    return activeSeriesList.filter((s) => s.era === eraFilter)
+  }, [eraFilter, activeSeriesList])
 
   const handleSelectEra = (nextEra: EraFilter) => {
     setEraFilter(nextEra)
@@ -171,6 +185,37 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           </div>
         </div>
 
+        {/* Weekly Sunday Midnight Auto-Sync Status Bar */}
+        <div className="weekly-sync-bar">
+          <div className="weekly-sync-left">
+            <CalendarClock size={15} />
+            <span>
+              <strong>Weekly Set Auto-Sync:</strong> Every Sunday at 12:00 AM (next:{' '}
+              <em>{nextSundayText}</em>)
+              {lastCheckedAt && <> • Last checked {formatSyncDate(lastCheckedAt)}</>}
+            </span>
+          </div>
+          <button
+            type="button"
+            className="sync-now-btn"
+            onClick={onCheckNow}
+            disabled={syncingNow}
+          >
+            <RefreshCw size={13} className={syncingNow ? 'spin-icon' : ''} />
+            {syncingNow ? 'Checking…' : 'Check Now'}
+          </button>
+        </div>
+
+        {newlyDiscoveredNames.length > 0 && (
+          <div className="new-sets-banner">
+            <Sparkles size={16} />
+            <span>
+              <strong>{newlyDiscoveredNames.length} New Booster Set{newlyDiscoveredNames.length > 1 ? 's' : ''} Added:</strong>{' '}
+              {newlyDiscoveredNames.join(', ')}
+            </span>
+          </div>
+        )}
+
         {/* Era Tabs */}
         <div className="filter-stack">
           <div className="era-filter-bar" role="tablist" aria-label="Filter booster sets by era">
@@ -275,6 +320,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                     >
                       {/* Miniature Metallic Foil Booster Pack Preview: Top Chase Card BG + Centered Set Logo */}
                       <div className="set-mini-foil-wrap">
+                        {setItem.isNew && <span className="set-new-badge">NEW</span>}
                         <div className="set-mini-crimp" />
                         <div className="set-mini-foil-body">
                           <div className="set-mini-sheen" aria-hidden="true" />

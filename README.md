@@ -39,8 +39,12 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 - **Isolated Per-Browser / Per-Device Binders:** Pulls and ripped pack counts are stored directly in chunked browser cookies (`stewling_uid`, `stewling_packs`, `stewling_b0..N`) safely under the 4KB per-cookie limit—so different users on different devices or browsers automatically keep their own private binders without requiring accounts or a backend database.
 - **Filter & Sort:** Filter by `All`, `Holo+ Hits`, or `IR / UR / Chase`, sort by `Highest Value`, `Rarity Tier`, or `Most Recent`, see duplicate counts (`×2`, `×3`), and clear binder cookies anytime.
 
-### 6. Production Docker Container (Port 6733)
-- Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build serving on port **`6733`** with gzip compression, `/health` check, SPA routing, and expanded `large_client_header_buffers` for large cookie binders.
+### 6. Weekly Sunday Midnight Auto-Sync (`0 0 * * 0`) & Docker Container (Port 6733)
+- **Automatic Weekly New-Set Discovery:** Checks TCGdex every **Sunday at 00:00 (midnight)** across all three layers:
+  - **Inside the App:** Automatically schedules a Sunday midnight check (plus a manual **Check Now** button), dynamically discovers both new expansions and brand-new future series, refreshes the catalog live, and highlights fresh sets with a **`NEW`** badge.
+  - **Inside the Docker Container:** Built-in BusyBox `crond` runs `scripts/sync-sets.mjs` every Sunday at `00:00` (`0 0 * * 0`) and on container boot, updating `/catalog-sync.json` automatically alongside Nginx on port `6733`.
+  - **GitHub Actions Workflow:** `.github/workflows/weekly-set-sync.yml` runs every Sunday at `00:00 UTC` (and supports manual `workflow_dispatch`) to update `public/catalog-sync.json` and commit newly released sets to `main`.
+- **Production Nginx Container:** Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build serving on port **`6733`** with gzip compression, `/health` check, SPA routing, `no-cache` on `/catalog-sync.json`, and expanded `large_client_header_buffers` for large cookie binders.
 
 ---
 
