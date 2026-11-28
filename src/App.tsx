@@ -57,6 +57,7 @@ import { CardInspectModal } from './components/CardInspectModal'
 import { FormulaModal } from './components/FormulaModal'
 import { ThemeModal } from './components/ThemeModal'
 import { ensurePackPricesLoaded, formatGbp, getPackPricingGbp } from './lib/packPricing'
+import { ensureExchangeRatesLoaded } from './lib/currency'
 
 type Stage = 'selector' | 'sealed' | 'pack-trick' | 'revealing' | 'summary'
 
@@ -115,8 +116,15 @@ export const App: React.FC = () => {
   const [showThemes, setShowThemes] = useState(false)
   const [themeId, setThemeId] = useState<ThemeId>(() => loadThemeFromCookie())
   const [inspectedCard, setInspectedCard] = useState<PackCard | null>(null)
+  const [, setFxLoadedTick] = useState(0)
 
   const activeThemeDef = getThemeById(themeId)
+
+  useEffect(() => {
+    void ensureExchangeRatesLoaded().then(() => {
+      setFxLoadedTick((n) => n + 1)
+    })
+  }, [])
 
   useEffect(() => {
     applyThemeToDocument(themeId)

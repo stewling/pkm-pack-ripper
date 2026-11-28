@@ -22,6 +22,7 @@ import {
   type SeriesId,
 } from './seriesCatalog'
 import { getPackRuleProfile, isTrainerGallerySet } from './packRules'
+import { eurToUsd } from './currency'
 
 const API_BASE = 'https://api.tcgdex.net/v2/en'
 
@@ -2887,7 +2888,7 @@ function extractMarketPriceUsd(
           ? (cm.trend ?? cm.avg ?? cm['trend-holo'] ?? cm['avg-holo'])
           : (cm['trend-holo'] ?? cm['avg-holo'] ?? cm.trend ?? cm.avg)
       if (typeof eur === 'number' && eur > 0) {
-        return Math.round(eur * 1.08 * 100) / 100
+        return eurToUsd(eur)
       }
     }
   }

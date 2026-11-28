@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { BookOpen, Cookie, Trash2, X } from 'lucide-react'
 import type { PackCard, SavedBinderEntry } from '../types'
 import { PokemonCardView } from './PokemonCardView'
+import { formatUsdAsGbp } from '../lib/currency'
 
 interface BinderModalProps {
   entries: SavedBinderEntry[]
@@ -77,7 +78,7 @@ export const BinderModal: React.FC<BinderModalProps> = ({
                 </span>
               </div>
               <p>
-                {packsRipped} {packsRipped === 1 ? 'pack' : 'packs'} ripped • {totalCards} total cards ({entries.length} unique) • Est. Value ${totalValue.toFixed(2)}
+                {packsRipped} {packsRipped === 1 ? 'pack' : 'packs'} ripped • {totalCards} total cards ({entries.length} unique) • Est. Value {formatUsdAsGbp(totalValue)}
               </p>
             </div>
           </div>
@@ -160,7 +161,7 @@ export const BinderModal: React.FC<BinderModalProps> = ({
                       <span className="summary-rarity-text">{entry.card.displayRarity}</span>
                       {entry.card.marketPriceUsd !== null && (
                         <span className="summary-price">
-                          ${entry.card.marketPriceUsd.toFixed(2)}
+                          {formatUsdAsGbp(entry.card.marketPriceUsd)}
                         </span>
                       )}
                     </div>

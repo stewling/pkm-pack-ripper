@@ -692,15 +692,32 @@ const PROMO_PACK_PRICE_LOOKUPS = {
   pop9: { groupId: 1446, pid: 190537 },
 }
 
+async function fetchLiveUsdToGbpRate() {
+  try {
+    const res = await fetchJson('https://open.er-api.com/v6/latest/USD')
+    const gbp = res?.rates?.GBP
+    if (typeof gbp === 'number' && gbp > 0.3 && gbp < 2) {
+      return gbp
+    }
+  } catch {
+    // Fall back cleanly if FX API is unreachable
+  }
+  return 0.763
+}
+
 async function syncSealedPackPrices(discoveredSets, nowIso) {
   const pricesOutPath =
     process.env.PACK_PRICES_PATH || path.resolve(path.dirname(OUT_PATH), 'pack-prices.json')
-  const USD_TO_GBP = 0.79
+  const USD_TO_GBP = await fetchLiveUsdToGbpRate()
 
+  let existingUsdPrices = {}
   let existingPrices = {}
   try {
     const raw = await fs.readFile(pricesOutPath, 'utf-8')
     const parsed = JSON.parse(raw)
+    if (parsed?.todayUsdBySet && typeof parsed.todayUsdBySet === 'object') {
+      existingUsdPrices = { ...parsed.todayUsdBySet }
+    }
     if (parsed?.todayGbpBySet && typeof parsed.todayGbpBySet === 'object') {
       existingPrices = { ...parsed.todayGbpBySet }
     }
@@ -737,6 +754,7 @@ async function syncSealedPackPrices(discoveredSets, nowIso) {
     return data
   }
 
+  const updatedUsdPrices = { ...existingUsdPrices }
   const updatedPrices = { ...existingPrices }
   let refreshedCount = 0
 
@@ -746,6 +764,7 @@ async function syncSealedPackPrices(discoveredSets, nowIso) {
       const { priceByPid } = await getGroupData(info.groupId)
       const usd = priceByPid.get(info.pid)
       if (typeof usd === 'number' && usd > 0) {
+        updatedUsdPrices[setId] = Math.round(usd * 100) / 100
         updatedPrices[setId] = Math.round(usd * USD_TO_GBP * 100) / 100
         refreshedCount++
       }
@@ -840,6 +859,7 @@ async function syncSealedPackPrices(discoveredSets, nowIso) {
           if (chosen) {
             const usd = priceByPid.get(chosen.productId)
             if (typeof usd === 'number' && usd > 0) {
+              updatedUsdPrices[s.id] = Math.round(usd * 100) / 100
               updatedPrices[s.id] = Math.round(usd * USD_TO_GBP * 100) / 100
               refreshedCount++
             }
@@ -855,7 +875,8 @@ async function syncSealedPackPrices(discoveredSets, nowIso) {
     updatedAt: nowIso,
     currency: 'GBP',
     usdToGbpRate: USD_TO_GBP,
-    source: 'TCGplayer sealed booster pack market prices via TCGCSV',
+    source: 'TCGplayer sealed booster pack market prices via TCGCSV (live USD→GBP conversion)',
+    todayUsdBySet: updatedUsdPrices,
     todayGbpBySet: updatedPrices,
   }
   const tmpPricesPath = `${pricesOutPath}.tmp`

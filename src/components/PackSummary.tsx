@@ -1,7 +1,8 @@
 import React from 'react'
-import { ArrowLeft, Award, DollarSign, Layers, RotateCcw, Sparkles } from 'lucide-react'
+import { ArrowLeft, Award, Layers, PoundSterling, RotateCcw, Sparkles } from 'lucide-react'
 import type { GeneratedPack, PackCard } from '../types'
 import { PokemonCardView } from './PokemonCardView'
+import { formatUsdAsGbp } from '../lib/currency'
 
 interface PackSummaryProps {
   pack: GeneratedPack
@@ -37,10 +38,10 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
 
         <div className="summary-stats">
           <div className="stat-chip">
-            <DollarSign size={15} />
+            <PoundSterling size={15} />
             <div>
               <span className="stat-label">Est. Pack Value</span>
-              <strong>${pack.totalValueUsd.toFixed(2)}</strong>
+              <strong>{formatUsdAsGbp(pack.totalValueUsd)}</strong>
             </div>
           </div>
 
@@ -98,7 +99,7 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
                 <span className={`rarity-dot tier-dot-${card.hitTier}`} />
                 <span className="summary-rarity-text">{card.displayRarity}</span>
                 {card.marketPriceUsd !== null && (
-                  <span className="summary-price">${card.marketPriceUsd.toFixed(2)}</span>
+                  <span className="summary-price">{formatUsdAsGbp(card.marketPriceUsd)}</span>
                 )}
               </div>
               <span className="summary-set-name">{card.setName}</span>

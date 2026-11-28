@@ -46,7 +46,7 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### 4. Interactive 3D Holo Card Reveals, Live Market Pricing & Pack Summary
 - **Card-by-Card Reveal Stage:** Click, swipe, or press `Space` / `→` to reveal all 11 cards in post-pack-trick order with 3D flip animations, live progress filmstrip, and confetti celebrations on big hits.
 - **Rarity-Accurate 3D Holo Shaders:** Hover or move across revealed cards for interactive 3D tilt and distinct foil reflections for Reverse Holo, Holo Rare, Double Rare, Illustration Rare, Ultra Rare, Special Illustration Rare, and Hyper/Secret Rare cards.
-- **Live Pricing & Metadata:** Powered by the free, CORS-enabled **TCGdex API** with live TCGPlayer USD / Cardmarket estimated prices, set numbers, and illustrator credits.
+- **Live GBP (`£`) Pricing & Metadata:** Powered by the free, CORS-enabled **TCGdex API** and live exchange-rate conversion (`open.er-api.com`), automatically converting all USD/EUR TCGPlayer & Cardmarket prices into **GBP (`£`)** at the current exchange rate across cards, pack values, binders, and sealed pack prices.
 - **Full Pack Summary & Card Inspector:** View all 11 pulls together with **Estimated Pack Value**, **Best Pull**, **Holo+ Hit count**, click-to-inspect full-size 3D card modal, and one-click **"Rip Another Pack"** or **"Rip New Pack"**.
 
 ### 5. Cookie-Based Per-User Pull Binder & Dual Session Cost Tracker

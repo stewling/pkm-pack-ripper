@@ -1,4 +1,7 @@
 import type { SeriesId } from './seriesCatalog'
+import { ensureExchangeRatesLoaded, formatGbp, usdToGbp } from './currency'
+
+export { formatGbp }
 
 export interface PackPricePair {
   /** Current sealed single booster pack selling price in GBP */
@@ -9,10 +12,14 @@ export interface PackPricePair {
 
 interface PackPricesJson {
   updatedAt?: string
+  usdToGbpRate?: number
+  todayUsdBySet?: Record<string, number>
   todayGbpBySet?: Record<string, number>
 }
 
+let liveTodayUsdMap: Record<string, number> = {}
 let liveTodayGbpMap: Record<string, number> = {}
+let liveJsonFxRate: number | null = null
 let pricesLoaded = false
 let pricesLoadingPromise: Promise<void> | null = null
 
@@ -79,9 +86,18 @@ export async function ensurePackPricesLoaded(): Promise<void> {
 
   pricesLoadingPromise = (async () => {
     try {
-      const res = await fetch('/pack-prices.json', { cache: 'no-cache' })
+      const [res] = await Promise.all([
+        fetch('/pack-prices.json', { cache: 'no-cache' }),
+        ensureExchangeRatesLoaded(),
+      ])
       if (res.ok) {
         const data = (await res.json()) as PackPricesJson
+        if (typeof data?.usdToGbpRate === 'number' && data.usdToGbpRate > 0) {
+          liveJsonFxRate = data.usdToGbpRate
+        }
+        if (data?.todayUsdBySet && typeof data.todayUsdBySet === 'object') {
+          liveTodayUsdMap = data.todayUsdBySet
+        }
         if (data?.todayGbpBySet && typeof data.todayGbpBySet === 'object') {
           liveTodayGbpMap = data.todayGbpBySet
         }
@@ -147,21 +163,22 @@ export function getReleaseRrpGbp(setId: string, seriesId: SeriesId): number {
 export function getPackPricingGbp(setId: string, seriesId: SeriesId): PackPricePair {
   const releaseRrpGbp = getReleaseRrpGbp(setId, seriesId)
 
-  const livePrice = liveTodayGbpMap[setId]
-  const todayPriceGbp =
-    typeof livePrice === 'number' && livePrice > 0
-      ? livePrice
-      : (CURATED_TODAY_GBP_FALLBACK[setId] ?? ERA_TODAY_GBP_FALLBACK[seriesId] ?? releaseRrpGbp)
+  const liveUsd = liveTodayUsdMap[setId]
+  const liveGbp = liveTodayGbpMap[setId]
+
+  let todayPriceGbp: number
+  if (typeof liveUsd === 'number' && liveUsd > 0) {
+    todayPriceGbp = usdToGbp(liveUsd)
+  } else if (typeof liveGbp === 'number' && liveGbp > 0) {
+    // Re-convert using live exchange rate if pack-prices.json stored an older snapshot rate
+    todayPriceGbp = liveJsonFxRate ? usdToGbp(liveGbp / liveJsonFxRate) : liveGbp
+  } else {
+    todayPriceGbp =
+      CURATED_TODAY_GBP_FALLBACK[setId] ?? ERA_TODAY_GBP_FALLBACK[seriesId] ?? releaseRrpGbp
+  }
 
   return {
     todayPriceGbp: Math.round(todayPriceGbp * 100) / 100,
     releaseRrpGbp: Math.round(releaseRrpGbp * 100) / 100,
   }
-}
-
-export function formatGbp(amount: number): string {
-  return `£${amount.toLocaleString('en-GB', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`
 }

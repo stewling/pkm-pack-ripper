@@ -4,6 +4,7 @@ import { ChevronRight, Eye, Flame, Sparkles, Star } from 'lucide-react'
 import type { GeneratedPack, PackCard } from '../types'
 import { PokemonCardBack, PokemonCardView } from './PokemonCardView'
 import { soundEngine } from '../lib/sound'
+import { formatUsdAsGbp } from '../lib/currency'
 
 interface CardRevealStageProps {
   pack: GeneratedPack
@@ -175,7 +176,7 @@ export const CardRevealStage: React.FC<CardRevealStageProps> = ({
             <h3>{currentCard.name}</h3>
             {currentCard.marketPriceUsd !== null && (
               <span className="reveal-price-pill">
-                ${currentCard.marketPriceUsd.toFixed(2)}
+                {formatUsdAsGbp(currentCard.marketPriceUsd)}
               </span>
             )}
           </div>

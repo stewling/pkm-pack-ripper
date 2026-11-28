@@ -2,6 +2,7 @@ import React from 'react'
 import { X } from 'lucide-react'
 import type { PackCard } from '../types'
 import { PokemonCardView } from './PokemonCardView'
+import { formatUsdAsGbp } from '../lib/currency'
 
 interface CardInspectModalProps {
   card: PackCard
@@ -70,7 +71,7 @@ export const CardInspectModal: React.FC<CardInspectModalProps> = ({
                 <dt>Est. Market Value</dt>
                 <dd className="inspect-price">
                   {card.marketPriceUsd !== null
-                    ? `$${card.marketPriceUsd.toFixed(2)} USD`
+                    ? `${formatUsdAsGbp(card.marketPriceUsd)} GBP`
                     : 'Not tracked'}
                 </dd>
               </div>
