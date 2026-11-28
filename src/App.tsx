@@ -56,19 +56,37 @@ import { BinderModal } from './components/BinderModal'
 import { CardInspectModal } from './components/CardInspectModal'
 import { FormulaModal } from './components/FormulaModal'
 import { ThemeModal } from './components/ThemeModal'
+import { ensurePackPricesLoaded, formatGbp, getPackPricingGbp } from './lib/packPricing'
 
 type Stage = 'selector' | 'sealed' | 'pack-trick' | 'revealing' | 'summary'
 
-const UK_PACK_RRP_GBP = 4.29
-const SESSION_PACKS_KEY = 'stewling_session_packs_v1'
+interface SessionCostStats {
+  packsOpened: number
+  todayCostGbp: number
+  releaseRrpGbp: number
+}
 
-function loadSessionPacksOpened(): number {
+const SESSION_STATS_KEY = 'stewling_session_cost_v2'
+
+function loadSessionCostStats(): SessionCostStats {
   try {
-    const raw = sessionStorage.getItem(SESSION_PACKS_KEY)
-    const parsed = raw ? Number.parseInt(raw, 10) : 0
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+    const raw = sessionStorage.getItem(SESSION_STATS_KEY)
+    if (!raw) return { packsOpened: 0, todayCostGbp: 0, releaseRrpGbp: 0 }
+    const parsed = JSON.parse(raw) as Partial<SessionCostStats>
+    return {
+      packsOpened:
+        typeof parsed.packsOpened === 'number' && parsed.packsOpened > 0 ? parsed.packsOpened : 0,
+      todayCostGbp:
+        typeof parsed.todayCostGbp === 'number' && parsed.todayCostGbp > 0
+          ? parsed.todayCostGbp
+          : 0,
+      releaseRrpGbp:
+        typeof parsed.releaseRrpGbp === 'number' && parsed.releaseRrpGbp > 0
+          ? parsed.releaseRrpGbp
+          : 0,
+    }
   } catch {
-    return 0
+    return { packsOpened: 0, todayCostGbp: 0, releaseRrpGbp: 0 }
   }
 }
 
@@ -91,9 +109,7 @@ export const App: React.FC = () => {
   const [userCookieId] = useState<string>(() => getOrCreateUserCookieId())
   const [binder, setBinder] = useState<SavedBinderEntry[]>(() => loadBinderFromCookies())
   const [packsRipped, setPacksRipped] = useState<number>(() => loadPacksRippedFromCookie())
-  const [sessionPacksOpened, setSessionPacksOpened] = useState<number>(() =>
-    loadSessionPacksOpened(),
-  )
+  const [sessionStats, setSessionStats] = useState<SessionCostStats>(() => loadSessionCostStats())
   const [showBinder, setShowBinder] = useState(false)
   const [showFormula, setShowFormula] = useState(false)
   const [showThemes, setShowThemes] = useState(false)
@@ -113,6 +129,7 @@ export const App: React.FC = () => {
 
   const syncCatalog = useCallback(async (forceRefresh = false) => {
     try {
+      void ensurePackPricesLoaded()
       const catalog = await ensureAllBoosterSets(forceRefresh)
       const pools = await ensureCardPools()
       const prevIds = knownSetIdsRef.current
@@ -253,10 +270,18 @@ export const App: React.FC = () => {
       return next
     })
 
-    setSessionPacksOpened((prev) => {
-      const next = prev + 1
+    const { todayPriceGbp, releaseRrpGbp } = getPackPricingGbp(
+      openedPack.setId,
+      openedPack.seriesId,
+    )
+    setSessionStats((prev) => {
+      const next: SessionCostStats = {
+        packsOpened: prev.packsOpened + 1,
+        todayCostGbp: Math.round((prev.todayCostGbp + todayPriceGbp) * 100) / 100,
+        releaseRrpGbp: Math.round((prev.releaseRrpGbp + releaseRrpGbp) * 100) / 100,
+      }
       try {
-        sessionStorage.setItem(SESSION_PACKS_KEY, String(next))
+        sessionStorage.setItem(SESSION_STATS_KEY, JSON.stringify(next))
       } catch {
         // Ignore storage errors
       }
@@ -414,22 +439,29 @@ export const App: React.FC = () => {
 
           <div
             className="footer-session-stats"
-            title={`Calculated using £${UK_PACK_RRP_GBP.toFixed(2)} UK RRP per single English Pokémon TCG booster pack`}
+            title="Compares today's current sealed booster pack market selling prices vs original UK retail RRP when each ripped pack was released"
           >
             <span>
               Session:{' '}
               <strong>
-                {sessionPacksOpened} {sessionPacksOpened === 1 ? 'pack' : 'packs'}
+                {sessionStats.packsOpened}{' '}
+                {sessionStats.packsOpened === 1 ? 'pack' : 'packs'}
               </strong>{' '}
               opened
             </span>
             <span className="footer-sep">•</span>
             <span>
-              Est. Cost:{' '}
+              Cost to open today:{' '}
               <strong className="footer-cost-value">
-                £{(sessionPacksOpened * UK_PACK_RRP_GBP).toFixed(2)}
-              </strong>{' '}
-              <small>(£{UK_PACK_RRP_GBP.toFixed(2)} UK RRP)</small>
+                {formatGbp(sessionStats.todayCostGbp)}
+              </strong>
+            </span>
+            <span className="footer-sep">•</span>
+            <span>
+              Release RRP total:{' '}
+              <strong className="footer-rrp-value">
+                {formatGbp(sessionStats.releaseRrpGbp)}
+              </strong>
             </span>
           </div>
 

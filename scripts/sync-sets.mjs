@@ -662,6 +662,208 @@ async function main() {
       `[weekly-sync] Up to date (${discoveredSets.length} booster sets across ${discoveredSeries.length} series). No new sets found.`,
     )
   }
+
+  // Also sync current sealed single booster pack selling prices (GBP) into pack-prices.json
+  await syncSealedPackPrices(discoveredSets, nowIso)
+}
+
+const PROMO_PACK_PRICE_LOOKUPS = {
+  tt24: { groupId: 23561, pid: 579930 },
+  tt23: { groupId: 23266, pid: 505945 },
+  tt22: { groupId: 3179, pid: 280301 },
+  mc24: { groupId: 24163, pid: 615609 },
+  mc23: { groupId: 23306, pid: 516527 },
+  mc22: { groupId: 3150, pid: 282530 },
+  mc21: { groupId: 2782, pid: 232748 },
+  gm21: { groupId: 2374, pid: 232770 },
+  gm19: { groupId: 2374, pid: 190359 },
+  fpi1: { groupId: 24584, pid: 694977 },
+  fpi2: { groupId: 24584, pid: 701484 },
+  fpi3: { groupId: 24584, pid: 701485 },
+  fpp21: { groupId: 2776, pid: 231306 },
+  pop1: { groupId: 1422, pid: 141227 },
+  pop2: { groupId: 1447, pid: 141228 },
+  pop3: { groupId: 1442, pid: 190532 },
+  pop4: { groupId: 1452, pid: 190533 },
+  pop5: { groupId: 1439, pid: 190534 },
+  pop6: { groupId: 1432, pid: 141229 },
+  pop7: { groupId: 1414, pid: 190535 },
+  pop8: { groupId: 1450, pid: 190536 },
+  pop9: { groupId: 1446, pid: 190537 },
+}
+
+async function syncSealedPackPrices(discoveredSets, nowIso) {
+  const pricesOutPath =
+    process.env.PACK_PRICES_PATH || path.resolve(path.dirname(OUT_PATH), 'pack-prices.json')
+  const USD_TO_GBP = 0.79
+
+  let existingPrices = {}
+  try {
+    const raw = await fs.readFile(pricesOutPath, 'utf-8')
+    const parsed = JSON.parse(raw)
+    if (parsed?.todayGbpBySet && typeof parsed.todayGbpBySet === 'object') {
+      existingPrices = { ...parsed.todayGbpBySet }
+    }
+  } catch {
+    // First run
+  }
+
+  let groups = []
+  try {
+    const res = await fetchJson(`${TCGCSV_BASE}/groups`)
+    groups = res.results || []
+  } catch (err) {
+    console.warn('[weekly-sync] Skipping pack price sync (TCGCSV groups unreachable):', err.message)
+    return
+  }
+
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  const groupCache = new Map()
+  async function getGroupData(groupId) {
+    if (groupCache.has(groupId)) return groupCache.get(groupId)
+    const [prodsRes, pricesRes] = await Promise.all([
+      fetchJson(`${TCGCSV_BASE}/${groupId}/products`).catch(() => ({ results: [] })),
+      fetchJson(`${TCGCSV_BASE}/${groupId}/prices`).catch(() => ({ results: [] })),
+    ])
+    const priceByPid = new Map()
+    for (const p of pricesRes.results || []) {
+      const val = p.marketPrice ?? p.midPrice ?? p.lowPrice ?? null
+      if (typeof val === 'number' && val > 0 && !priceByPid.has(p.productId)) {
+        priceByPid.set(p.productId, val)
+      }
+    }
+    const data = { prods: prodsRes.results || [], priceByPid }
+    groupCache.set(groupId, data)
+    return data
+  }
+
+  const updatedPrices = { ...existingPrices }
+  let refreshedCount = 0
+
+  // 1. Sync all 22 Promo & Mini-Pack sealed prices
+  for (const [setId, info] of Object.entries(PROMO_PACK_PRICE_LOOKUPS)) {
+    try {
+      const { priceByPid } = await getGroupData(info.groupId)
+      const usd = priceByPid.get(info.pid)
+      if (typeof usd === 'number' && usd > 0) {
+        updatedPrices[setId] = Math.round(usd * USD_TO_GBP * 100) / 100
+        refreshedCount++
+      }
+    } catch {
+      // Keep previous price
+    }
+  }
+
+  // 2. Sync all expansion booster pack sealed prices in batches of 8
+  const priceOverrides = {
+    base1: 'base set',
+    base2: 'jungle',
+    base3: 'fossil',
+    base4: 'base set 2',
+    base5: 'team rocket',
+    ecard1: 'expedition',
+    ecard2: 'aquapolis',
+    ecard3: 'skyridge',
+    lc: 'legendary collection',
+    ex1: 'ruby and sapphire',
+    ex6: 'firered and leafgreen',
+    ex16: 'power keepers',
+    hgss1: 'heartgold soulsilver',
+    col1: 'call of legends',
+    bw1: 'black and white',
+    dv1: 'dragon vault',
+    xy1: 'xy base set',
+    dc1: 'double crisis',
+    g1: 'generations',
+    sm1: 'sm base set',
+    sm115: 'hidden fates',
+    det1: 'detective pikachu',
+    swsh1: 'swsh01 sword shield base set',
+    'swsh3.5': 'champions path',
+    'swsh4.5': 'shining fates',
+    cel25: 'celebrations',
+    'swsh10.5': 'pokemon go',
+    'swsh12.5': 'crown zenith',
+    sv01: 'sv01 scarlet violet base set',
+    'sv03.5': 'sv scarlet violet 151',
+    'sv04.5': 'sv paldean fates',
+    'sv06.5': 'sv shrouded fable',
+    'sv08.5': 'sv prismatic evolutions',
+    'sv10.5b': 'sv black bolt',
+    'sv10.5w': 'sv white flare',
+    '30th': 'me 30th celebration',
+  }
+
+  const findGroup = (s) => {
+    const target = priceOverrides[s.id] || GROUP_NAME_ALIASES[s.id] || norm(s.name)
+    let match = groups.find((g) => norm(g.name) === target)
+    if (!match) {
+      match = groups.find((g) => {
+        const gn = norm(g.name)
+        return gn.endsWith(target) || gn.includes(target)
+      })
+    }
+    return match || null
+  }
+
+  for (let i = 0; i < discoveredSets.length; i += 8) {
+    const batch = discoveredSets.slice(i, i + 8)
+    await Promise.all(
+      batch.map(async (s) => {
+        const g = findGroup(s)
+        if (!g) return
+        try {
+          const { prods, priceByPid } = await getGroupData(g.groupId)
+          const candidates = prods.filter((p) => {
+            const nm = p.name || ''
+            if (!/booster pack/i.test(nm)) return false
+            if (/box|case|bundle|display|art set|lot|set of|blister|3-pack|2-pack|6-pack|checklane|tin|collection|code card|sleeve/i.test(nm)) {
+              return false
+            }
+            return priceByPid.has(p.productId)
+          })
+          candidates.sort((a, b) => {
+            const sc = (nm) =>
+              (/unlimited/i.test(nm) ? 20 : 0) -
+              (/1st edition|first edition|shadowless|heavy|long crimp/i.test(nm) ? 30 : 0) +
+              (/^[^[]+$/.test(nm) ? 5 : 0)
+            return sc(b.name) - sc(a.name)
+          })
+          const chosen =
+            candidates[0] ||
+            prods.find(
+              (p) =>
+                /sleeved booster pack/i.test(p.name || '') &&
+                !/case|art set|box|bundle/i.test(p.name || '') &&
+                priceByPid.has(p.productId),
+            )
+          if (chosen) {
+            const usd = priceByPid.get(chosen.productId)
+            if (typeof usd === 'number' && usd > 0) {
+              updatedPrices[s.id] = Math.round(usd * USD_TO_GBP * 100) / 100
+              refreshedCount++
+            }
+          }
+        } catch {
+          // Keep previous price
+        }
+      }),
+    )
+  }
+
+  const outPayload = {
+    updatedAt: nowIso,
+    currency: 'GBP',
+    usdToGbpRate: USD_TO_GBP,
+    source: 'TCGplayer sealed booster pack market prices via TCGCSV',
+    todayGbpBySet: updatedPrices,
+  }
+  const tmpPricesPath = `${pricesOutPath}.tmp`
+  await fs.writeFile(tmpPricesPath, JSON.stringify(outPayload, null, 2) + '\n', 'utf-8')
+  await fs.rename(tmpPricesPath, pricesOutPath)
+  console.log(
+    `[weekly-sync] Synced live sealed pack prices -> ${refreshedCount} sets updated (${Object.keys(updatedPrices).length} total in pack-prices.json)`,
+  )
 }
 
 main().catch((err) => {

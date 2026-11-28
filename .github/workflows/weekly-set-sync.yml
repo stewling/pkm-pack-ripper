@@ -21,17 +21,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check TCGdex for newly released booster sets
+      - name: Check TCGdex for newly released booster sets & refresh pack prices
         run: npm run sync:sets
 
-      - name: Commit newly discovered sets and cached assets if catalog changed
+      - name: Commit newly discovered sets, cached assets & refreshed pack prices if changed
         run: |
-          if git diff --quiet public/catalog-sync.json && [ -z "$(git status --porcelain public/assets-cache)" ]; then
-            echo "No new booster sets detected."
+          if git diff --quiet public/catalog-sync.json public/pack-prices.json && [ -z "$(git status --porcelain public/assets-cache)" ]; then
+            echo "No new booster sets or pack price updates detected."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/catalog-sync.json public/assets-cache
-          git commit -m "chore: weekly Sunday sync — add newly released Pokémon TCG booster sets & cached assets"
+          git add public/catalog-sync.json public/pack-prices.json public/assets-cache
+          git commit -m "chore: weekly Sunday sync — refresh Pokémon TCG booster sets, assets & sealed pack prices"
           git push

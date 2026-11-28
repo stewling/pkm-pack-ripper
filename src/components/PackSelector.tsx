@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { CalendarClock, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
@@ -9,6 +9,7 @@ import {
   type EraGroup,
   type SeriesId,
 } from '../lib/seriesCatalog'
+import { ensurePackPricesLoaded, formatGbp, getPackPricingGbp } from '../lib/packPricing'
 import { formatSyncDate, getNextSundayMidnight } from '../lib/weeklySync'
 import type { PoolStats } from '../types'
 
@@ -45,6 +46,13 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   const [eraFilter, setEraFilter] = useState<EraFilter>('all')
   const [seriesFilter, setSeriesFilter] = useState<SeriesId | 'all'>('all')
   const [searchQuery, setSearchQuery] = useState('')
+  const [, setPricesLoadedTick] = useState(0)
+
+  useEffect(() => {
+    void ensurePackPricesLoaded().then(() => {
+      setPricesLoadedTick((n) => n + 1)
+    })
+  }, [])
 
   const activeSeriesList = seriesList.length > 0 ? seriesList : OFFICIAL_BOOSTER_SERIES
   const nextSundayText = useMemo(() => formatSyncDate(getNextSundayMidnight()), [])
@@ -187,7 +195,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           <div className="weekly-sync-left">
             <CalendarClock size={15} />
             <span>
-              <strong>Weekly Set Auto-Sync:</strong> Every Sunday at 12:00 AM • Next update:{' '}
+              <strong>Weekly Auto-Sync (Sets &amp; Pack Prices):</strong> Every Sunday at 12:00 AM • Next update:{' '}
               <em>{nextSundayText}</em>
               {lastCheckedAt && <> • Last updated: {formatSyncDate(lastCheckedAt)}</>}
             </span>
@@ -292,7 +300,9 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 </div>
 
                 <div className="set-pack-grid">
-                  {seriesSets.map((setItem) => (
+                  {seriesSets.map((setItem) => {
+                    const packPricing = getPackPricingGbp(setItem.id, setItem.seriesId)
+                    return (
                     <button
                       key={setItem.id}
                       type="button"
@@ -325,6 +335,21 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                       <div className="set-mini-foil-wrap set-mini-real-wrapper">
                         {setItem.isNew && <span className="set-new-badge">NEW</span>}
                         <div className="set-mini-foil-body set-mini-real-body">
+                          <div
+                            className="set-mini-price-badge"
+                            title={`Today's sealed pack price: ${formatGbp(packPricing.todayPriceGbp)} • Release UK RRP: ${formatGbp(packPricing.releaseRrpGbp)}`}
+                          >
+                            <span className="set-price-today">
+                              <em>Today</em> {formatGbp(packPricing.todayPriceGbp)}
+                            </span>
+                            <span className="set-price-rrp">
+                              <em>RRP</em>{' '}
+                              {packPricing.releaseRrpGbp === 0
+                                ? 'Free'
+                                : formatGbp(packPricing.releaseRrpGbp)}
+                            </span>
+                          </div>
+
                           {(setItem.officialPackArtUrl || setItem.featuredCardImageUrl) && (
                             <img
                               src={setItem.officialPackArtUrl || setItem.featuredCardImageUrl}
@@ -372,7 +397,8 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                         </div>
                       </div>
                     </button>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
             ))}

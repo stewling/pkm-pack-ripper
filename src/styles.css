@@ -4983,6 +4983,10 @@ body,
   color: var(--gold) !important;
 }
 
+.footer-rrp-value {
+  color: var(--accent, #38bdf8) !important;
+}
+
 .footer-session-stats small {
   opacity: 0.78;
   font-size: 0.72rem;
@@ -4990,4 +4994,52 @@ body,
 
 .footer-sep {
   opacity: 0.45;
+}
+
+/* Top-right dual Today's Price + Release RRP badge on each booster pack card */
+.set-mini-price-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgba(2, 6, 23, 0.86);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.58);
+  pointer-events: none;
+  line-height: 1.15;
+}
+
+.set-mini-price-badge span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.set-mini-price-badge em {
+  font-style: normal;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.set-price-today {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fde047;
+}
+
+.set-price-rrp {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #bae6fd;
 }
