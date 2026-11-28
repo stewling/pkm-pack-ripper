@@ -327,23 +327,6 @@ export const App: React.FC = () => {
 
           <button
             type="button"
-            className="nav-pill-btn theme-trigger-btn"
-            onClick={() => setShowThemes(true)}
-            title={`Theme: ${activeThemeDef.name}`}
-          >
-            <Palette size={15} />
-            <span>{activeThemeDef.name}</span>
-            <span
-              className="theme-nav-swatch"
-              style={{
-                background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
-              }}
-              aria-hidden="true"
-            />
-          </button>
-
-          <button
-            type="button"
             className="nav-pill-btn"
             onClick={() => setShowFormula(true)}
           >
@@ -436,6 +419,27 @@ export const App: React.FC = () => {
           />
         ) : null}
         </main>
+
+        <footer className="app-footer">
+          <span className="footer-credit">Vibecoded with Google Antigravity</span>
+
+          <button
+            type="button"
+            className="nav-pill-btn theme-trigger-btn"
+            onClick={() => setShowThemes(true)}
+            title={`Theme: ${activeThemeDef.name}`}
+          >
+            <Palette size={15} />
+            <span>Theme: {activeThemeDef.name}</span>
+            <span
+              className="theme-nav-swatch"
+              style={{
+                background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
+              }}
+              aria-hidden="true"
+            />
+          </button>
+        </footer>
       </div>
 
       {showBinder && (
