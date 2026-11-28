@@ -178,6 +178,21 @@ async function fetchByRarities(rarities: string[]): Promise<BriefCard[]> {
 const BASIC_ENERGY_REGEX =
   /^(Basic\s+)?(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy)\s+Energy$/i
 
+const ENERGY_NAME_REGEX = /\benergy\b/i
+
+function isEnergyCard(card: BriefCard, allEnergyIds: Set<string>): boolean {
+  return allEnergyIds.has(card.id) || ENERGY_NAME_REGEX.test(card.name || '')
+}
+
+async function fetchAllEnergyIds(): Promise<Set<string>> {
+  try {
+    const data = await fetchJson<BriefCard[]>(`${API_BASE}/cards?category=eq:Energy`)
+    return new Set(data.map((c) => c.id))
+  } catch {
+    return new Set()
+  }
+}
+
 async function fetchBasicEnergies(): Promise<BriefCard[]> {
   const data = await fetchJson<BriefCard[]>(
     `${API_BASE}/cards?category=eq:Energy&energyType=eq:Normal`,
@@ -560,13 +575,17 @@ async function buildSetScopedPools(
   }
 
   // If a special/brand-new set has fewer than 10 cards in rarity queries (e.g. Celebrations / Detective Pikachu),
-  // fetch the exact set's card list directly from /sets/{setId} so every single card is strictly from this set!
+  // fetch the exact set's card list directly from /sets/{setId} (excluding Energy cards) so every game card is strictly from this set!
   if (allInSetMap.size < 10) {
     const directCards = await fetchDirectSetCards(primaryId)
-    for (const c of directCards) allInSetMap.set(c.id, c)
+    for (const c of directCards) {
+      if (!ENERGY_NAME_REGEX.test(c.name || '')) allInSetMap.set(c.id, c)
+    }
     for (const bId of bonusSetIds) {
       const subCards = await fetchDirectSetCards(bId)
-      for (const c of subCards) allInSetMap.set(c.id, c)
+      for (const c of subCards) {
+        if (!ENERGY_NAME_REGEX.test(c.name || '')) allInSetMap.set(c.id, c)
+      }
     }
   }
 
@@ -636,18 +655,20 @@ export async function ensureCardPools(): Promise<CardPools> {
   loadingPromise = (async () => {
     const [
       setsRes,
-      common,
-      uncommon,
-      rare,
-      holoRare,
-      doubleRare,
-      specialBonus,
-      illustrationRare,
-      ultraRare,
-      chaseRare,
+      allEnergyIds,
+      commonRaw,
+      uncommonRaw,
+      rareRaw,
+      holoRareRaw,
+      doubleRareRaw,
+      specialBonusRaw,
+      illustrationRareRaw,
+      ultraRareRaw,
+      chaseRareRaw,
       basicEnergy,
     ] = await Promise.all([
       fetchJson<Array<{ id: string }>>(`${API_BASE}/sets`).catch(() => []),
+      fetchAllEnergyIds(),
       fetchByRarities(['Common']),
       fetchByRarities(['Uncommon']),
       fetchByRarities(['Rare']),
@@ -673,6 +694,18 @@ export async function ensureCardPools(): Promise<CardPools> {
       ]),
       fetchBasicEnergies(),
     ])
+
+    // Strip all Energy cards from non-Energy game slots so every pack has strictly 1 Energy card!
+    const noEnergy = (arr: BriefCard[]) => arr.filter((c) => !isEnergyCard(c, allEnergyIds))
+    const common = noEnergy(commonRaw)
+    const uncommon = noEnergy(uncommonRaw)
+    const rare = noEnergy(rareRaw)
+    const holoRare = noEnergy(holoRareRaw)
+    const doubleRare = noEnergy(doubleRareRaw)
+    const specialBonus = noEnergy(specialBonusRaw)
+    const illustrationRare = noEnergy(illustrationRareRaw)
+    const ultraRare = noEnergy(ultraRareRaw)
+    const chaseRare = noEnergy(chaseRareRaw)
 
     const allUniqueIds = new Set<string>()
     const seriesUniqueSets: Record<string, Set<string>> = {}
@@ -734,19 +767,48 @@ export async function ensureCardPools(): Promise<CardPools> {
   }
 }
 
-function pickRandomUnique(pool: BriefCard[], usedIds: Set<string>): BriefCard {
+function normalizeCardName(name: string): string {
+  return (name || '').trim().toLowerCase()
+}
+
+function pickRandomUnique(
+  pool: BriefCard[],
+  usedIds: Set<string>,
+  usedNames: Set<string>,
+  fallbackPools: BriefCard[][] = [],
+): BriefCard {
+  const searchPools = [pool, ...fallbackPools]
+
+  // Pass 1: strictly unique by both card ID and card name (zero doubles!)
+  for (const p of searchPools) {
+    const available = p.filter(
+      (c) => !usedIds.has(c.id) && !usedNames.has(normalizeCardName(c.name)),
+    )
+    if (available.length > 0) {
+      const chosen = available[Math.floor(Math.random() * available.length)]
+      usedIds.add(chosen.id)
+      usedNames.add(normalizeCardName(chosen.name))
+      return chosen
+    }
+  }
+
+  // Pass 2: if a tiny set has fewer unique names than slots, still enforce strictly unique card ID
+  for (const p of searchPools) {
+    const availableById = p.filter((c) => !usedIds.has(c.id))
+    if (availableById.length > 0) {
+      const chosen = availableById[Math.floor(Math.random() * availableById.length)]
+      usedIds.add(chosen.id)
+      usedNames.add(normalizeCardName(chosen.name))
+      return chosen
+    }
+  }
+
   if (pool.length === 0) {
     throw new Error('Card pool is unexpectedly empty')
   }
-  for (let attempt = 0; attempt < 25; attempt++) {
-    const candidate = pool[Math.floor(Math.random() * pool.length)]
-    if (!usedIds.has(candidate.id)) {
-      usedIds.add(candidate.id)
-      return candidate
-    }
-  }
   const fallback = pool[Math.floor(Math.random() * pool.length)]
   usedIds.add(fallback.id)
+  usedNames.add(normalizeCardName(fallback.name))
   return fallback
 }
 
@@ -877,10 +939,21 @@ function buildModernStandardSlots(pools: CardPools): {
   trickMoveCount: number
 } {
   const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const anyGameFallback = [
+    pools.common,
+    pools.uncommon,
+    pools.rare,
+    pools.holoRare,
+    pools.doubleRare,
+    pools.ultraRare,
+    pools.illustrationRare,
+    pools.chaseRare,
+  ]
 
   // 4 Commons
   const commons: SlotPlan[] = Array.from({ length: 4 }, (_, i) => ({
-    brief: pickRandomUnique(pools.common, used),
+    brief: pickRandomUnique(pools.common, used, usedNames, anyGameFallback),
     slotLabel: `Common #${i + 1}`,
     finish: 'normal',
     hitTier: 0,
@@ -890,7 +963,7 @@ function buildModernStandardSlots(pools: CardPools): {
 
   // 3 Uncommons
   const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
-    brief: pickRandomUnique(pools.uncommon, used),
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, anyGameFallback),
     slotLabel: `Uncommon #${i + 1}`,
     finish: 'normal',
     hitTier: 0,
@@ -903,7 +976,7 @@ function buildModernStandardSlots(pools: CardPools): {
   const reverse1: SlotPlan =
     rev1Roll < 0.06
       ? {
-          brief: pickRandomUnique(pools.specialBonus, used),
+          brief: pickRandomUnique(pools.specialBonus, used, usedNames, anyGameFallback),
           slotLabel: 'Bonus Holo Slot',
           finish: 'ultra-rare',
           hitTier: 3,
@@ -911,7 +984,7 @@ function buildModernStandardSlots(pools: CardPools): {
           fallbackRarity: 'ACE SPEC Rare',
         }
       : {
-          brief: pickRandomUnique(pickReversePool(pools), used),
+          brief: pickRandomUnique(pickReversePool(pools), used, usedNames, anyGameFallback),
           slotLabel: 'Reverse Holo #1',
           finish: 'reverse-holo',
           hitTier: 1,
@@ -924,7 +997,7 @@ function buildModernStandardSlots(pools: CardPools): {
   let reverse2: SlotPlan
   if (rev2Roll < 0.045) {
     reverse2 = {
-      brief: pickRandomUnique(pools.chaseRare, used),
+      brief: pickRandomUnique(pools.chaseRare, used, usedNames, anyGameFallback),
       slotLabel: 'Secret / Chase Hit!',
       finish: 'special-illustration-rare',
       hitTier: 4,
@@ -933,7 +1006,7 @@ function buildModernStandardSlots(pools: CardPools): {
     }
   } else if (rev2Roll < 0.18) {
     reverse2 = {
-      brief: pickRandomUnique(pools.illustrationRare, used),
+      brief: pickRandomUnique(pools.illustrationRare, used, usedNames, anyGameFallback),
       slotLabel: 'Illustration Rare Hit!',
       finish: 'illustration-rare',
       hitTier: 3,
@@ -942,7 +1015,7 @@ function buildModernStandardSlots(pools: CardPools): {
     }
   } else {
     reverse2 = {
-      brief: pickRandomUnique(pickReversePool(pools), used),
+      brief: pickRandomUnique(pickReversePool(pools), used, usedNames, anyGameFallback),
       slotLabel: 'Reverse Holo #2',
       finish: 'reverse-holo',
       hitTier: 1,
@@ -956,7 +1029,7 @@ function buildModernStandardSlots(pools: CardPools): {
   let rareHit: SlotPlan
   if (rareRoll < 0.045) {
     rareHit = {
-      brief: pickRandomUnique(pools.chaseRare, used),
+      brief: pickRandomUnique(pools.chaseRare, used, usedNames, anyGameFallback),
       slotLabel: 'Chase Rare Hit!',
       finish: 'hyper-rare',
       hitTier: 4,
@@ -965,7 +1038,7 @@ function buildModernStandardSlots(pools: CardPools): {
     }
   } else if (rareRoll < 0.15) {
     rareHit = {
-      brief: pickRandomUnique(pools.ultraRare, used),
+      brief: pickRandomUnique(pools.ultraRare, used, usedNames, anyGameFallback),
       slotLabel: 'Ultra Rare Hit!',
       finish: 'ultra-rare',
       hitTier: 3,
@@ -974,7 +1047,7 @@ function buildModernStandardSlots(pools: CardPools): {
     }
   } else if (rareRoll < 0.36) {
     rareHit = {
-      brief: pickRandomUnique(pools.doubleRare, used),
+      brief: pickRandomUnique(pools.doubleRare, used, usedNames, anyGameFallback),
       slotLabel: 'Double Rare Hit!',
       finish: 'double-rare',
       hitTier: 2,
@@ -983,7 +1056,7 @@ function buildModernStandardSlots(pools: CardPools): {
     }
   } else {
     rareHit = {
-      brief: pickRandomUnique(pools.holoRare, used),
+      brief: pickRandomUnique(pools.holoRare, used, usedNames, anyGameFallback),
       slotLabel: 'Holo Rare',
       finish: 'holo',
       hitTier: 2,
@@ -992,9 +1065,9 @@ function buildModernStandardSlots(pools: CardPools): {
     }
   }
 
-  // Basic Energy (sits at the very back of the sealed pack before the Pack Trick moves 1 from back -> front!)
+  // Strictly 1 Basic Energy card (sits at the very back before Pack Trick moves 1 from back -> front!)
   const energy: SlotPlan = {
-    brief: pickRandomUnique(pools.basicEnergy, used),
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
     slotLabel: 'Basic Energy',
     finish: 'normal',
     hitTier: 0,
@@ -1002,9 +1075,6 @@ function buildModernStandardSlots(pools: CardPools): {
     fallbackRarity: 'Basic Energy',
   }
 
-  // Authentic Scarlet & Violet sealed collation (after tossing Code Card):
-  // [4 Commons, 3 Uncommons, Reverse Holo 1, Reverse Holo 2 / IR+, Guaranteed Rare+ Hit, Basic Energy]
-  // Pack trick moves 1 card from the back (Basic Energy) to the front!
   return {
     rawSlots: [...commons, ...uncommons, reverse1, reverse2, rareHit, energy],
     trickMoveCount: 1,
@@ -1016,10 +1086,21 @@ function buildClassicStandardSlots(pools: CardPools): {
   trickMoveCount: number
 } {
   const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const anyGameFallback = [
+    pools.common,
+    pools.uncommon,
+    pools.rare,
+    pools.holoRare,
+    pools.doubleRare,
+    pools.ultraRare,
+    pools.illustrationRare,
+    pools.chaseRare,
+  ]
 
   // 5 Commons
   const commons: SlotPlan[] = Array.from({ length: 5 }, (_, i) => ({
-    brief: pickRandomUnique(pools.common, used),
+    brief: pickRandomUnique(pools.common, used, usedNames, anyGameFallback),
     slotLabel: `Common #${i + 1}`,
     finish: 'normal',
     hitTier: 0,
@@ -1029,7 +1110,7 @@ function buildClassicStandardSlots(pools: CardPools): {
 
   // 3 Uncommons
   const uncommons: SlotPlan[] = Array.from({ length: 3 }, (_, i) => ({
-    brief: pickRandomUnique(pools.uncommon, used),
+    brief: pickRandomUnique(pools.uncommon, used, usedNames, anyGameFallback),
     slotLabel: `Uncommon #${i + 1}`,
     finish: 'normal',
     hitTier: 0,
@@ -1037,12 +1118,12 @@ function buildClassicStandardSlots(pools: CardPools): {
     fallbackRarity: 'Uncommon',
   }))
 
-  // 1 Reverse Holo (with 12% Trainer Gallery / Illustration / Shiny bonus chance!)
+  // 1 Reverse Holo (with 14% Trainer Gallery / Illustration / Shiny bonus chance!)
   const revRoll = Math.random()
   const reverseSlot: SlotPlan =
     revRoll < 0.09
       ? {
-          brief: pickRandomUnique(pools.illustrationRare, used),
+          brief: pickRandomUnique(pools.illustrationRare, used, usedNames, anyGameFallback),
           slotLabel: 'Trainer Gallery / IR Hit!',
           finish: 'illustration-rare',
           hitTier: 3,
@@ -1051,7 +1132,7 @@ function buildClassicStandardSlots(pools: CardPools): {
         }
       : revRoll < 0.14
         ? {
-            brief: pickRandomUnique(pools.specialBonus, used),
+            brief: pickRandomUnique(pools.specialBonus, used, usedNames, anyGameFallback),
             slotLabel: 'Radiant / Shiny Hit!',
             finish: 'double-rare',
             hitTier: 2,
@@ -1059,7 +1140,7 @@ function buildClassicStandardSlots(pools: CardPools): {
             fallbackRarity: 'Radiant Rare',
           }
         : {
-            brief: pickRandomUnique(pickReversePool(pools), used),
+            brief: pickRandomUnique(pickReversePool(pools), used, usedNames, anyGameFallback),
             slotLabel: 'Reverse Holo',
             finish: 'reverse-holo',
             hitTier: 1,
@@ -1072,7 +1153,7 @@ function buildClassicStandardSlots(pools: CardPools): {
   let rareHit: SlotPlan
   if (rareRoll < 0.05) {
     rareHit = {
-      brief: pickRandomUnique(pools.chaseRare, used),
+      brief: pickRandomUnique(pools.chaseRare, used, usedNames, anyGameFallback),
       slotLabel: 'Secret / Chase Hit!',
       finish: 'hyper-rare',
       hitTier: 4,
@@ -1081,7 +1162,7 @@ function buildClassicStandardSlots(pools: CardPools): {
     }
   } else if (rareRoll < 0.16) {
     rareHit = {
-      brief: pickRandomUnique(pools.ultraRare, used),
+      brief: pickRandomUnique(pools.ultraRare, used, usedNames, anyGameFallback),
       slotLabel: 'Ultra Rare Hit!',
       finish: 'ultra-rare',
       hitTier: 3,
@@ -1090,7 +1171,7 @@ function buildClassicStandardSlots(pools: CardPools): {
     }
   } else if (rareRoll < 0.36) {
     rareHit = {
-      brief: pickRandomUnique(pools.doubleRare, used),
+      brief: pickRandomUnique(pools.doubleRare, used, usedNames, anyGameFallback),
       slotLabel: 'V / ex / Hit!',
       finish: 'double-rare',
       hitTier: 2,
@@ -1099,7 +1180,7 @@ function buildClassicStandardSlots(pools: CardPools): {
     }
   } else if (rareRoll < 0.72) {
     rareHit = {
-      brief: pickRandomUnique(pools.holoRare, used),
+      brief: pickRandomUnique(pools.holoRare, used, usedNames, anyGameFallback),
       slotLabel: 'Holo Rare',
       finish: 'holo',
       hitTier: 2,
@@ -1108,7 +1189,7 @@ function buildClassicStandardSlots(pools: CardPools): {
     }
   } else {
     rareHit = {
-      brief: pickRandomUnique(pools.rare, used),
+      brief: pickRandomUnique(pools.rare, used, usedNames, anyGameFallback),
       slotLabel: 'Rare',
       finish: 'normal',
       hitTier: 1,
@@ -1117,9 +1198,9 @@ function buildClassicStandardSlots(pools: CardPools): {
     }
   }
 
-  // 1 Basic Energy
+  // Strictly 1 Basic Energy card
   const energy: SlotPlan = {
-    brief: pickRandomUnique(pools.basicEnergy, used),
+    brief: pickRandomUnique(pools.basicEnergy, used, usedNames),
     slotLabel: 'Basic Energy',
     finish: 'normal',
     hitTier: 0,
@@ -1127,10 +1208,6 @@ function buildClassicStandardSlots(pools: CardPools): {
     fallbackRarity: 'Basic Energy',
   }
 
-  // Authentic Sword & Shield / Sun & Moon sealed collation (after tossing Code Card):
-  // [5 Commons, Reverse Holo, Rare+ Hit, Basic Energy, 3 Uncommons]
-  // Pack trick moves 4 cards from the back (Basic Energy + 3 Uncommons) to the front!
-  // Reveal order: [Basic Energy, 3 Uncommons, 5 Commons, Reverse Holo, Rare+ Hit]!
   return {
     rawSlots: [...commons, reverseSlot, rareHit, energy, ...uncommons],
     trickMoveCount: 4,
