@@ -86,20 +86,20 @@ export function getPackRuleProfile(
     }
   }
 
-  // 1. 30th Celebration (5-Card All-Foil Anniversary Pack)
+  // 1. 30th Celebration (5-Card All-Foil Anniversary Pack — No Pack Trick)
   if (setId === '30th') {
     return {
       kind: '30th-celebration',
       title: '30th Celebration (5-Card All-Foil Anniversary Pack)',
-      shortBadge: '5-Card All-Foil • 100% Pikachu Rare',
+      shortBadge: '5-Card All-Foil • 100% Pikachu Rare • No Pack Trick',
       cardCount: 5,
       hasBasicEnergy: false,
       isAllFoil: true,
-      trickMoveCount: 1,
+      trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
       summaryLine:
-        '5 all-foil cards (no Energy): Guaranteed Holo Pikachu Rare + Classic Collection / IR + Final Hit',
+        '5 all-foil cards (no Energy, no Pack Trick): Guaranteed Holo Pikachu Rare + Classic Collection / IR + Final Hit',
       slotsDescription: [
         'Cards 1–2: 2 × 30th Anniversary Foil Commons',
         'Card 3 (100% Guaranteed): Holo Pikachu Rare (1 of 30 unique artist variants)',
@@ -109,20 +109,20 @@ export function getPackRuleProfile(
     }
   }
 
-  // 2. Celebrations 25th Anniversary (4-Card All-Foil Pack)
+  // 2. Celebrations 25th Anniversary (4-Card All-Foil Pack — No Pack Trick)
   if (setId === 'cel25') {
     return {
       kind: 'cel25-celebrations',
       title: 'Celebrations 25th Anniversary (4-Card All-Foil Pack)',
-      shortBadge: '4-Card All-Foil • 37% Classic Collection',
+      shortBadge: '4-Card All-Foil • 37% Classic Collection • No Pack Trick',
       cardCount: 4,
       hasBasicEnergy: false,
       isAllFoil: true,
-      trickMoveCount: 1,
+      trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
       summaryLine:
-        '4 all-foil anniversary cards (no Energy) with ~37% Classic Collection gold-stamp hit rate',
+        '4 all-foil anniversary cards (no Energy, no Pack Trick) with ~37% Classic Collection gold-stamp hit rate',
       slotsDescription: [
         'Cards 1–2: 2 × Celebrations Main Set Legendary Foil Holos',
         'Card 3 (Classic Collection Slot): 37% Celebrations Classic Collection reprint (Base Charizard, Umbreon ☆, Shining Magikarp, etc.) or 63% Main Set Holo',
@@ -131,19 +131,19 @@ export function getPackRuleProfile(
     }
   }
 
-  // 3. Detective Pikachu (4-Card All-Foil Mini Pack)
+  // 3. Detective Pikachu (4-Card All-Foil Mini Pack — No Pack Trick)
   if (setId === 'det1') {
     return {
       kind: 'det1-detective-pikachu',
       title: 'Detective Pikachu (4-Card All-Foil Mini Pack)',
-      shortBadge: '4-Card All-Foil • 25% Ultra Rare',
+      shortBadge: '4-Card All-Foil • 25% Ultra Rare • No Pack Trick',
       cardCount: 4,
       hasBasicEnergy: false,
       isAllFoil: true,
-      trickMoveCount: 1,
+      trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
-      summaryLine: '4 all-foil live-action cards (no Energy) with 1 guaranteed Holo Rare or Ultra Rare',
+      summaryLine: '4 all-foil live-action cards (no Energy, no Pack Trick) with 1 guaranteed Holo Rare or Ultra Rare',
       slotsDescription: [
         'Cards 1–3: 3 × Detective Pikachu All-Foil Common / Uncommon cards',
         'Card 4 (Final Hit Slot): 25% Detective Pikachu Ultra Rare (Charizard, Mewtwo, Greninja, Detective Pikachu) or 75% Holo Rare',
@@ -151,19 +151,19 @@ export function getPackRuleProfile(
     }
   }
 
-  // 4. Dragon Vault (5-Card All-Foil Mini Pack)
+  // 4. Dragon Vault (5-Card All-Foil Mini Pack — No Pack Trick)
   if (setId === 'dv1') {
     return {
       kind: 'dv1-dragon-vault',
       title: 'Dragon Vault (5-Card All-Foil Mini Pack)',
-      shortBadge: '5-Card All-Foil • Dragon Mini-Set',
+      shortBadge: '5-Card All-Foil • Dragon Mini-Set • No Pack Trick',
       cardCount: 5,
       hasBasicEnergy: false,
       isAllFoil: true,
-      trickMoveCount: 1,
+      trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
-      summaryLine: '5 all-foil Dragon-type cards (no Energy) with ~10% Secret Rare Kyurem chase',
+      summaryLine: '5 all-foil Dragon-type cards (no Energy, no Pack Trick) with ~10% Secret Rare Kyurem chase',
       slotsDescription: [
         'Cards 1–4: 4 × Dragon Vault All-Foil Dragon & Trainer cards',
         'Card 5 (Final Hit Slot): Dragon Vault Holo Rare — upgrades to Secret Rare Kyurem (#21/20, 10%)',
@@ -171,19 +171,19 @@ export function getPackRuleProfile(
     }
   }
 
-  // 5. Double Crisis (7-Card All-Foil Mini Pack)
+  // 5. Double Crisis (7-Card All-Foil Mini Pack — No Pack Trick)
   if (setId === 'dc1') {
     return {
       kind: 'dc1-double-crisis',
       title: 'Double Crisis (7-Card All-Foil Mini Pack)',
-      shortBadge: '7-Card All-Foil • Team Magma vs Aqua',
+      shortBadge: '7-Card All-Foil • Team Magma vs Aqua • No Pack Trick',
       cardCount: 7,
       hasBasicEnergy: false,
       isAllFoil: true,
-      trickMoveCount: 1,
+      trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
-      summaryLine: '7 all-foil Team Magma & Team Aqua cards (no Energy) + Full Art Groudon/Kyogre-EX',
+      summaryLine: '7 all-foil Team Magma & Team Aqua cards (no Energy, no Pack Trick) + Full Art Groudon/Kyogre-EX',
       slotsDescription: [
         'Cards 1–4: 4 × Double Crisis Foil Commons',
         'Cards 5–6: 2 × Double Crisis Foil Uncommons',

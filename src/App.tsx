@@ -267,7 +267,8 @@ export const App: React.FC = () => {
   const handleRipComplete = useCallback(() => {
     if (!pack) return
     recordPackToBinder(pack)
-    setStage('pack-trick')
+    // Skip the Pack Trick animation for sets that don't require a pack trick
+    setStage(pack.trickMoveCount > 0 ? 'pack-trick' : 'revealing')
   }, [pack, recordPackToBinder])
 
   const handleTrickComplete = useCallback(() => {
@@ -278,14 +279,6 @@ export const App: React.FC = () => {
     const next = !muted
     setMuted(next)
     soundEngine.setMuted(next)
-  }
-
-  const handleChangeTrickMode = (nextMode: PackTrickMode) => {
-    if (nextMode === trickMode) return
-    setTrickMode(nextMode)
-    if (stage === 'sealed') {
-      void prepareFreshPack(selectedSet, nextMode)
-    }
   }
 
   const handleClearBinder = () => {
@@ -330,32 +323,12 @@ export const App: React.FC = () => {
         </div>
 
         <div className="nav-controls">
-
-          <div className="trick-toggle" role="group" aria-label="Pack trick mode">
-            <button
-              type="button"
-              className={trickMode === 'modern' ? 'active' : ''}
-              onClick={() => handleChangeTrickMode('modern')}
-              title="Modern Scarlet & Violet Standard Pack Trick: 1 card from back to front"
-            >
-              1-Back (S&amp;V)
-            </button>
-            <button
-              type="button"
-              className={trickMode === 'classic' ? 'active' : ''}
-              onClick={() => handleChangeTrickMode('classic')}
-              title="Classic Sword & Shield / Vintage Pack Trick: 4 cards from back to front"
-            >
-              4-Back (Classic)
-            </button>
-          </div>
-
           <button
             type="button"
             className="icon-btn formula-icon-btn"
             onClick={() => setShowFormula(true)}
-            aria-label="Standard Booster Pack & Pack Trick Formula"
-            title="Standard Booster Pack & Pack Trick Formula"
+            aria-label="Authentic Booster Pack Rules & Pack Trick"
+            title="Authentic Booster Pack Rules & Pack Trick"
           >
             !
           </button>
@@ -507,7 +480,6 @@ export const App: React.FC = () => {
           trickMode={trickMode}
           selectedSet={selectedSet}
           poolStats={poolStats}
-          onChangeMode={handleChangeTrickMode}
           onClose={() => setShowFormula(false)}
         />
       )}

@@ -1146,11 +1146,11 @@ function build30thCelebrationSlots(pools30: ThirtyAnniversaryPools): {
     fallbackRarity: 'Common (30th Foil)',
   }
 
-  // Sealed collation (before 1-from-back pack trick moves foilCommon1 to front):
-  // Reveal order: [foilCommon1, foilCommon2, Guaranteed Holo Pikachu Rare, Classic/IR Bonus Slot, Main Final Hit Slot]
+  // No pack trick required for 5-card all-foil 30th Celebration packs:
+  // Cards reveal directly in order: [foilCommon1, foilCommon2, Guaranteed Holo Pikachu Rare, Classic/IR Bonus Slot, Main Final Hit Slot]
   return {
-    rawSlots: [foilCommon2, pikachuSlot, bonusSlot, mainSlot, foilCommon1],
-    trickMoveCount: 1,
+    rawSlots: [foilCommon1, foilCommon2, pikachuSlot, bonusSlot, mainSlot],
+    trickMoveCount: 0,
   }
 }
 
@@ -1366,8 +1366,8 @@ async function buildCel25CelebrationsSlots(pools: ScopedSetPools): Promise<Built
     overrideDisplayRarity: 'Celebrations Holo',
   }
 
-  // 1-from-back reveals: [card1, card2, card3 (Classic Collection slot), card4 (Main Hit)]
-  return { rawSlots: [card2, card3, card4, card1], trickMoveCount: 1 }
+  // No pack trick required for 4-card all-foil Celebrations packs!
+  return { rawSlots: [card1, card2, card3, card4], trickMoveCount: 0 }
 }
 
 /** 2. Detective Pikachu (det1): 4-Card All-Foil Mini Pack */
@@ -1426,7 +1426,8 @@ function buildDet1DetectivePikachuSlots(pools: ScopedSetPools): BuiltPackSlots {
     overrideDisplayRarity: 'Detective Pikachu Foil',
   }
 
-  return { rawSlots: [c2, c3, card4, c1], trickMoveCount: 1 }
+  // No pack trick required for 4-card Detective Pikachu mini packs!
+  return { rawSlots: [c1, c2, c3, card4], trickMoveCount: 0 }
 }
 
 /** 3. Dragon Vault (dv1): 5-Card All-Foil Mini Pack */
@@ -1469,7 +1470,8 @@ function buildDv1DragonVaultSlots(pools: ScopedSetPools): BuiltPackSlots {
     overrideDisplayRarity: 'Dragon Vault Foil',
   }))
 
-  return { rawSlots: [foils[1], foils[2], foils[3], card5, foils[0]], trickMoveCount: 1 }
+  // No pack trick required for 5-card all-foil Dragon Vault mini packs!
+  return { rawSlots: [...foils, card5], trickMoveCount: 0 }
 }
 
 /** 4. Double Crisis (dc1): 7-Card All-Foil Mini Pack */
@@ -1517,9 +1519,10 @@ function buildDc1DoubleCrisisSlots(pools: ScopedSetPools): BuiltPackSlots {
     overrideDisplayRarity: 'Double Crisis Foil',
   }))
 
+  // No pack trick required for 7-card all-foil Double Crisis mini packs!
   return {
-    rawSlots: [commons[1], commons[2], commons[3], ...uncommons, card7, commons[0]],
-    trickMoveCount: 1,
+    rawSlots: [...commons, ...uncommons, card7],
+    trickMoveCount: 0,
   }
 }
 
@@ -3033,11 +3036,15 @@ export async function generateStandardBoosterPack(
     }
   })
 
-  // Apply the Pokémon Card Pack Trick:
+  // Apply the Pokémon Card Pack Trick when required by this set's authentic collation:
   // Move the last `trickMoveCount` cards from the back of the stack to the front!
-  const movedFromBack = rawOrder.slice(rawOrder.length - trickMoveCount)
-  const remaining = rawOrder.slice(0, rawOrder.length - trickMoveCount)
-  const revealOrder = [...movedFromBack, ...remaining]
+  const revealOrder =
+    trickMoveCount > 0
+      ? [
+          ...rawOrder.slice(rawOrder.length - trickMoveCount),
+          ...rawOrder.slice(0, rawOrder.length - trickMoveCount),
+        ]
+      : [...rawOrder]
 
   preloadImages(revealOrder)
 

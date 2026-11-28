@@ -540,7 +540,9 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           </div>
         ) : isRipped ? (
           <div className="pack-status-pill success">
-            Ripped open! Performing the Pokémon Card Pack Trick…
+            {getPackRuleProfile(setOption.id, setOption.seriesId, trickMode).trickMoveCount > 0
+              ? 'Ripped open! Performing the Pokémon Card Pack Trick…'
+              : 'Ripped open! Revealing your cards…'}
           </div>
         ) : (
           <div className="pack-status-pill">
