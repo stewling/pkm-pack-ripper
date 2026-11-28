@@ -111,6 +111,10 @@ interface SetDetailApiResponse {
 interface CatalogSyncFile {
   lastCheckedAt?: string
   newlyAddedSetIds?: string[]
+  sets?: Array<{
+    id: string
+    realPackFrontUrl?: string
+  }>
 }
 
 export interface BoosterCatalogSnapshot {
@@ -387,6 +391,12 @@ export async function ensureAllBoosterSets(
     }
 
     const serverNewIds = new Set<string>(serverSync?.newlyAddedSetIds ?? [])
+    const serverRealPackArtBySet = new Map<string, string>()
+    for (const s of serverSync?.sets ?? []) {
+      if (s.id && s.realPackFrontUrl) {
+        serverRealPackArtBySet.set(s.id, s.realPackFrontUrl)
+      }
+    }
     const result: BoosterSetOption[] = []
     const populatedSeries: BoosterSeriesConfig[] = []
 
@@ -426,7 +436,7 @@ export async function ensureAllBoosterSets(
           cardCount: Math.max(totalCards, poolCount + bonusCount),
           logoUrl: s.logo ? `${s.logo}.webp` : undefined,
           symbolUrl: s.symbol ? `${s.symbol}.webp` : undefined,
-          officialPackArtUrl: OFFICIAL_SET_PACK_ART[s.id],
+          officialPackArtUrl: serverRealPackArtBySet.get(s.id) ?? OFFICIAL_SET_PACK_ART[s.id],
           featuredCardImageUrl,
           defaultTrickMode: seriesMeta.defaultTrickMode,
           accentPrimary: seriesMeta.accentPrimary,

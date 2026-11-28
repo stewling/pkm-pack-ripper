@@ -434,6 +434,21 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                 )}
               </div>
 
+              {setOption.officialPackArtUrl && (
+                <div
+                  className="full-pack-real-foil-badge"
+                  title={`Official ${setOption.name} booster pack front`}
+                >
+                  <div className="real-pack-mini-crimp" />
+                  <img
+                    src={setOption.officialPackArtUrl}
+                    alt={`${setOption.name} actual booster pack front`}
+                    draggable={false}
+                  />
+                  <div className="real-pack-mini-crimp" />
+                </div>
+              )}
+
               <div className="dynamic-set-name-ribbon">
                 <span>{setOption.name.toUpperCase()}</span>
                 <small>BOOSTER PACK • SET ONLY</small>

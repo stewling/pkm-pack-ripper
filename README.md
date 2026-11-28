@@ -12,7 +12,7 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 - **Stewling Pokemon Card Booster Pack (All-Era Live Pool):** Draws randomly across `18,830+` released English Pokémon TCG cards spanning every era from 1999 through 2026.
 - **128 Individual Expansion Booster Packs:** Every released booster set (from *Base Set*, *Jungle*, *Fossil*, and *Team Rocket* through *Evolving Skies*, *Crown Zenith*, *151*, *Surging Sparks*, *Prismatic Evolutions*, and *Mega Evolution*) has its own dedicated foil booster pack.
 - **Strict Set-Only Card Pulls:** Opening any expansion pack pulls **exclusively from cards belonging to that exact set** (with official subsets like Trainer Gallery, Galarian Gallery, and Shiny Vault folded into their parent set's bonus hit slots).
-- **Top Chase Card Pack Covers:** Every set pack displays the set's **top chase Pokémon card** full-bleed in its metallic foil background with the **official set logo centered in the middle** and the official set symbol stamped on the pack.
+- **Top Chase Card Pack Covers + Mini Real Pack Foil:** Every set pack displays the set's **top chase Pokémon card** full-bleed in its metallic foil background, the **official set logo centered in the middle**, a **miniature foil thumbnail of the actual physical booster pack front** in the bottom-left corner (resolved automatically for all 128 sets via TCGCSV / TCGplayer CDN), and the official set symbol in the bottom-right.
 - **Era, Series & Instant Search Navigation:** Browse all sets grouped by series headers, filter by Era (`Modern`, `Mid-Era`, `Classic`, `Vintage WotC`) or Series chip, or search instantly by set name/code.
 
 ### 2. Tactile Swipe-to-Rip Metallic Foil Booster Packs

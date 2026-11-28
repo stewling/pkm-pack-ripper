@@ -338,6 +338,22 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                             )}
                           </div>
 
+                          {setItem.officialPackArtUrl && (
+                            <div
+                              className="set-mini-real-pack"
+                              title={`Official ${setItem.name} booster pack`}
+                            >
+                              <div className="real-pack-mini-crimp" />
+                              <img
+                                src={setItem.officialPackArtUrl}
+                                alt={`${setItem.name} real booster pack front`}
+                                loading="lazy"
+                                draggable={false}
+                              />
+                              <div className="real-pack-mini-crimp" />
+                            </div>
+                          )}
+
                           {setItem.symbolUrl && (
                             <img
                               src={setItem.symbolUrl}
