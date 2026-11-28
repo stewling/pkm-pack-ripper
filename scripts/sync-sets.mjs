@@ -204,7 +204,7 @@ async function resolveRealPackFrontUrls(sets, existingPackArtMap) {
     } else if (FALLBACK_PACK_PRODUCT_IDS[st.id]) {
       packUrls.set(
         st.id,
-        `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[st.id]}_in_400x400.jpg`,
+        `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[st.id]}_in_600x600.jpg`,
       )
     }
   }
@@ -231,7 +231,7 @@ async function resolveRealPackFrontUrls(sets, existingPackArtMap) {
         if (best?.productId) {
           packUrls.set(
             set.id,
-            `https://tcgplayer-cdn.tcgplayer.com/product/${best.productId}_in_400x400.jpg`,
+            `https://tcgplayer-cdn.tcgplayer.com/product/${best.productId}_in_600x600.jpg`,
           )
           return
         }
@@ -239,7 +239,7 @@ async function resolveRealPackFrontUrls(sets, existingPackArtMap) {
       if (FALLBACK_PACK_PRODUCT_IDS[set.id]) {
         packUrls.set(
           set.id,
-          `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[set.id]}_in_400x400.jpg`,
+          `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[set.id]}_in_600x600.jpg`,
         )
       }
     })
@@ -248,7 +248,7 @@ async function resolveRealPackFrontUrls(sets, existingPackArtMap) {
   // Ensure hardcoded fallbacks apply for any remaining known sets
   for (const [sid, pid] of Object.entries(FALLBACK_PACK_PRODUCT_IDS)) {
     if (!packUrls.has(sid)) {
-      packUrls.set(sid, `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_400x400.jpg`)
+      packUrls.set(sid, `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_600x600.jpg`)
     }
   }
 

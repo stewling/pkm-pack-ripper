@@ -4242,3 +4242,89 @@ select {
 .foil-pack:hover .full-pack-real-foil-badge {
   transform: rotate(-2deg) scale(1.06);
 }
+
+
+/* ======================================================
+   REAL PACK FRONT BACKGROUND + BOTTOM-LEFT CHASE CARD BADGE
+   ====================================================== */
+.set-mini-real-pack-bg {
+  object-position: center center;
+  opacity: 0.96;
+  transform: scale(1.12);
+}
+
+.real-pack-bg-fit {
+  object-position: center center;
+  opacity: 0.96;
+  transform: scale(1.12);
+}
+
+.set-mini-chase-card {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  z-index: 6;
+  width: 44px;
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1.5px solid rgba(250, 204, 21, 0.92);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(250, 204, 21, 0.35);
+  transform: rotate(-6deg);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.set-mini-chase-card::after,
+.full-pack-chase-card-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    transparent 40%,
+    rgba(250, 204, 21, 0.18) 58%,
+    transparent 80%
+  );
+}
+
+.set-pack-card:hover .set-mini-chase-card {
+  transform: rotate(-1deg) scale(1.12);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.88),
+    0 0 16px rgba(250, 204, 21, 0.65);
+}
+
+.set-mini-chase-card img,
+.full-pack-chase-card-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.full-pack-chase-card-badge {
+  position: absolute;
+  bottom: 58px;
+  left: 4px;
+  z-index: 6;
+  width: 66px;
+  aspect-ratio: 2.5 / 3.5;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 2px solid rgba(250, 204, 21, 0.95);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.82),
+    0 0 16px rgba(250, 204, 21, 0.42);
+  transform: rotate(-6deg);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.foil-pack:hover .full-pack-chase-card-badge {
+  transform: rotate(-2deg) scale(1.08);
+}

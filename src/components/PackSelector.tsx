@@ -305,19 +305,18 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                       }
                       onClick={() => onSelectSet(setItem)}
                     >
-                      {/* Miniature Metallic Foil Booster Pack Preview: Top Chase Card BG + Centered Set Logo */}
+                      {/* Miniature Metallic Foil Booster Pack: Real Pack Front BG + Centered Logo + Bottom-Left Top Chase Card */}
                       <div className="set-mini-foil-wrap">
                         {setItem.isNew && <span className="set-new-badge">NEW</span>}
                         <div className="set-mini-crimp" />
                         <div className="set-mini-foil-body">
                           <div className="set-mini-sheen" aria-hidden="true" />
 
-                          {setItem.featuredCardImageUrl && (
+                          {(setItem.officialPackArtUrl || setItem.featuredCardImageUrl) && (
                             <img
-                              src={setItem.featuredCardImageUrl}
-                              alt=""
-                              aria-hidden="true"
-                              className="set-mini-cover-bg"
+                              src={setItem.officialPackArtUrl || setItem.featuredCardImageUrl}
+                              alt={`${setItem.name} booster pack front`}
+                              className="set-mini-cover-bg set-mini-real-pack-bg"
                               loading="lazy"
                               draggable={false}
                             />
@@ -338,19 +337,17 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                             )}
                           </div>
 
-                          {setItem.officialPackArtUrl && (
+                          {setItem.featuredCardImageUrl && (
                             <div
-                              className="set-mini-real-pack"
-                              title={`Official ${setItem.name} booster pack`}
+                              className="set-mini-chase-card"
+                              title={`Top Chase Card from ${setItem.name}`}
                             >
-                              <div className="real-pack-mini-crimp" />
                               <img
-                                src={setItem.officialPackArtUrl}
-                                alt={`${setItem.name} real booster pack front`}
+                                src={setItem.featuredCardImageUrl}
+                                alt={`${setItem.name} top chase card`}
                                 loading="lazy"
                                 draggable={false}
                               />
-                              <div className="real-pack-mini-crimp" />
                             </div>
                           )}
 

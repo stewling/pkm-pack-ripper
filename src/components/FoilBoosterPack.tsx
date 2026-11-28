@@ -399,13 +399,13 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
             </>
           ) : (
             <div className="dynamic-set-pack-face">
-              {/* Top chase card from this exact set as full-bleed foil background */}
-              {setOption.featuredCardImageUrl && (
+              {/* Actual real physical booster pack front as full-bleed foil background */}
+              {(setOption.officialPackArtUrl || setOption.featuredCardImageUrl) && (
                 <div className="dynamic-set-art-backdrop" aria-hidden="true">
                   <img
-                    src={setOption.featuredCardImageUrl}
+                    src={setOption.officialPackArtUrl || setOption.featuredCardImageUrl}
                     alt=""
-                    className="dynamic-set-art-bg-img"
+                    className="dynamic-set-art-bg-img real-pack-bg-fit"
                     draggable={false}
                   />
                   <div className="dynamic-set-art-vignette" />
@@ -434,18 +434,16 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                 )}
               </div>
 
-              {setOption.officialPackArtUrl && (
+              {setOption.featuredCardImageUrl && (
                 <div
-                  className="full-pack-real-foil-badge"
-                  title={`Official ${setOption.name} booster pack front`}
+                  className="full-pack-chase-card-badge"
+                  title={`Top Chase Card from ${setOption.name}`}
                 >
-                  <div className="real-pack-mini-crimp" />
                   <img
-                    src={setOption.officialPackArtUrl}
-                    alt={`${setOption.name} actual booster pack front`}
+                    src={setOption.featuredCardImageUrl}
+                    alt={`${setOption.name} top chase card`}
                     draggable={false}
                   />
-                  <div className="real-pack-mini-crimp" />
                 </div>
               )}
 
