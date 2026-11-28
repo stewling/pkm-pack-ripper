@@ -82,6 +82,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### 11-Card Pack Pull Summary & Footer Session UK RRP Cost Tracker
 ![Pack Pull Summary](docs/screenshots/06-pack-summary.png)
 
+### 30th Celebration — 5-Card All-Foil Anniversary Pack Pull Summary
+![30th Celebration 5-Card All-Foil Summary](docs/screenshots/06b-30th-celebration-summary.png)
+
 ### Cookie-Based Per-User Pull Binder
 ![Cookie-Based Pull Binder](docs/screenshots/07-cookie-binder.png)
 
