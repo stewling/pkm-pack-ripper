@@ -77,6 +77,15 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({
               </ol>
             </div>
           )}
+          <div className="formula-list">
+            <h3>Special Set: 30th Celebration (5-Card All-Foil Anniversary Pack)</h3>
+            <ol>
+              <li><strong>Cards 1–2:</strong> 2 × 30th Anniversary Foil cards</li>
+              <li><strong>Card 3 (100% Guaranteed):</strong> Holo <em>Pikachu Rare</em> (1 of 30 unique artist cards)</li>
+              <li><strong>Card 4 (Bonus Hit Slot):</strong> <strong>10%</strong> Gold-Border <em>30th Classic Collection</em> reprint, <strong>18%</strong> <em>Illustration Rare</em>, or 30th Foil card</li>
+              <li><strong>Card 5 (Final Hit Slot):</strong> <em>30th Holo Rare</em> — upgrades to <em>Double Rare ex</em> (<strong>21.7%</strong>), <em>Special Illustration Rare</em> (<strong>5.5%</strong>), <em>Futuristic Rare</em> (<strong>1.2%</strong>), or ultra-scarce <em>RGB Mew Secret Rare</em> (<strong>0.15%</strong>)!</li>
+            </ol>
+          </div>
         </div>
       </div>
     </div>

@@ -27,6 +27,11 @@ interface BriefCard {
   localId: string
   name: string
   image?: string
+  /** Optional direct full image URL (e.g. locally cached 30th Classic Collection card art) */
+  directImageUrl?: string
+  fallbackMarketPriceUsd?: number | null
+  fallbackSetName?: string
+  fallbackSetId?: string
 }
 
 interface TcgPlayerPriceBucket {
@@ -132,8 +137,22 @@ export interface BoosterCatalogSnapshot {
   serverLastCheckedAt: string | null
 }
 
+interface ThirtyAnniversaryPools {
+  commons: BriefCard[]
+  rares: BriefCard[]
+  pikachuRares: BriefCard[]
+  doubleRares: BriefCard[]
+  illustrationRares: BriefCard[]
+  specialIllustrationRares: BriefCard[]
+  futuristicRares: BriefCard[]
+  rgbRares: BriefCard[]
+  classicCollection: BriefCard[]
+}
+
 let cachedPools: CardPools | null = null
 let loadingPromise: Promise<CardPools> | null = null
+let cached30thPools: ThirtyAnniversaryPools | null = null
+let loading30thPromise: Promise<ThirtyAnniversaryPools> | null = null
 let cachedCatalog: BoosterCatalogSnapshot | null = null
 let catalogLoadingPromise: Promise<BoosterCatalogSnapshot> | null = null
 const directSetCardCache = new Map<string, BriefCard[]>()
@@ -141,17 +160,30 @@ const directSetCardCache = new Map<string, BriefCard[]>()
 export function clearBoosterCaches() {
   cachedPools = null
   loadingPromise = null
+  cached30thPools = null
+  loading30thPromise = null
   cachedCatalog = null
   catalogLoadingPromise = null
   directSetCardCache.clear()
 }
 
-async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url)
-  if (!res.ok) {
-    throw new Error(`TCGdex HTTP ${res.status} for ${url}`)
+async function fetchJson<T>(url: string, retries = 1): Promise<T> {
+  let lastErr: unknown
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url)
+      if (!res.ok) {
+        throw new Error(`TCGdex HTTP ${res.status} for ${url}`)
+      }
+      return (await res.json()) as T
+    } catch (err) {
+      lastErr = err
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, 350))
+      }
+    }
   }
-  return (await res.json()) as T
+  throw lastErr
 }
 
 async function fetchByRarities(rarities: string[]): Promise<BriefCard[]> {
@@ -821,6 +853,246 @@ interface SlotPlan {
   fallbackRarity: string
 }
 
+interface Classic30thManifestEntry {
+  id: string
+  localId: string
+  name: string
+  imageUrl: string
+  marketPriceUsd: number | null
+}
+
+async function fetchClassic30thCards(): Promise<BriefCard[]> {
+  try {
+    const res = await fetch('/assets-cache/classic-30th/manifest.json')
+    if (res.ok) {
+      const entries = (await res.json()) as Classic30thManifestEntry[]
+      if (Array.isArray(entries) && entries.length > 0) {
+        return entries.map((e) => ({
+          id: e.id,
+          localId: e.localId,
+          name: e.name,
+          directImageUrl: e.imageUrl,
+          fallbackMarketPriceUsd: e.marketPriceUsd,
+          fallbackSetName: '30th Classic Collection',
+          fallbackSetId: '30th-c',
+        }))
+      }
+    }
+  } catch {
+    // Fall back to live TCGdex 30th-c set endpoint if available
+  }
+  return fetchDirectSetCards('30th-c')
+}
+
+async function ensure30thAnniversaryPools(
+  allPools: CardPools,
+): Promise<ThirtyAnniversaryPools> {
+  if (cached30thPools) return cached30thPools
+  if (loading30thPromise) return loading30thPromise
+
+  loading30thPromise = (async () => {
+    const in30th = (arr: BriefCard[]) => arr.filter((c) => getCardSetId(c) === '30th')
+
+    let commons = in30th(allPools.common)
+    let rares = in30th(allPools.rare)
+    let doubleRares = in30th(allPools.doubleRare)
+    let illustrationRares = in30th(allPools.illustrationRare)
+    let specialIllustrationRares = in30th(allPools.chaseRare)
+
+    const [
+      pikachuRares,
+      futuristicRares,
+      rgbRares,
+      classicCollection,
+      fallbackCommons,
+      fallbackRares,
+      fallbackDouble,
+      fallbackIR,
+      fallbackSIR,
+    ] = await Promise.all([
+      fetchByRarities(['Pikachu Rare']),
+      fetchByRarities(['Futuristic Rare']),
+      fetchByRarities(['RGB Rare']),
+      fetchClassic30thCards(),
+      commons.length === 0 ? fetchByRarities(['Common']) : Promise.resolve([]),
+      rares.length === 0 ? fetchByRarities(['Rare']) : Promise.resolve([]),
+      doubleRares.length === 0 ? fetchByRarities(['Double rare']) : Promise.resolve([]),
+      illustrationRares.length === 0 ? fetchByRarities(['Illustration rare']) : Promise.resolve([]),
+      specialIllustrationRares.length === 0
+        ? fetchByRarities(['Special illustration rare'])
+        : Promise.resolve([]),
+    ])
+
+    if (commons.length === 0) commons = in30th(fallbackCommons)
+    if (rares.length === 0) rares = in30th(fallbackRares)
+    if (doubleRares.length === 0) doubleRares = in30th(fallbackDouble)
+    if (illustrationRares.length === 0) illustrationRares = in30th(fallbackIR)
+    if (specialIllustrationRares.length === 0) specialIllustrationRares = in30th(fallbackSIR)
+
+    cached30thPools = {
+      commons,
+      rares,
+      pikachuRares: in30th(pikachuRares),
+      doubleRares,
+      illustrationRares,
+      specialIllustrationRares,
+      futuristicRares: in30th(futuristicRares),
+      rgbRares: in30th(rgbRares),
+      classicCollection,
+    }
+    return cached30thPools
+  })()
+
+  try {
+    return await loading30thPromise
+  } catch (err) {
+    loading30thPromise = null
+    throw err
+  }
+}
+
+/**
+ * Authentic Pokémon TCG: 30th Celebration (5-Card All-Foil Anniversary Booster Pack)
+ * Pull rates calibrated to official release / TCGplayer 3,000+ pack data:
+ * - Card 1: Foil Common (30th Celebration)
+ * - Card 2: Foil Common (30th Celebration)
+ * - Card 3: 100% Guaranteed Holo Pikachu Rare (1 of 30 unique artist Pikachus)
+ * - Card 4: Bonus Hit Slot — 10% Classic Collection (gold border), 18% Illustration Rare, 72% Foil Common
+ * - Card 5: Main Final Hit Slot — 0.15% RGB Mew Secret Rare, 1.2% Futuristic Rare, 5.5% SIR, 21.7% Double Rare ex, 71.45% Holo Rare
+ */
+function build30thCelebrationSlots(pools30: ThirtyAnniversaryPools): {
+  rawSlots: SlotPlan[]
+  trickMoveCount: number
+} {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallbackAll = [
+    pools30.commons,
+    pools30.rares,
+    pools30.doubleRares,
+    pools30.illustrationRares,
+  ]
+
+  // Pick high-priority / guaranteed slots first so commons never block Pikachu Rare or RGB Mew via usedNames
+  // Card 3: Dedicated 100% Guaranteed Holo Pikachu Rare slot (30 unique artist cards)
+  const pikachuSlot: SlotPlan = {
+    brief: pickRandomUnique(pools30.pikachuRares, used, usedNames, fallbackAll),
+    slotLabel: 'Guaranteed Holo Pikachu Rare',
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Pikachu Rare',
+  }
+
+  // Card 5: Main Final Hit Slot (RGB Mew 0.15% / Futuristic Rare 1.2% / SIR 5.5% / Double Rare ex 21.7% / Holo Rare 71.45%)
+  const mainRoll = Math.random()
+  let mainSlot: SlotPlan
+  if (mainRoll < 0.0015 && pools30.rgbRares.length > 0) {
+    mainSlot = {
+      brief: pickRandomUnique(pools30.rgbRares, used, usedNames, fallbackAll),
+      slotLabel: 'MYTHICAL RGB MEW SECRET RARE!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'RGB Rare',
+    }
+  } else if (mainRoll < 0.0135 && pools30.futuristicRares.length > 0) {
+    mainSlot = {
+      brief: pickRandomUnique(pools30.futuristicRares, used, usedNames, fallbackAll),
+      slotLabel: 'Futuristic Rare Hit!',
+      finish: 'special-illustration-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Futuristic Rare',
+    }
+  } else if (mainRoll < 0.0685 && pools30.specialIllustrationRares.length > 0) {
+    mainSlot = {
+      brief: pickRandomUnique(pools30.specialIllustrationRares, used, usedNames, fallbackAll),
+      slotLabel: 'Special Illustration Rare Hit!',
+      finish: 'special-illustration-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Special illustration rare',
+    }
+  } else if (mainRoll < 0.2855 && pools30.doubleRares.length > 0) {
+    mainSlot = {
+      brief: pickRandomUnique(pools30.doubleRares, used, usedNames, fallbackAll),
+      slotLabel: 'Double Rare ex Hit!',
+      finish: 'double-rare',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Double rare',
+    }
+  } else {
+    mainSlot = {
+      brief: pickRandomUnique(pools30.rares, used, usedNames, fallbackAll),
+      slotLabel: '30th Holo Rare',
+      finish: 'holo',
+      hitTier: 2,
+      isReverseHolo: false,
+      fallbackRarity: 'Holo Rare',
+    }
+  }
+
+  // Card 4: Classic Collection (~10%) / Illustration Rare (~18%) / 30th Foil Common (~72%)
+  const bonusRoll = Math.random()
+  let bonusSlot: SlotPlan
+  if (bonusRoll < 0.1 && pools30.classicCollection.length > 0) {
+    bonusSlot = {
+      brief: pickRandomUnique(pools30.classicCollection, used, usedNames, fallbackAll),
+      slotLabel: '30th Classic Collection Hit!',
+      finish: 'hyper-rare',
+      hitTier: 4,
+      isReverseHolo: false,
+      fallbackRarity: 'Classic Collection',
+    }
+  } else if (bonusRoll < 0.28 && pools30.illustrationRares.length > 0) {
+    bonusSlot = {
+      brief: pickRandomUnique(pools30.illustrationRares, used, usedNames, fallbackAll),
+      slotLabel: 'Illustration Rare Hit!',
+      finish: 'illustration-rare',
+      hitTier: 3,
+      isReverseHolo: false,
+      fallbackRarity: 'Illustration rare',
+    }
+  } else {
+    bonusSlot = {
+      brief: pickRandomUnique(pools30.commons, used, usedNames, fallbackAll),
+      slotLabel: '30th Foil Card #4',
+      finish: 'reverse-holo',
+      hitTier: 1,
+      isReverseHolo: false,
+      fallbackRarity: 'Common (30th Foil)',
+    }
+  }
+
+  // Cards 1 & 2: 30th Celebration Foil Commons
+  const foilCommon1: SlotPlan = {
+    brief: pickRandomUnique(pools30.commons, used, usedNames, fallbackAll),
+    slotLabel: '30th Foil Card #1',
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Common (30th Foil)',
+  }
+
+  const foilCommon2: SlotPlan = {
+    brief: pickRandomUnique(pools30.commons, used, usedNames, fallbackAll),
+    slotLabel: '30th Foil Card #2',
+    finish: 'reverse-holo',
+    hitTier: 1,
+    isReverseHolo: false,
+    fallbackRarity: 'Common (30th Foil)',
+  }
+
+  // Sealed collation (before 1-from-back pack trick moves foilCommon1 to front):
+  // Reveal order: [foilCommon1, foilCommon2, Guaranteed Holo Pikachu Rare, Classic/IR Bonus Slot, Main Final Hit Slot]
+  return {
+    rawSlots: [foilCommon2, pikachuSlot, bonusSlot, mainSlot, foilCommon1],
+    trickMoveCount: 1,
+  }
+}
+
 function classifyFinishAndTier(
   rarity: string,
   defaultFinish: CardFinish,
@@ -836,6 +1108,9 @@ function classifyFinishAndTier(
   }
   const r = rarity.toLowerCase()
   if (
+    r.includes('rgb rare') ||
+    r.includes('futuristic rare') ||
+    r.includes('classic collection') ||
     r.includes('special illustration') ||
     r.includes('hyper rare') ||
     r.includes('secret rare') ||
@@ -844,10 +1119,16 @@ function classifyFinishAndTier(
     r.includes('legend')
   ) {
     return {
-      finish: r.includes('hyper') ? 'hyper-rare' : 'special-illustration-rare',
+      finish:
+        r.includes('hyper') || r.includes('rgb') || r.includes('classic')
+          ? 'hyper-rare'
+          : 'special-illustration-rare',
       hitTier: 4,
       displayRarity: rarity,
     }
+  }
+  if (r.includes('pikachu rare')) {
+    return { finish: 'holo', hitTier: 2, displayRarity: 'Holo Pikachu Rare' }
   }
   if (
     r.includes('illustration rare') ||
@@ -1227,15 +1508,29 @@ export async function generateStandardBoosterPack(
   setOption: BoosterSetOption = STEWLING_SET_OPTION,
 ): Promise<GeneratedPack> {
   const allPools = await ensureCardPools()
-  const pools = await buildSetScopedPools(allPools, setOption)
-  const { rawSlots, trickMoveCount } =
-    trickMode === 'modern'
-      ? buildModernStandardSlots(pools)
-      : buildClassicStandardSlots(pools)
+  let rawSlots: SlotPlan[]
+  let trickMoveCount: number
+
+  if (setOption.id === '30th') {
+    const pools30 = await ensure30thAnniversaryPools(allPools)
+    const built30 = build30thCelebrationSlots(pools30)
+    rawSlots = built30.rawSlots
+    trickMoveCount = built30.trickMoveCount
+  } else {
+    const pools = await buildSetScopedPools(allPools, setOption)
+    const built =
+      trickMode === 'modern'
+        ? buildModernStandardSlots(pools)
+        : buildClassicStandardSlots(pools)
+    rawSlots = built.rawSlots
+    trickMoveCount = built.trickMoveCount
+  }
 
   const detailedResults = await Promise.allSettled(
     rawSlots.map((slot) =>
-      fetchJson<DetailedCardResponse>(`${API_BASE}/cards/${encodeURIComponent(slot.brief.id)}`),
+      slot.brief.directImageUrl
+        ? Promise.resolve(null as DetailedCardResponse | null)
+        : fetchJson<DetailedCardResponse>(`${API_BASE}/cards/${encodeURIComponent(slot.brief.id)}`),
     ),
   )
 
@@ -1246,34 +1541,47 @@ export async function generateStandardBoosterPack(
     const detailRes = detailedResults[index]
     const detail = detailRes.status === 'fulfilled' ? detailRes.value : null
 
+    const directImg = slot.brief.directImageUrl
     const baseImage = detail?.image || slot.brief.image || ''
+    const detailRarity = detail?.rarity && detail.rarity !== 'None' ? detail.rarity : undefined
     const rarity =
       slot.slotLabel === 'Basic Energy'
         ? 'Basic Energy'
-        : detail?.rarity || slot.fallbackRarity
+        : slot.fallbackRarity === 'Classic Collection'
+          ? 'Classic Collection'
+          : slot.fallbackRarity === 'Common (30th Foil)'
+            ? 'Common (30th Foil)'
+            : detailRarity || slot.fallbackRarity
 
     const classified =
       slot.slotLabel === 'Basic Energy'
         ? { finish: 'normal' as CardFinish, hitTier: 0 as HitTier, displayRarity: 'Basic Energy' }
-        : classifyFinishAndTier(rarity, slot.finish, slot.hitTier, slot.isReverseHolo)
+        : rarity === 'Common (30th Foil)'
+          ? { finish: 'reverse-holo' as CardFinish, hitTier: 1 as HitTier, displayRarity: '30th Anniversary Foil' }
+          : slot.slotLabel === '30th Holo Rare'
+            ? { finish: 'holo' as CardFinish, hitTier: 2 as HitTier, displayRarity: '30th Holo Rare' }
+            : classifyFinishAndTier(rarity, slot.finish, slot.hitTier, slot.isReverseHolo)
 
-    const price = extractMarketPriceUsd(detail, classified.finish, slot.isReverseHolo)
+    const price =
+      slot.brief.fallbackMarketPriceUsd !== undefined
+        ? slot.brief.fallbackMarketPriceUsd
+        : extractMarketPriceUsd(detail, classified.finish, slot.isReverseHolo)
 
     return {
       uid: `${packId}-${index}`,
       id: slot.brief.id,
       localId: detail?.localId || slot.brief.localId,
       name: detail?.name || slot.brief.name,
-      imageUrl: `${baseImage}/high.webp`,
-      lowImageUrl: `${baseImage}/low.webp`,
+      imageUrl: directImg || `${baseImage}/high.webp`,
+      lowImageUrl: directImg || `${baseImage}/low.webp`,
       rarity,
       displayRarity: classified.displayRarity,
       slotLabel: slot.slotLabel,
       finish: classified.finish,
       hitTier: classified.hitTier,
       isReverseHolo: slot.isReverseHolo,
-      setName: detail?.set?.name || 'Pokémon TCG',
-      setId: detail?.set?.id || '',
+      setName: detail?.set?.name || slot.brief.fallbackSetName || 'Pokémon TCG',
+      setId: detail?.set?.id || slot.brief.fallbackSetId || '',
       setSymbol: detail?.set?.symbol ? `${detail.set.symbol}.webp` : undefined,
       illustrator: detail?.illustrator,
       category: detail?.category || 'Pokemon',

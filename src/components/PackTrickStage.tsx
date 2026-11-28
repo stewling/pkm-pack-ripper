@@ -48,11 +48,14 @@ export const PackTrickStage: React.FC<PackTrickStageProps> = ({
   }, [pack.id, onComplete])
 
   const moveCount = pack.trickMoveCount
+  const is30thPack = pack.setId === '30th'
   const phaseCopy: Record<TrickPhase, { step: string; title: string; detail: string }> = {
     emerge: {
       step: 'STEP 1 OF 3',
-      title: 'Sliding Cards Out Face-Down',
-      detail: 'Keeping the rare hits hidden at the back of the stack…',
+      title: is30thPack ? 'Sliding 5 All-Foil Cards Out Face-Down' : 'Sliding Cards Out Face-Down',
+      detail: is30thPack
+        ? 'Every card in 30th Celebration is foil — keeping your Pikachu Rare & hits hidden!'
+        : 'Keeping the rare hits hidden at the back of the stack…',
     },
     'toss-code': {
       step: 'STEP 2 OF 3',
@@ -65,15 +68,18 @@ export const PackTrickStage: React.FC<PackTrickStageProps> = ({
         moveCount === 1
           ? 'Pack Trick: 1 From the Back → Front!'
           : 'Pack Trick: 4 From the Back → Front!',
-      detail:
-        moveCount === 1
+      detail: is30thPack
+        ? 'Saving your Guaranteed Holo Pikachu Rare, Classic Collection / IR slot & final hit for last!'
+        : moveCount === 1
           ? 'Moving the Basic Energy to the front so Reverse Holos & Hits land last.'
           : 'Classic SwSh trick! Moving Energy + 3 Uncommons to the front so Hits land last.',
     },
     ready: {
       step: 'PACK TRICK COMPLETE',
       title: 'Hits Locked at the Back — Time to Rip!',
-      detail: 'Starting with Basic Energy and building up to your final hits…',
+      detail: is30thPack
+        ? '5 all-foil anniversary cards ready — including your guaranteed Holo Pikachu Rare!'
+        : 'Starting with Basic Energy and building up to your final hits…',
     },
   }
 

@@ -53,7 +53,9 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
             <Layers size={15} />
             <div>
               <span className="stat-label">Holo+ Hits</span>
-              <strong>{hitsCount} / 11</strong>
+              <strong>
+                {hitsCount} / {pack.revealOrder.length}
+              </strong>
             </div>
           </div>
         </div>

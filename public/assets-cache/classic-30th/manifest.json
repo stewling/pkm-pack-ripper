@@ -1,0 +1,212 @@
+[
+  {
+    "id": "30th-c-001",
+    "localId": "4/102",
+    "name": "Charizard",
+    "imageUrl": "/assets-cache/classic-30th/001.jpg",
+    "marketPriceUsd": 119.99
+  },
+  {
+    "id": "30th-c-002",
+    "localId": "33/181",
+    "name": "Pikachu & Zekrom GX",
+    "imageUrl": "/assets-cache/classic-30th/002.jpg",
+    "marketPriceUsd": 19.5
+  },
+  {
+    "id": "30th-c-003",
+    "localId": "149/147",
+    "name": "Lugia",
+    "imageUrl": "/assets-cache/classic-30th/003.jpg",
+    "marketPriceUsd": 135.83
+  },
+  {
+    "id": "30th-c-004",
+    "localId": "5/109",
+    "name": "Delcatty",
+    "imageUrl": "/assets-cache/classic-30th/004.jpg",
+    "marketPriceUsd": 2.7
+  },
+  {
+    "id": "30th-c-005",
+    "localId": "11/113",
+    "name": "Metagross (Delta Species)",
+    "imageUrl": "/assets-cache/classic-30th/005.jpg",
+    "marketPriceUsd": 4.31
+  },
+  {
+    "id": "30th-c-006",
+    "localId": "11/101",
+    "name": "Genesect EX (Team Plasma)",
+    "imageUrl": "/assets-cache/classic-30th/006.jpg",
+    "marketPriceUsd": 5.45
+  },
+  {
+    "id": "30th-c-007",
+    "localId": "18/132",
+    "name": "Misty",
+    "imageUrl": "/assets-cache/classic-30th/007.jpg",
+    "marketPriceUsd": 3.37
+  },
+  {
+    "id": "30th-c-008",
+    "localId": "19/109",
+    "name": "Dark Tyranitar",
+    "imageUrl": "/assets-cache/classic-30th/008.jpg",
+    "marketPriceUsd": 7.07
+  },
+  {
+    "id": "30th-c-009",
+    "localId": "25/111",
+    "name": "Sneasel",
+    "imageUrl": "/assets-cache/classic-30th/009.jpg",
+    "marketPriceUsd": 1.97
+  },
+  {
+    "id": "30th-c-010",
+    "localId": "41/122",
+    "name": "Greninja BREAK",
+    "imageUrl": "/assets-cache/classic-30th/010.jpg",
+    "marketPriceUsd": 7.27
+  },
+  {
+    "id": "30th-c-011",
+    "localId": "43/146",
+    "name": "Uxie",
+    "imageUrl": "/assets-cache/classic-30th/011.jpg",
+    "marketPriceUsd": 2.34
+  },
+  {
+    "id": "30th-c-012",
+    "localId": "47/127",
+    "name": "Crobat G",
+    "imageUrl": "/assets-cache/classic-30th/012.jpg",
+    "marketPriceUsd": 2.83
+  },
+  {
+    "id": "30th-c-013",
+    "localId": "050/185",
+    "name": "Raikou",
+    "imageUrl": "/assets-cache/classic-30th/013.jpg",
+    "marketPriceUsd": 7.95
+  },
+  {
+    "id": "30th-c-014",
+    "localId": "57/111",
+    "name": "Buzzwole GX",
+    "imageUrl": "/assets-cache/classic-30th/014.jpg",
+    "marketPriceUsd": 2.19
+  },
+  {
+    "id": "30th-c-015",
+    "localId": "58/102",
+    "name": "Pikachu",
+    "imageUrl": "/assets-cache/classic-30th/015.jpg",
+    "marketPriceUsd": 12.48
+  },
+  {
+    "id": "30th-c-016",
+    "localId": "69/132",
+    "name": "Erika's Jigglypuff",
+    "imageUrl": "/assets-cache/classic-30th/016.jpg",
+    "marketPriceUsd": 5.42
+  },
+  {
+    "id": "30th-c-017",
+    "localId": "85/124",
+    "name": "Rayquaza EX",
+    "imageUrl": "/assets-cache/classic-30th/017.jpg",
+    "marketPriceUsd": 16.18
+  },
+  {
+    "id": "30th-c-018",
+    "localId": "89/149",
+    "name": "Solgaleo GX",
+    "imageUrl": "/assets-cache/classic-30th/018.jpg",
+    "marketPriceUsd": 5.72
+  },
+  {
+    "id": "30th-c-019",
+    "localId": "94/102",
+    "name": "Gengar (Prime)",
+    "imageUrl": "/assets-cache/classic-30th/019.jpg",
+    "marketPriceUsd": 40.33
+  },
+  {
+    "id": "30th-c-020",
+    "localId": "99/102",
+    "name": "Darkrai & Cresselia Legend (Top)",
+    "imageUrl": "/assets-cache/classic-30th/020.jpg",
+    "marketPriceUsd": 13.89
+  },
+  {
+    "id": "30th-c-021",
+    "localId": "100/102",
+    "name": "Darkrai & Cresselia Legend (Bottom)",
+    "imageUrl": "/assets-cache/classic-30th/021.jpg",
+    "marketPriceUsd": 13.45
+  },
+  {
+    "id": "30th-c-022",
+    "localId": "101/101",
+    "name": "N (Supporter)",
+    "imageUrl": "/assets-cache/classic-30th/022.jpg",
+    "marketPriceUsd": 8.96
+  },
+  {
+    "id": "30th-c-023",
+    "localId": "106/106",
+    "name": "Palkia LV.X",
+    "imageUrl": "/assets-cache/classic-30th/023.jpg",
+    "marketPriceUsd": 7.04
+  },
+  {
+    "id": "30th-c-024",
+    "localId": "106/160",
+    "name": "M Gardevoir EX",
+    "imageUrl": "/assets-cache/classic-30th/024.jpg",
+    "marketPriceUsd": 9.17
+  },
+  {
+    "id": "30th-c-025",
+    "localId": "106/105",
+    "name": "Shining Celebi",
+    "imageUrl": "/assets-cache/classic-30th/025.jpg",
+    "marketPriceUsd": 14.88
+  },
+  {
+    "id": "30th-c-026",
+    "localId": "108/115",
+    "name": "Scizor ex",
+    "imageUrl": "/assets-cache/classic-30th/026.jpg",
+    "marketPriceUsd": 7.63
+  },
+  {
+    "id": "30th-c-027",
+    "localId": "114/264",
+    "name": "Mew VMAX",
+    "imageUrl": "/assets-cache/classic-30th/027.jpg",
+    "marketPriceUsd": 16.31
+  },
+  {
+    "id": "30th-c-028",
+    "localId": "123/172",
+    "name": "Arceus VSTAR",
+    "imageUrl": "/assets-cache/classic-30th/028.jpg",
+    "marketPriceUsd": 6.29
+  },
+  {
+    "id": "30th-c-029",
+    "localId": "138/202",
+    "name": "Zacian V",
+    "imageUrl": "/assets-cache/classic-30th/029.jpg",
+    "marketPriceUsd": 5.07
+  },
+  {
+    "id": "30th-c-030",
+    "localId": "203/193",
+    "name": "Magikarp",
+    "imageUrl": "/assets-cache/classic-30th/030.jpg",
+    "marketPriceUsd": 64.19
+  }
+]

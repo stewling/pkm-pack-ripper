@@ -30,6 +30,8 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 - **Classic Standard Mode (`4-Back` — Sword & Shield / Sun & Moon / Vintage Eras):**
   - 5 Commons, 3 Uncommons, 1 Reverse Holo (with Trainer Gallery / Illustration / Radiant hit chance), 1 Rare+ Hit slot, 1 Basic Energy, and 1 Code Card.
   - **Pack Trick:** Sets aside the Code Card and moves **4 cards from the back to the front** (Basic Energy + 3 Uncommons first, Hits last).
+- **Special Set — 30th Celebration (5-Card All-Foil Anniversary Pack):**
+  - Uses the authentic **5-card all-foil** 30th Anniversary pack structure (no Basic Energy) calibrated to real pull rates: 2 × 30th Foil Commons, **100% Guaranteed Holo Pikachu Rare** (30 unique artist variants), Bonus Hit Slot (**10%** gold-border *30th Classic Collection*, **18%** *Illustration Rare*, 72% Foil Common), and Main Final Hit Slot (**21.7%** *Double Rare ex*, **5.5%** *Special Illustration Rare*, **1.2%** *Futuristic Rare*, **0.15%** *RGB Mew Secret Rare*, or *30th Holo Rare*).
 - **Auto Era Matching + Compact Header Controls:** Fixed non-scrolling top bar with a **Rip New Pack** button right beside the header, `1-Back / 4-Back` mode toggle, compact **`!`** formula reference button, and **Binder** button.
 
 ### 4. Interactive 3D Holo Card Reveals, Live Market Pricing & Pack Summary
