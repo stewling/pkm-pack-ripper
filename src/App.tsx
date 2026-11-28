@@ -274,24 +274,24 @@ export const App: React.FC = () => {
       <div className="ambient-bg" aria-hidden="true" />
 
       <header className="top-nav">
-        <button
-          type="button"
-          className="nav-brand nav-brand-btn"
-          onClick={handleBackToSelector}
-          title="Back to All Booster Sets"
-        >
-          <div className="nav-pokeball-dot" aria-hidden="true" />
-          <div>
-            <h1>Stewling Pack Ripper</h1>
-            <span className="nav-sub">
-              {poolStats
-                ? `${poolStats.totalCardsAvailable.toLocaleString()} live cards • ${allSets.length || poolStats.setsCount} booster sets`
-                : 'All Released Pokémon TCG Booster Sets'}
-            </span>
-          </div>
-        </button>
+        <div className="nav-left">
+          <button
+            type="button"
+            className="nav-brand nav-brand-btn"
+            onClick={handleBackToSelector}
+            title="Back to All Booster Sets"
+          >
+            <div className="nav-pokeball-dot" aria-hidden="true" />
+            <div>
+              <h1>Stewling Pack Ripper</h1>
+              <span className="nav-sub">
+                {poolStats
+                  ? `${poolStats.totalCardsAvailable.toLocaleString()} live cards • ${allSets.length || poolStats.setsCount} booster sets`
+                  : 'All Released Pokémon TCG Booster Sets'}
+              </span>
+            </div>
+          </button>
 
-        <div className="nav-controls">
           {stage !== 'selector' && (
             <button
               type="button"
@@ -302,6 +302,9 @@ export const App: React.FC = () => {
               <span>Rip New Pack</span>
             </button>
           )}
+        </div>
+
+        <div className="nav-controls">
 
           <div className="trick-toggle" role="group" aria-label="Pack trick mode">
             <button

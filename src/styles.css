@@ -4888,3 +4888,11 @@ body,
   border-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 24%, var(--card-surface));
 }
+
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
