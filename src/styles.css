@@ -4538,3 +4538,302 @@ select {
     width: 124px;
   }
 }
+
+
+/* ======================================================
+   REALISTIC 3D FOIL PACK & PROGRESSIVE TEAR LINE PHYSICS
+   ====================================================== */
+.foil-pack {
+  transform: rotateX(var(--pack-rx, 0deg)) rotateY(var(--pack-ry, 0deg)) rotateZ(var(--tension-rot, 0deg));
+}
+
+.foil-pack-official {
+  filter:
+    drop-shadow(0 28px 44px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* Realistic 3D cylindrical foil pillow shading over the real booster pack artwork */
+.real-pack-3d-pillow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(255, 255, 255, 0.28) 5.5%,
+    rgba(255, 255, 255, 0.08) 12%,
+    rgba(0, 0, 0, 0.04) 22%,
+    rgba(255, 255, 255, 0.07) 48%,
+    rgba(0, 0, 0, 0.04) 78%,
+    rgba(255, 255, 255, 0.08) 88%,
+    rgba(255, 255, 255, 0.26) 94.5%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* Pointer-reactive metallic foil sheen across real booster packs */
+.real-pack-foil-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+  background:
+    radial-gradient(
+      circle at var(--pack-px, 50%) var(--pack-py, 40%),
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(254, 240, 138, 0.28) 22%,
+      rgba(56, 189, 248, 0.22) 45%,
+      transparent 72%
+    ),
+    linear-gradient(
+      122deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.38) 44%,
+      rgba(255, 255, 255, 0.12) 52%,
+      transparent 74%
+    );
+}
+
+/* Crisp sealed-foil side/bottom rim highlight */
+.real-pack-edge-bevel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset -1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 -10px 16px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border-radius: inherit;
+}
+
+/* Hinge-peel transform origins: anchor on the untorn side so the torn side peels up! */
+.foil-pack-top-strip.peel-dir-ltr {
+  transform-origin: right bottom;
+}
+
+.foil-pack-top-strip.peel-dir-rtl {
+  transform-origin: left bottom;
+}
+
+.foil-pack-top-strip.is-peeling {
+  transform:
+    translate(var(--top-peel-x, 0px), var(--top-peel-y, 0px))
+    rotate(var(--top-peel-rot, 0deg))
+    skewX(var(--top-peel-skew, 0deg));
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6));
+}
+
+/* Authentic side tear notches */
+.foil-tear-notch {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 12px;
+  transform: translateY(-50%);
+  background: var(--bg-deep);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.notch-left {
+  left: 11px;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+
+.notch-right {
+  right: 11px;
+  clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+}
+
+/* Luminous Highlighted Tear Line (replaces scissor icon!) */
+.foil-tear-line-highlight {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 204, 21, 0.45) 0%,
+    rgba(254, 240, 138, 0.92) 50%,
+    rgba(250, 204, 21, 0.45) 100%
+  );
+  box-shadow:
+    0 0 10px rgba(250, 204, 21, 0.72),
+    0 0 22px rgba(254, 240, 138, 0.45);
+  transition: height 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.foil-pack.is-tear-hover .foil-tear-line-highlight,
+.foil-tear-zone.active .foil-tear-line-highlight {
+  height: 6px;
+  box-shadow:
+    0 0 14px rgba(254, 240, 138, 0.95),
+    0 0 28px rgba(250, 204, 21, 0.75);
+}
+
+.foil-tear-line-sweep {
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.98) 50%,
+    transparent 100%
+  );
+  animation: tearLineSweep 1.85s ease-in-out infinite;
+}
+
+@keyframes tearLineSweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+/* Clean Swipe Prompt Pill */
+.foil-swipe-pill-clean {
+  left: 50%;
+  padding: 4px 12px;
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  background: rgba(7, 11, 24, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+/* Progressive Jagged Foil Tear Gash Opening as You Drag */
+.foil-tear-gash {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.foil-tear-gash.dir-ltr {
+  left: 14px;
+}
+
+.foil-tear-gash.dir-rtl {
+  right: 14px;
+}
+
+.foil-tear-inner-foil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #e2e8f0 0%,
+    #0b1120 26%,
+    #020617 60%,
+    #1e293b 82%,
+    #f1f5f9 100%
+  );
+  clip-path: polygon(
+    0% 24%, 4% 0%, 9% 30%, 14% 6%, 20% 34%, 26% 4%, 32% 28%, 38% 8%, 44% 32%,
+    50% 4%, 56% 30%, 62% 8%, 68% 34%, 74% 4%, 80% 28%, 86% 6%, 92% 32%, 100% 44%,
+    100% 56%, 92% 94%, 86% 66%, 80% 96%, 74% 70%, 68% 98%, 62% 68%, 56% 96%,
+    50% 70%, 44% 98%, 38% 66%, 32% 96%, 26% 68%, 20% 98%, 14% 70%, 9% 96%, 4% 72%, 0% 82%
+  );
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.foil-tear-jagged-top {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #94a3b8, #ffffff, #cbd5e1, #f8fafc, #94a3b8);
+  clip-path: polygon(
+    0% 100%, 5% 15%, 10% 100%, 16% 20%, 22% 100%, 28% 10%, 34% 100%, 40% 25%,
+    46% 100%, 52% 12%, 58% 100%, 64% 22%, 70% 100%, 76% 10%, 82% 100%, 88% 20%, 94% 100%, 100% 45%, 100% 100%
+  );
+}
+
+.foil-tear-jagged-bottom {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #cbd5e1, #f8fafc, #94a3b8, #ffffff, #cbd5e1);
+  clip-path: polygon(
+    0% 0%, 100% 0%, 95% 85%, 90% 10%, 84% 85%, 78% 12%, 72% 90%, 66% 15%,
+    60% 88%, 54% 10%, 48% 85%, 42% 12%, 36% 90%, 30% 15%, 24% 88%, 18% 12%, 12% 85%, 6% 18%, 0% 70%
+  );
+}
+
+/* Silver foil torn lip edges on top strip & lower pack body */
+.torn-foil-lip {
+  position: absolute;
+  height: 6px;
+  z-index: 9;
+  pointer-events: none;
+  background: linear-gradient(90deg, #94a3b8, #f8fafc, #cbd5e1, #ffffff, #94a3b8);
+}
+
+.torn-foil-lip.dir-ltr { left: 0; }
+.torn-foil-lip.dir-rtl { right: 0; }
+
+.torn-foil-lip-top {
+  bottom: 0;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 96% 85%, 90% 25%, 84% 95%, 78% 30%, 72% 90%, 66% 20%,
+    60% 95%, 54% 28%, 48% 92%, 42% 20%, 36% 95%, 30% 25%, 24% 90%, 18% 22%, 12% 92%, 6% 30%, 0% 80%
+  );
+}
+
+.torn-foil-lip-bottom {
+  top: 0;
+  clip-path: polygon(
+    0% 100%, 6% 20%, 12% 100%, 18% 15%, 24% 100%, 30% 25%, 36% 100%, 42% 15%,
+    48% 100%, 54% 22%, 60% 100%, 66% 12%, 72% 100%, 78% 24%, 84% 100%, 90% 18%, 96% 100%, 100% 35%, 100% 100%
+  );
+}
+
+/* Glowing flare tracking exact tear point */
+.foil-tear-flare {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(254, 240, 138, 0.85) 35%,
+    rgba(250, 204, 21, 0) 75%
+  );
+  box-shadow: 0 0 18px rgba(254, 240, 138, 0.9);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.tear-spark {
+  border-radius: 2px;
+  background: linear-gradient(135deg, #ffffff, #fde047, #cbd5e1);
+  animation: tearFlakePop 0.52s ease-out forwards;
+}
+
+@keyframes tearFlakePop {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot, 120deg)) scale(0.15);
+    opacity: 0;
+  }
+}

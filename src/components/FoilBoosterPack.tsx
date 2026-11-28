@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { ArrowLeft, Scissors, Sparkles } from 'lucide-react'
+import { ArrowLeft, Sparkles } from 'lucide-react'
 import { soundEngine } from '../lib/sound'
 import type { BoosterSetOption } from '../lib/seriesCatalog'
 import type { PackTrickMode } from '../types'
@@ -19,6 +19,8 @@ interface TearSpark {
   y: number
   dx: number
   dy: number
+  rot: number
+  size: number
 }
 
 export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
@@ -40,6 +42,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
   const [ripProgress, setRipProgress] = useState(0)
   const [tearDirection, setTearDirection] = useState<'ltr' | 'rtl'>('ltr')
   const [isDragging, setIsDragging] = useState(false)
+  const [isTearHover, setIsTearHover] = useState(false)
   const [isRipped, setIsRipped] = useState(false)
   const [sparks, setSparks] = useState<TearSpark[]>([])
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, px: 50, py: 40 })
@@ -48,17 +51,19 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
   const isStewling = setOption.id === 'stewling'
 
   const spawnSparks = (normX: number) => {
-    const created: TearSpark[] = Array.from({ length: 3 }, () => {
+    const created: TearSpark[] = Array.from({ length: 4 }, () => {
       sparkIdRef.current += 1
       return {
         id: sparkIdRef.current,
         x: normX * 100,
-        y: 50 + (Math.random() - 0.5) * 24,
-        dx: (Math.random() - 0.5) * 44,
-        dy: -16 - Math.random() * 34,
+        y: 50 + (Math.random() - 0.5) * 18,
+        dx: (Math.random() - 0.5) * 56,
+        dy: -18 - Math.random() * 42,
+        rot: Math.round((Math.random() - 0.5) * 260),
+        size: 4 + Math.random() * 5,
       }
     })
-    setSparks((prev) => [...prev.slice(-14), ...created])
+    setSparks((prev) => [...prev.slice(-18), ...created])
   }
 
   const triggerCompleteRip = () => {
@@ -105,7 +110,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
     setIsDragging(true)
     setTilt({ rx: 0, ry: 0, px: relX * 100, py: 18 })
     e.currentTarget.setPointerCapture(e.pointerId)
-    soundEngine.playFoilCrinkle(0.4)
+    soundEngine.playFoilCrinkle(0.45)
   }
 
   const handleTearPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -118,26 +123,26 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
     if (startSideRef.current === 'left') {
       const distFromStart = e.clientX - startXRef.current
       const posProgress = (e.clientX - rect.left) / rect.width
-      rawProgress = Math.max(distFromStart / travelWidth, posProgress - 0.08)
+      rawProgress = Math.max(distFromStart / travelWidth, posProgress - 0.06)
     } else {
       const distFromStart = startXRef.current - e.clientX
       const posProgress = (rect.right - e.clientX) / rect.width
-      rawProgress = Math.max(distFromStart / travelWidth, posProgress - 0.08)
+      rawProgress = Math.max(distFromStart / travelWidth, posProgress - 0.06)
     }
 
     const clamped = Math.max(0, Math.min(1, rawProgress))
     setRipProgress((prev) => {
-      const next = Math.max(prev * 0.92, clamped)
-      if (Math.abs(next - lastSparkProgressRef.current) > 0.06) {
+      const next = Math.max(prev * 0.94, clamped)
+      if (Math.abs(next - lastSparkProgressRef.current) > 0.045) {
         lastSparkProgressRef.current = next
         const normX = startSideRef.current === 'left' ? next : 1 - next
         spawnSparks(normX)
-        soundEngine.playFoilCrinkle(0.45 + next * 0.55)
+        soundEngine.playFoilCrinkle(0.48 + next * 0.52)
       }
       return next
     })
 
-    if (clamped >= 0.82) {
+    if (clamped >= 0.84) {
       triggerCompleteRip()
     }
   }
@@ -149,7 +154,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId)
     }
-    if (!isRipped && ripProgress < 0.82) {
+    if (!isRipped && ripProgress < 0.84) {
       setRipProgress(0)
       lastSparkProgressRef.current = 0
       setHintShake(true)
@@ -164,11 +169,19 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
     window.setTimeout(() => setHintShake(false), 520)
   }
 
+  // Realistic hinge peel: top strip anchors at the untorn side and curls up from the torn side!
   const topPeelAngle =
-    tearDirection === 'ltr' ? -(ripProgress * 22) : ripProgress * 22
-  const topPeelLift = -(ripProgress * 18)
+    tearDirection === 'ltr' ? ripProgress * 18 : -(ripProgress * 18)
+  const topPeelLift = -(ripProgress * 20)
   const topPeelShiftX =
-    tearDirection === 'ltr' ? ripProgress * 14 : -(ripProgress * 14)
+    tearDirection === 'ltr' ? ripProgress * 10 : -(ripProgress * 10)
+  const topPeelSkew =
+    tearDirection === 'ltr' ? -(ripProgress * 7) : ripProgress * 7
+
+  // Subtle physical tension tilt on the pack body while pulling
+  const tensionRot = isDragging
+    ? (tearDirection === 'ltr' ? -1 : 1) * (0.8 + ripProgress * 1.8)
+    : 0
 
   const packStyle = {
     '--pack-rx': `${tilt.rx}deg`,
@@ -179,14 +192,18 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
     '--top-peel-rot': `${topPeelAngle}deg`,
     '--top-peel-y': `${topPeelLift}px`,
     '--top-peel-x': `${topPeelShiftX}px`,
+    '--top-peel-skew': `${topPeelSkew}deg`,
+    '--tension-rot': `${tensionRot}deg`,
     '--series-foil-bg': setOption.foilBg,
     '--series-accent': setOption.accentPrimary,
   } as React.CSSProperties
 
-  const handleLeftPercent =
+  const tearHeadPercent =
     tearDirection === 'ltr'
-      ? Math.max(4, Math.min(96, ripProgress * 92 + 4))
-      : Math.max(4, Math.min(96, (1 - ripProgress) * 92 + 4))
+      ? Math.max(0, Math.min(100, ripProgress * 100))
+      : Math.max(0, Math.min(100, (1 - ripProgress) * 100))
+
+  const tearGapPx = Math.round(ripProgress * 22)
 
   return (
     <div className="booster-stage">
@@ -235,12 +252,12 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
 
       <div
         ref={packRef}
-        className={`foil-pack ${isStewling ? 'foil-pack-stewling' : 'foil-pack-official'} ${isDragging ? 'is-dragging' : ''} ${isRipped ? 'is-ripped' : ''} ${!ready ? 'is-loading' : ''} ${hintShake ? 'hint-shake' : ''}`}
+        className={`foil-pack ${isStewling ? 'foil-pack-stewling' : 'foil-pack-official'} ${isDragging ? 'is-dragging' : ''} ${isTearHover ? 'is-tear-hover' : ''} ${isRipped ? 'is-ripped' : ''} ${!ready ? 'is-loading' : ''} ${hintShake ? 'hint-shake' : ''}`}
         style={packStyle}
         onPointerMove={handlePackPointerMove}
         onPointerLeave={handlePackPointerLeave}
       >
-        {/* Inner cards peeking out as the foil rips open */}
+        {/* Inner cards peeking out as the foil tears open */}
         <div className="foil-pack-inner-peek" aria-hidden="true">
           <div className="peek-card peek-card-3" />
           <div className="peek-card peek-card-2" />
@@ -249,9 +266,9 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           </div>
         </div>
 
-        {/* Removable Top Foil Strip */}
+        {/* Removable Top Foil Strip (hinges & peels from the torn side!) */}
         <div
-          className={`foil-pack-top-strip ${!isStewling ? 'foil-pack-top-strip-real' : ''} ${isRipped ? `fly-away-${tearDirection}` : ''}`}
+          className={`foil-pack-top-strip peel-dir-${tearDirection} ${!isStewling ? 'foil-pack-top-strip-real' : ''} ${ripProgress > 0.02 ? 'is-peeling' : ''} ${isRipped ? `fly-away-${tearDirection}` : ''}`}
         >
           {isStewling ? (
             <>
@@ -272,20 +289,32 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                   draggable={false}
                 />
               )}
+              <div className="real-pack-3d-pillow" />
+              <div className="real-pack-foil-sheen" />
             </div>
+          )}
+          {/* Silver torn foil underside revealed along bottom of top strip as it peels */}
+          {ripProgress > 0.02 && (
+            <div
+              className={`torn-foil-lip torn-foil-lip-top dir-${tearDirection}`}
+              style={{ width: `${ripProgress * 100}%` }}
+              aria-hidden="true"
+            />
           )}
         </div>
 
-        {/* Interactive Swipe-to-Rip Tear Seam */}
+        {/* Interactive Swipe-to-Rip Tear Seam (Highlighted Tear Line — no scissors icon) */}
         <div
           ref={tearZoneRef}
-          className={`foil-tear-zone ${!ready ? 'disabled' : ''}`}
+          className={`foil-tear-zone ${!ready ? 'disabled' : ''} ${isDragging ? 'active' : ''}`}
           role="slider"
           aria-label={`Swipe across the top of the ${setOption.name} booster pack to rip it open`}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(ripProgress * 100)}
           tabIndex={ready ? 0 : -1}
+          onPointerEnter={() => setIsTearHover(true)}
+          onPointerLeave={() => setIsTearHover(false)}
           onPointerDown={handleTearPointerDown}
           onPointerMove={handleTearPointerMove}
           onPointerUp={handleTearPointerUp}
@@ -298,13 +327,47 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
             }
           }}
         >
-          <div className="foil-perforation" />
+          {/* Authentic Left & Right Foil Tear Notches */}
+          {!isRipped && (
+            <>
+              <span className="foil-tear-notch notch-left" aria-hidden="true" />
+              <span className="foil-tear-notch notch-right" aria-hidden="true" />
+            </>
+          )}
 
-          <div
-            className={`foil-tear-slit dir-${tearDirection}`}
-            style={{ width: `${ripProgress * 100}%` }}
-          />
+          {/* Luminous Highlighted Tear Line with animated shimmer sweep */}
+          {!isRipped && ready && (
+            <div className="foil-tear-line-highlight" aria-hidden="true">
+              <div className="foil-tear-line-sweep" />
+            </div>
+          )}
 
+          {/* Dynamic Jagged Torn Foil Gap that widens as you rip across */}
+          {ripProgress > 0.01 && (
+            <div
+              className={`foil-tear-gash dir-${tearDirection}`}
+              style={{
+                width: `${ripProgress * 100}%`,
+                height: `${Math.max(8, tearGapPx)}px`,
+              }}
+              aria-hidden="true"
+            >
+              <div className="foil-tear-inner-foil" />
+              <div className="foil-tear-jagged-top" />
+              <div className="foil-tear-jagged-bottom" />
+            </div>
+          )}
+
+          {/* Glowing Tear-Point Flare tracking exact finger/cursor tear head */}
+          {!isRipped && ripProgress > 0.02 && (
+            <span
+              className="foil-tear-flare"
+              style={{ left: `calc(14px + (100% - 28px) * ${tearHeadPercent / 100})` }}
+              aria-hidden="true"
+            />
+          )}
+
+          {/* Foil Sparks & Flakes popping off the tear seam */}
           {sparks.map((s) => (
             <span
               key={s.id}
@@ -313,25 +376,20 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                 {
                   left: `${s.x}%`,
                   top: `${s.y}%`,
+                  width: `${s.size}px`,
+                  height: `${s.size}px`,
                   '--dx': `${s.dx}px`,
                   '--dy': `${s.dy}px`,
+                  '--rot': `${s.rot}deg`,
                 } as React.CSSProperties
               }
             />
           ))}
 
-          {!isRipped && ready && (
-            <div
-              className={`foil-tear-handle ${isDragging ? 'active' : ''}`}
-              style={{ left: `${handleLeftPercent}%` }}
-            >
-              <Scissors size={14} />
-            </div>
-          )}
-
-          {!isRipped && ready && ripProgress < 0.12 && (
-            <div className="foil-swipe-pill">
-              <span>SWIPE ACROSS TO RIP</span>
+          {/* Clean text prompt centered on the highlighted tear line (disappears while ripping) */}
+          {!isRipped && ready && ripProgress < 0.06 && (
+            <div className="foil-swipe-pill foil-swipe-pill-clean">
+              <span>SWIPE TO RIP</span>
               <span className="swipe-chevrons">»</span>
             </div>
           )}
@@ -342,6 +400,15 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           className={`foil-pack-body ${!isStewling ? 'foil-pack-body-real' : ''}`}
           onClick={handleBodyClick}
         >
+          {/* Torn silver foil lip along top edge of lower pack body */}
+          {ripProgress > 0.02 && (
+            <div
+              className={`torn-foil-lip torn-foil-lip-bottom dir-${tearDirection}`}
+              style={{ width: `${ripProgress * 100}%` }}
+              aria-hidden="true"
+            />
+          )}
+
           {isStewling && (
             <>
               <div className="foil-pattern-layer" aria-hidden="true" />
@@ -455,20 +522,10 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                 />
               )}
 
-              <div className="foil-holo-layer real-pack-subtle-glare" aria-hidden="true" />
-
-              {setOption.featuredCardImageUrl && (
-                <div
-                  className="full-pack-chase-card-badge full-pack-chase-card-clean"
-                  title={`Top Chase Card from ${setOption.name}`}
-                >
-                  <img
-                    src={setOption.featuredCardImageUrl}
-                    alt={`${setOption.name} top chase card`}
-                    draggable={false}
-                  />
-                </div>
-              )}
+              {/* Realistic 3D cylindrical foil wrap shading + metallic specular sheen */}
+              <div className="real-pack-3d-pillow" aria-hidden="true" />
+              <div className="real-pack-foil-sheen" aria-hidden="true" />
+              <div className="real-pack-edge-bevel" aria-hidden="true" />
             </div>
           )}
         </div>
@@ -486,7 +543,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           </div>
         ) : (
           <div className="pack-status-pill">
-            Drag or swipe across the top tear seam to rip open your {setOption.name} pack
+            Drag or swipe across the highlighted tear line to rip open your {setOption.name} pack
           </div>
         )}
       </div>

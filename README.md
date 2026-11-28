@@ -62,8 +62,11 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 ### Signature Stewling Foil Booster Pack (Swipe Across Top to Rip)
 ![Stewling Pokemon Card Booster Pack](docs/screenshots/02-stewling-foil-pack.png)
 
-### Expansion Foil Pack — Actual Booster Pack Front & Bottom-Left Top Chase Card
+### Expansion Foil Pack — Realistic 3D Booster Pack & Highlighted Tear Line
 ![Scarlet & Violet 151 Foil Booster Pack](docs/screenshots/03-set-chase-foil-pack.png)
+
+### Live Foil Tear Effect While Swiping Open
+![Live Mid-Tear Foil Peel Effect](docs/screenshots/03b-mid-tear-effect.png)
 
 ### Animated Pokémon Card Pack Trick
 ![Pokémon Card Pack Trick Animation](docs/screenshots/04-pack-trick.png)
