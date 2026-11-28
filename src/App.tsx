@@ -70,7 +70,6 @@ export const App: React.FC = () => {
   const [packKey, setPackKey] = useState(0)
   const [poolStats, setPoolStats] = useState<PoolStats | null>(null)
   const [catalogLoading, setCatalogLoading] = useState(true)
-  const [syncingNow, setSyncingNow] = useState(false)
   const [lastCheckedAt, setLastCheckedAt] = useState<Date | null>(() => getLastBrowserSyncTime())
   const [newlyDiscoveredNames, setNewlyDiscoveredNames] = useState<string[]>([])
   const [loadingText, setLoadingText] = useState('Connecting to live Pokémon TCG catalog…')
@@ -97,7 +96,6 @@ export const App: React.FC = () => {
   const knownSetIdsRef = useRef<Set<string>>(new Set())
 
   const syncCatalog = useCallback(async (forceRefresh = false) => {
-    setSyncingNow(true)
     try {
       const catalog = await ensureAllBoosterSets(forceRefresh)
       const pools = await ensureCardPools()
@@ -143,7 +141,6 @@ export const App: React.FC = () => {
       console.error(err)
     } finally {
       setCatalogLoading(false)
-      setSyncingNow(false)
     }
   }, [])
 
@@ -400,10 +397,8 @@ export const App: React.FC = () => {
             seriesList={seriesList}
             poolStats={poolStats}
             loading={catalogLoading}
-            syncingNow={syncingNow}
             lastCheckedAt={lastCheckedAt}
             newlyDiscoveredNames={newlyDiscoveredNames}
-            onCheckNow={() => void syncCatalog(true)}
             onSelectSet={handleSelectSet}
           />
         ) : stage === 'sealed' ? (

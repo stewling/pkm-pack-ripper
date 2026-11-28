@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { CalendarClock, ChevronRight, Layers, RefreshCw, Search, Sparkles, X } from 'lucide-react'
+import { CalendarClock, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
   STEWLING_SERIES,
@@ -17,10 +17,8 @@ interface PackSelectorProps {
   seriesList: BoosterSeriesConfig[]
   poolStats: PoolStats | null
   loading: boolean
-  syncingNow: boolean
   lastCheckedAt: Date | null
   newlyDiscoveredNames: string[]
-  onCheckNow: () => void
   onSelectSet: (setOption: BoosterSetOption) => void
 }
 
@@ -39,10 +37,8 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   seriesList,
   poolStats,
   loading,
-  syncingNow,
   lastCheckedAt,
   newlyDiscoveredNames,
-  onCheckNow,
   onSelectSet,
 }) => {
   const [eraFilter, setEraFilter] = useState<EraFilter>('all')
@@ -185,25 +181,16 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           </div>
         </div>
 
-        {/* Weekly Sunday Midnight Auto-Sync Status Bar */}
+        {/* Weekly Sunday Midnight Auto-Sync Status Bar (read-only schedule display) */}
         <div className="weekly-sync-bar">
           <div className="weekly-sync-left">
             <CalendarClock size={15} />
             <span>
-              <strong>Weekly Set Auto-Sync:</strong> Every Sunday at 12:00 AM (next:{' '}
-              <em>{nextSundayText}</em>)
-              {lastCheckedAt && <> • Last checked {formatSyncDate(lastCheckedAt)}</>}
+              <strong>Weekly Set Auto-Sync:</strong> Every Sunday at 12:00 AM • Next update:{' '}
+              <em>{nextSundayText}</em>
+              {lastCheckedAt && <> • Last updated: {formatSyncDate(lastCheckedAt)}</>}
             </span>
           </div>
-          <button
-            type="button"
-            className="sync-now-btn"
-            onClick={onCheckNow}
-            disabled={syncingNow}
-          >
-            <RefreshCw size={13} className={syncingNow ? 'spin-icon' : ''} />
-            {syncingNow ? 'Checking…' : 'Check Now'}
-          </button>
         </div>
 
         {newlyDiscoveredNames.length > 0 && (
