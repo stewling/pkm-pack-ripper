@@ -66,7 +66,7 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
         </button>
         <button type="button" className="btn-ghost" onClick={onChooseAnotherSet}>
           <ArrowLeft size={16} />
-          Browse All Sets
+          Rip New Pack
         </button>
         <button type="button" className="btn-ghost" onClick={onOpenBinder}>
           Open My Binder

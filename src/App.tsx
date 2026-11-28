@@ -94,6 +94,7 @@ export const App: React.FC = () => {
 
   const requestSeqRef = useRef(0)
   const knownSetIdsRef = useRef<Set<string>>(new Set())
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
 
   const syncCatalog = useCallback(async (forceRefresh = false) => {
     try {
@@ -187,6 +188,7 @@ export const App: React.FC = () => {
     (setOption: BoosterSetOption) => {
       setSelectedSet(setOption)
       setTrickMode(setOption.defaultTrickMode)
+      scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'instant' })
       void prepareFreshPack(setOption, setOption.defaultTrickMode)
     },
     [prepareFreshPack],
@@ -197,6 +199,7 @@ export const App: React.FC = () => {
     setErrorMsg(null)
     setPack(null)
     setStage('selector')
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
   const recordPackToBinder = useCallback((openedPack: GeneratedPack) => {
@@ -292,11 +295,11 @@ export const App: React.FC = () => {
           {stage !== 'selector' && (
             <button
               type="button"
-              className="nav-pill-btn"
+              className="nav-pill-btn nav-rip-new-btn"
               onClick={handleBackToSelector}
             >
               <LayoutGrid size={15} />
-              <span>All Sets</span>
+              <span>Rip New Pack</span>
             </button>
           )}
 
@@ -367,7 +370,8 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      <main className={`playmat-main ${stage === 'selector' ? 'playmat-selector' : ''}`}>
+      <div ref={scrollContainerRef} className="playmat-scroll">
+        <main className={`playmat-main ${stage === 'selector' ? 'playmat-selector' : ''}`}>
         {errorMsg ? (
           <div className="error-card">
             <Sparkles size={24} />
@@ -428,7 +432,8 @@ export const App: React.FC = () => {
             onOpenBinder={() => setShowBinder(true)}
           />
         ) : null}
-      </main>
+        </main>
+      </div>
 
       {showBinder && (
         <BinderModal

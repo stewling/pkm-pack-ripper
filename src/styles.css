@@ -4837,3 +4837,54 @@ select {
     opacity: 0;
   }
 }
+
+
+/* ======================================================
+   FIXED / NON-SCROLLING TOP BAR & RIP NEW PACK BUTTON
+   ====================================================== */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.top-nav {
+  position: relative;
+  top: auto;
+  flex-shrink: 0;
+  z-index: 50;
+}
+
+.playmat-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-overflow-scrolling: touch;
+}
+
+.playmat-main {
+  flex: 1 0 auto;
+}
+
+.nav-rip-new-btn {
+  border-color: color-mix(in srgb, var(--gold) 62%, transparent);
+  background: color-mix(in srgb, var(--gold) 15%, var(--card-surface));
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.nav-rip-new-btn:hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 24%, var(--card-surface));
+}
