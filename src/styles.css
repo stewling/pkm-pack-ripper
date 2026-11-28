@@ -4936,3 +4936,10 @@ body,
   font-weight: 900;
   color: var(--gold);
 }
+
+
+.footer-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

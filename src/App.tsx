@@ -343,16 +343,6 @@ export const App: React.FC = () => {
             <span>Binder</span>
             {binder.length > 0 && <em className="nav-badge">{binder.length}</em>}
           </button>
-
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={handleToggleMute}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            title={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-          >
-            {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-          </button>
         </div>
       </header>
 
@@ -423,22 +413,34 @@ export const App: React.FC = () => {
         <footer className="app-footer">
           <span className="footer-credit">Vibecoded with Google Antigravity</span>
 
-          <button
-            type="button"
-            className="nav-pill-btn theme-trigger-btn"
-            onClick={() => setShowThemes(true)}
-            title={`Theme: ${activeThemeDef.name}`}
-          >
-            <Palette size={15} />
-            <span>Theme: {activeThemeDef.name}</span>
-            <span
-              className="theme-nav-swatch"
-              style={{
-                background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
-              }}
-              aria-hidden="true"
-            />
-          </button>
+          <div className="footer-controls">
+            <button
+              type="button"
+              className="nav-pill-btn theme-trigger-btn"
+              onClick={() => setShowThemes(true)}
+              title={`Theme: ${activeThemeDef.name}`}
+            >
+              <Palette size={15} />
+              <span>Theme: {activeThemeDef.name}</span>
+              <span
+                className="theme-nav-swatch"
+                style={{
+                  background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
+                }}
+                aria-hidden="true"
+              />
+            </button>
+
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={handleToggleMute}
+              aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+              title={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            >
+              {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            </button>
+          </div>
         </footer>
       </div>
 
