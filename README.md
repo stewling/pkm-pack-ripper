@@ -89,6 +89,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### 30th Celebration — 5-Card All-Foil Anniversary Pack Pull Summary
 ![30th Celebration 5-Card All-Foil Summary](docs/screenshots/06b-30th-celebration-summary.png)
 
+### Celebrations 25th Anniversary — 4-Card All-Foil Pack Pull Summary
+![Celebrations 4-Card All-Foil Summary](docs/screenshots/06c-celebrations-4card-summary.png)
+
 ### Cookie-Based Per-User Pull Binder
 ![Cookie-Based Pull Binder](docs/screenshots/07-cookie-binder.png)
 

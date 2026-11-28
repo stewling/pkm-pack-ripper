@@ -2043,7 +2043,7 @@ select {
 }
 
 .formula-modal {
-  max-width: 660px;
+  max-width: 760px;
 }
 
 .modal-header {
@@ -2154,11 +2154,26 @@ select {
 
 /* Formula Modal Body */
 .formula-body {
-  padding: 20px 22px;
+  padding: 18px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.formula-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.formula-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.formula-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
 }
 
 .formula-mode-picker {
