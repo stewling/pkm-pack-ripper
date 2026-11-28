@@ -217,6 +217,22 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
         </div>
       </div>
 
+      {/* Official Set Logo Positioned Above the Pack Front */}
+      {!isStewling && (
+        <div className="full-pack-above-logo">
+          {setOption.logoUrl ? (
+            <img
+              src={setOption.logoUrl}
+              alt={`${setOption.name} official logo`}
+              className="full-pack-above-logo-img"
+              draggable={false}
+            />
+          ) : (
+            <div className="full-pack-above-text-logo">{setOption.name}</div>
+          )}
+        </div>
+      )}
+
       <div
         ref={packRef}
         className={`foil-pack ${isStewling ? 'foil-pack-stewling' : 'foil-pack-official'} ${isDragging ? 'is-dragging' : ''} ${isRipped ? 'is-ripped' : ''} ${!ready ? 'is-loading' : ''} ${hintShake ? 'hint-shake' : ''}`}
@@ -233,20 +249,31 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           </div>
         </div>
 
-        {/* Removable Top Foil Strip (Crimped Metallic Header) */}
+        {/* Removable Top Foil Strip */}
         <div
-          className={`foil-pack-top-strip ${isRipped ? `fly-away-${tearDirection}` : ''}`}
+          className={`foil-pack-top-strip ${!isStewling ? 'foil-pack-top-strip-real' : ''} ${isRipped ? `fly-away-${tearDirection}` : ''}`}
         >
-          <div className="foil-crimp foil-crimp-top" />
-          <div className="foil-top-band">
-            <span className="foil-top-micro">
-              {isStewling ? 'AUTHENTIC COLLECTOR FOIL' : setOption.seriesName.toUpperCase()}
-            </span>
-            <span className="foil-top-series">
-              {isStewling ? 'SERIES Ω' : setOption.id.toUpperCase()}
-            </span>
-          </div>
-          <div className="foil-sheen-layer" />
+          {isStewling ? (
+            <>
+              <div className="foil-crimp foil-crimp-top" />
+              <div className="foil-top-band">
+                <span className="foil-top-micro">AUTHENTIC COLLECTOR FOIL</span>
+                <span className="foil-top-series">SERIES Ω</span>
+              </div>
+              <div className="foil-sheen-layer" />
+            </>
+          ) : (
+            <div className="real-pack-top-slice" aria-hidden="true">
+              {(setOption.officialPackArtUrl || setOption.featuredCardImageUrl) && (
+                <img
+                  src={setOption.officialPackArtUrl || setOption.featuredCardImageUrl}
+                  alt=""
+                  className="real-pack-top-slice-img"
+                  draggable={false}
+                />
+              )}
+            </div>
+          )}
         </div>
 
         {/* Interactive Swipe-to-Rip Tear Seam */}
@@ -311,10 +338,17 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
         </div>
 
         {/* Main Foil Booster Body */}
-        <div className="foil-pack-body" onClick={handleBodyClick}>
-          <div className="foil-pattern-layer" aria-hidden="true" />
-          <div className="foil-holo-layer" aria-hidden="true" />
-          <div className="foil-pillow-highlights" aria-hidden="true" />
+        <div
+          className={`foil-pack-body ${!isStewling ? 'foil-pack-body-real' : ''}`}
+          onClick={handleBodyClick}
+        >
+          {isStewling && (
+            <>
+              <div className="foil-pattern-layer" aria-hidden="true" />
+              <div className="foil-holo-layer" aria-hidden="true" />
+              <div className="foil-pillow-highlights" aria-hidden="true" />
+            </>
+          )}
 
           {isStewling ? (
             <>
@@ -396,47 +430,36 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                   <span>BOOSTER PACK</span>
                 </div>
               </div>
+
+              <div className="pack-art-footer">
+                <div className="pack-spec-tag">
+                  <strong>10</strong> ADDITIONAL GAME CARDS + <strong>1</strong> BASIC ENERGY
+                </div>
+                <div className="pack-footer-meta">
+                  <span>STANDARD BOOSTER</span>
+                  <span className="pack-dot">•</span>
+                  <span>{trickMode === 'modern' ? '1-FROM-BACK TRICK' : '4-FROM-BACK TRICK'}</span>
+                </div>
+              </div>
+
+              <div className="foil-crimp foil-crimp-bottom" />
             </>
           ) : (
-            <div className="dynamic-set-pack-face">
-              {/* Actual real physical booster pack front as full-bleed foil background */}
+            <div className="real-pack-body-slice">
               {(setOption.officialPackArtUrl || setOption.featuredCardImageUrl) && (
-                <div className="dynamic-set-art-backdrop" aria-hidden="true">
-                  <img
-                    src={setOption.officialPackArtUrl || setOption.featuredCardImageUrl}
-                    alt=""
-                    className="dynamic-set-art-bg-img real-pack-bg-fit"
-                    draggable={false}
-                  />
-                  <div className="dynamic-set-art-vignette" />
-                </div>
+                <img
+                  src={setOption.officialPackArtUrl || setOption.featuredCardImageUrl}
+                  alt={`${setOption.name} official booster pack front`}
+                  className="real-pack-body-slice-img"
+                  draggable={false}
+                />
               )}
 
-              <div className="dynamic-set-pack-header">
-                <span className="pack-edition-pill">
-                  {setOption.symbolUrl && (
-                    <img src={setOption.symbolUrl} alt="" className="pack-pill-sym" />
-                  )}
-                  {setOption.seriesName.toUpperCase()}
-                </span>
-              </div>
-
-              <div className="dynamic-set-logo-center">
-                {setOption.logoUrl ? (
-                  <img
-                    src={setOption.logoUrl}
-                    alt={`${setOption.name} official logo`}
-                    className="dynamic-set-logo-img"
-                    draggable={false}
-                  />
-                ) : (
-                  <div className="dynamic-set-embossed-title">{setOption.name}</div>
-                )}
-              </div>
+              <div className="foil-holo-layer real-pack-subtle-glare" aria-hidden="true" />
 
               {setOption.featuredCardImageUrl && (
                 <div
-                  className="full-pack-chase-card-badge"
+                  className="full-pack-chase-card-badge full-pack-chase-card-clean"
                   title={`Top Chase Card from ${setOption.name}`}
                 >
                   <img
@@ -446,26 +469,8 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                   />
                 </div>
               )}
-
-              <div className="dynamic-set-name-ribbon">
-                <span>{setOption.name.toUpperCase()}</span>
-                <small>BOOSTER PACK • SET ONLY</small>
-              </div>
             </div>
           )}
-
-          <div className="pack-art-footer">
-            <div className="pack-spec-tag">
-              <strong>10</strong> ADDITIONAL GAME CARDS + <strong>1</strong> BASIC ENERGY
-            </div>
-            <div className="pack-footer-meta">
-              <span>{isStewling ? 'STANDARD BOOSTER' : setOption.name.toUpperCase()}</span>
-              <span className="pack-dot">•</span>
-              <span>{trickMode === 'modern' ? '1-FROM-BACK TRICK' : '4-FROM-BACK TRICK'}</span>
-            </div>
-          </div>
-
-          <div className="foil-crimp foil-crimp-bottom" />
         </div>
       </div>
 

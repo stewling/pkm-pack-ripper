@@ -305,37 +305,34 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                       }
                       onClick={() => onSelectSet(setItem)}
                     >
-                      {/* Miniature Metallic Foil Booster Pack: Real Pack Front BG + Centered Logo + Bottom-Left Top Chase Card */}
-                      <div className="set-mini-foil-wrap">
-                        {setItem.isNew && <span className="set-new-badge">NEW</span>}
-                        <div className="set-mini-crimp" />
-                        <div className="set-mini-foil-body">
-                          <div className="set-mini-sheen" aria-hidden="true" />
+                      {/* Official Set Logo Above the Pack Front */}
+                      <div className="set-card-logo-header">
+                        {setItem.logoUrl ? (
+                          <img
+                            src={setItem.logoUrl}
+                            alt={`${setItem.name} logo`}
+                            className="set-card-top-logo"
+                            loading="lazy"
+                            draggable={false}
+                          />
+                        ) : (
+                          <span className="set-card-top-text-logo">{setItem.name}</span>
+                        )}
+                      </div>
 
+                      {/* Miniature Real Booster Pack Front (uncropped top/bottom, no artificial foil crimps) + Bigger Bottom-Left Chase Card */}
+                      <div className="set-mini-foil-wrap set-mini-real-wrapper">
+                        {setItem.isNew && <span className="set-new-badge">NEW</span>}
+                        <div className="set-mini-foil-body set-mini-real-body">
                           {(setItem.officialPackArtUrl || setItem.featuredCardImageUrl) && (
                             <img
                               src={setItem.officialPackArtUrl || setItem.featuredCardImageUrl}
                               alt={`${setItem.name} booster pack front`}
-                              className="set-mini-cover-bg set-mini-real-pack-bg"
+                              className="set-mini-real-pack-full"
                               loading="lazy"
                               draggable={false}
                             />
                           )}
-                          <div className="set-mini-cover-scrim" aria-hidden="true" />
-
-                          <div className="set-mini-logo-stage">
-                            {setItem.logoUrl ? (
-                              <img
-                                src={setItem.logoUrl}
-                                alt={`${setItem.name} logo`}
-                                className="set-mini-logo-img"
-                                loading="lazy"
-                                draggable={false}
-                              />
-                            ) : (
-                              <span className="set-mini-text-logo">{setItem.name}</span>
-                            )}
-                          </div>
 
                           {setItem.featuredCardImageUrl && (
                             <div
@@ -362,7 +359,6 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                             />
                           )}
                         </div>
-                        <div className="set-mini-crimp" />
                       </div>
 
                       <div className="set-pack-meta">

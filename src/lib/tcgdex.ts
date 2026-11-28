@@ -111,8 +111,16 @@ interface SetDetailApiResponse {
 interface CatalogSyncFile {
   lastCheckedAt?: string
   newlyAddedSetIds?: string[]
+  series?: Array<{
+    id: string
+    name: string
+    logoUrl?: string
+  }>
   sets?: Array<{
     id: string
+    logoUrl?: string
+    symbolUrl?: string
+    chaseCardUrl?: string
     realPackFrontUrl?: string
   }>
 }
@@ -336,21 +344,36 @@ export async function ensureAllBoosterSets(
       fetchServerSyncFile(),
     ])
 
+    const serverSeriesLogoById = new Map<string, string>()
+    for (const sr of serverSync?.series ?? []) {
+      if (sr.id && sr.logoUrl) serverSeriesLogoById.set(sr.id, sr.logoUrl)
+    }
+
     // Merge known official series configs with any brand-new future series dynamically discovered from TCGdex!
     const knownById = new Map<string, BoosterSeriesConfig>(
-      OFFICIAL_BOOSTER_SERIES.map((s) => [s.id, s]),
+      OFFICIAL_BOOSTER_SERIES.map((s) => [
+        s.id,
+        {
+          ...s,
+          logoUrl: serverSeriesLogoById.get(s.id) ?? s.logoUrl,
+        },
+      ]),
     )
     const dynamicNewSeries: BoosterSeriesConfig[] = []
     for (const s of liveSeriesList) {
       if (EXCLUDED_SERIES_IDS.has(s.id) || knownById.has(s.id)) continue
       dynamicNewSeries.push(
-        buildDynamicSeriesConfig(s.id, s.name, s.logo ? `${s.logo}.webp` : undefined),
+        buildDynamicSeriesConfig(
+          s.id,
+          s.name,
+          serverSeriesLogoById.get(s.id) ?? (s.logo ? `${s.logo}.webp` : undefined),
+        ),
       )
     }
 
     const activeSeriesConfigs: BoosterSeriesConfig[] = [
       ...dynamicNewSeries,
-      ...OFFICIAL_BOOSTER_SERIES,
+      ...Array.from(knownById.values()),
     ]
 
     const seriesResponses = await Promise.allSettled(
@@ -391,10 +414,18 @@ export async function ensureAllBoosterSets(
     }
 
     const serverNewIds = new Set<string>(serverSync?.newlyAddedSetIds ?? [])
-    const serverRealPackArtBySet = new Map<string, string>()
+    const serverSetAssets = new Map<
+      string,
+      { logoUrl?: string; symbolUrl?: string; chaseCardUrl?: string; realPackFrontUrl?: string }
+    >()
     for (const s of serverSync?.sets ?? []) {
-      if (s.id && s.realPackFrontUrl) {
-        serverRealPackArtBySet.set(s.id, s.realPackFrontUrl)
+      if (s.id) {
+        serverSetAssets.set(s.id, {
+          logoUrl: s.logoUrl,
+          symbolUrl: s.symbolUrl,
+          chaseCardUrl: s.chaseCardUrl,
+          realPackFrontUrl: s.realPackFrontUrl,
+        })
       }
     }
     const result: BoosterSetOption[] = []
@@ -421,7 +452,9 @@ export async function ensureAllBoosterSets(
         if (poolCount + bonusCount < 5) continue
         if (totalCards < 12 && poolCount + bonusCount < 10) continue
 
+        const cachedAssets = serverSetAssets.get(s.id)
         const featuredCardImageUrl =
+          cachedAssets?.chaseCardUrl ??
           featuredBySet.get(s.id) ??
           (bonusSubsetIds?.map((bId) => featuredBySet.get(bId)).find(Boolean) || undefined)
 
@@ -434,9 +467,9 @@ export async function ensureAllBoosterSets(
           era: seriesMeta.era,
           years: seriesMeta.years,
           cardCount: Math.max(totalCards, poolCount + bonusCount),
-          logoUrl: s.logo ? `${s.logo}.webp` : undefined,
-          symbolUrl: s.symbol ? `${s.symbol}.webp` : undefined,
-          officialPackArtUrl: serverRealPackArtBySet.get(s.id) ?? OFFICIAL_SET_PACK_ART[s.id],
+          logoUrl: cachedAssets ? cachedAssets.logoUrl : (s.logo ? `${s.logo}.webp` : undefined),
+          symbolUrl: cachedAssets ? cachedAssets.symbolUrl : (s.symbol ? `${s.symbol}.webp` : undefined),
+          officialPackArtUrl: cachedAssets?.realPackFrontUrl ?? OFFICIAL_SET_PACK_ART[s.id],
           featuredCardImageUrl,
           defaultTrickMode: seriesMeta.defaultTrickMode,
           accentPrimary: seriesMeta.accentPrimary,

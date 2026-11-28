@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "lastCheckedAt": "2026-11-28T18:47:48.729Z",
+  "schemaVersion": 3,
+  "lastCheckedAt": "2026-11-28T19:01:42.934Z",
   "schedule": "0 0 * * 0 (Every Sunday at 00:00)",
   "totalSeries": 16,
   "totalSets": 128,
@@ -9,114 +9,114 @@
     {
       "id": "me",
       "name": "Mega Evolution",
-      "logoUrl": "https://assets.tcgdex.net/en/me/me01/logo.webp",
       "setCount": 8,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/me.webp"
     },
     {
       "id": "sv",
       "name": "Scarlet & Violet",
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv01/logo.webp",
       "setCount": 16,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/sv.webp"
     },
     {
       "id": "swsh",
       "name": "Sword & Shield",
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh1/logo.webp",
       "setCount": 17,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/swsh.webp"
     },
     {
       "id": "sm",
       "name": "Sun & Moon",
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm1/logo.webp",
       "setCount": 14,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/sm.webp"
     },
     {
       "id": "xy",
       "name": "XY",
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy1/logo.webp",
       "setCount": 14,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/xy.webp"
     },
     {
       "id": "bw",
       "name": "Black & White",
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw1/logo.webp",
       "setCount": 12,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/bw.webp"
     },
     {
       "id": "col",
       "name": "Call of Legends",
-      "logoUrl": "https://assets.tcgdex.net/en/col/col1/logo.webp",
       "setCount": 1,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/col.webp"
     },
     {
       "id": "hgss",
       "name": "HeartGold & SoulSilver",
-      "logoUrl": "https://assets.tcgdex.net/en/hgss/hgss1/logo.webp",
       "setCount": 4,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/hgss.webp"
     },
     {
       "id": "pl",
       "name": "Platinum",
-      "logoUrl": "https://assets.tcgdex.net/en/pl/pl1/logo.webp",
       "setCount": 4,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/pl.webp"
     },
     {
       "id": "dp",
       "name": "Diamond & Pearl",
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp1/logo.webp",
       "setCount": 7,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/dp.webp"
     },
     {
       "id": "ex",
       "name": "EX",
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex1/logo.webp",
       "setCount": 16,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/ex.webp"
     },
     {
       "id": "ecard",
       "name": "E-Card",
-      "logoUrl": "https://assets.tcgdex.net/en/ecard/ecard1/logo.webp",
       "setCount": 3,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/ecard.webp"
     },
     {
       "id": "lc",
       "name": "Legendary Collection",
-      "logoUrl": "https://assets.tcgdex.net/en/lc/lc/logo.webp",
       "setCount": 1,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/lc.webp"
     },
     {
       "id": "neo",
       "name": "Neo",
-      "logoUrl": "https://assets.tcgdex.net/en/neo/neo1/logo.webp",
       "setCount": 4,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/neo.webp"
     },
     {
       "id": "gym",
       "name": "Gym",
-      "logoUrl": "https://assets.tcgdex.net/en/gym/gym1/logo.webp",
       "setCount": 2,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/gym.webp"
     },
     {
       "id": "base",
       "name": "Base",
-      "logoUrl": "https://assets.tcgdex.net/en/base/base1/logo.webp",
       "setCount": 5,
-      "isDynamic": false
+      "isDynamic": false,
+      "logoUrl": "/assets-cache/series-logos/base.webp"
     }
   ],
   "sets": [
@@ -127,7 +127,9 @@
       "seriesName": "Mega Evolution",
       "cardCount": 141,
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/712099_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/712099_in_600x600.jpg",
+      "chaseCardUrl": "/assets-cache/chase/me06.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me06.jpg"
     },
     {
       "id": "30th",
@@ -136,7 +138,9 @@
       "seriesName": "Mega Evolution",
       "cardCount": 161,
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/696613_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/696613_in_600x600.jpg",
+      "chaseCardUrl": "/assets-cache/chase/30th.webp",
+      "realPackFrontUrl": "/assets-cache/packs/30th.jpg"
     },
     {
       "id": "me05",
@@ -144,10 +148,11 @@
       "seriesId": "me",
       "seriesName": "Mega Evolution",
       "cardCount": 120,
-      "logoUrl": "https://assets.tcgdex.net/en/me/me05/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/me/me05/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/me05.webp",
+      "chaseCardUrl": "/assets-cache/chase/me05.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me05.jpg"
     },
     {
       "id": "me04",
@@ -155,10 +160,12 @@
       "seriesId": "me",
       "seriesName": "Mega Evolution",
       "cardCount": 122,
-      "logoUrl": "https://assets.tcgdex.net/en/me/me04/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/me/me04/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/684446_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/684446_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/me04.webp",
+      "symbolUrl": "/assets-cache/symbols/me04.webp",
+      "chaseCardUrl": "/assets-cache/chase/me04.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me04.jpg"
     },
     {
       "id": "me03",
@@ -166,10 +173,11 @@
       "seriesId": "me",
       "seriesName": "Mega Evolution",
       "cardCount": 124,
-      "logoUrl": "https://assets.tcgdex.net/en/me/me03/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/me/me03/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/672398_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/672398_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/me03.webp",
+      "chaseCardUrl": "/assets-cache/chase/me03.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me03.jpg"
     },
     {
       "id": "me02.5",
@@ -177,10 +185,12 @@
       "seriesId": "me",
       "seriesName": "Mega Evolution",
       "cardCount": 295,
-      "logoUrl": "https://assets.tcgdex.net/en/me/me02.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/me/me02.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/672434_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/672434_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/me02.5.webp",
+      "symbolUrl": "/assets-cache/symbols/me02.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/me02.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me02.5.jpg"
     },
     {
       "id": "me02",
@@ -188,9 +198,11 @@
       "seriesId": "me",
       "seriesName": "Mega Evolution",
       "cardCount": 130,
-      "logoUrl": "https://assets.tcgdex.net/en/me/me02/logo.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/654144_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/654144_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/me02.webp",
+      "chaseCardUrl": "/assets-cache/chase/me02.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me02.jpg"
     },
     {
       "id": "me01",
@@ -198,10 +210,12 @@
       "seriesId": "me",
       "seriesName": "Mega Evolution",
       "cardCount": 188,
-      "logoUrl": "https://assets.tcgdex.net/en/me/me01/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/me/me01/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/644352_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/644352_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/me01.webp",
+      "symbolUrl": "/assets-cache/symbols/me01.webp",
+      "chaseCardUrl": "/assets-cache/chase/me01.webp",
+      "realPackFrontUrl": "/assets-cache/packs/me01.jpg"
     },
     {
       "id": "sv10.5w",
@@ -209,10 +223,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 173,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv10.5w/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv10.5w/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630699_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630699_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv10.5w.webp",
+      "symbolUrl": "/assets-cache/symbols/sv10.5w.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv10.5w.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv10.5w.jpg"
     },
     {
       "id": "sv10.5b",
@@ -220,10 +236,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 172,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv10.5b/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv10.5b/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630434_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630434_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv10.5b.webp",
+      "symbolUrl": "/assets-cache/symbols/sv10.5b.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv10.5b.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv10.5b.jpg"
     },
     {
       "id": "sv10",
@@ -231,10 +249,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 244,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv10/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv10/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/624683_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv10.webp",
+      "symbolUrl": "/assets-cache/symbols/sv10.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv10.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv10.jpg"
     },
     {
       "id": "sv09",
@@ -242,10 +262,11 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 190,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv09/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv09/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/610935_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/610935_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv09.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv09.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv09.jpg"
     },
     {
       "id": "sv08.5",
@@ -253,9 +274,11 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 180,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv08.5/logo.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593294_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593294_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv08.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv08.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv08.5.jpg"
     },
     {
       "id": "sv08",
@@ -263,9 +286,11 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 252,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv08/logo.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/565604_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/565604_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv08.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv08.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv08.jpg"
     },
     {
       "id": "sv07",
@@ -273,9 +298,11 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 175,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv07/logo.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/557331_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/557331_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv07.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv07.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv07.jpg"
     },
     {
       "id": "sv06.5",
@@ -283,10 +310,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 99,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv06.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv06.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/552997_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/552997_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv06.5.webp",
+      "symbolUrl": "/assets-cache/symbols/sv06.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv06.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv06.5.jpg"
     },
     {
       "id": "sv06",
@@ -294,10 +323,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 226,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv06/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv06/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/543843_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/543843_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv06.webp",
+      "symbolUrl": "/assets-cache/symbols/sv06.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv06.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv06.jpg"
     },
     {
       "id": "sv05",
@@ -305,9 +336,11 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 218,
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv05/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/532841_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/532841_in_600x600.jpg",
+      "symbolUrl": "/assets-cache/symbols/sv05.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv05.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv05.jpg"
     },
     {
       "id": "sv04.5",
@@ -315,10 +348,11 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 245,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv04.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv04.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/528038_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/528038_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv04.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv04.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv04.5.jpg"
     },
     {
       "id": "sv04",
@@ -326,10 +360,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 266,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv04/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv04/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/512822_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/512822_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv04.webp",
+      "symbolUrl": "/assets-cache/symbols/sv04.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv04.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv04.jpg"
     },
     {
       "id": "sv03.5",
@@ -337,10 +373,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 207,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv03.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv03.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/504467_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/504467_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv03.5.webp",
+      "symbolUrl": "/assets-cache/symbols/sv03.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv03.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv03.5.jpg"
     },
     {
       "id": "sv03",
@@ -348,10 +386,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 230,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv03/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv03/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/501256_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv03.webp",
+      "symbolUrl": "/assets-cache/symbols/sv03.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv03.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv03.jpg"
     },
     {
       "id": "sv02",
@@ -359,10 +399,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 279,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv02/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv02/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/493976_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/493976_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv02.webp",
+      "symbolUrl": "/assets-cache/symbols/sv02.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv02.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv02.jpg"
     },
     {
       "id": "sv01",
@@ -370,10 +412,12 @@
       "seriesId": "sv",
       "seriesName": "Scarlet & Violet",
       "cardCount": 258,
-      "logoUrl": "https://assets.tcgdex.net/en/sv/sv01/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sv/sv01/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/476451_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/476451_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sv01.webp",
+      "symbolUrl": "/assets-cache/symbols/sv01.webp",
+      "chaseCardUrl": "/assets-cache/chase/sv01.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sv01.jpg"
     },
     {
       "id": "swsh12.5",
@@ -381,10 +425,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 160,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh12.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh12.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/453466_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/453466_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh12.5.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh12.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh12.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh12.5.jpg"
     },
     {
       "id": "swsh12",
@@ -392,10 +438,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 215,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh12/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh12/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/283388_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/283388_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh12.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh12.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh12.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh12.jpg"
     },
     {
       "id": "swsh11",
@@ -403,10 +451,11 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 217,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh11/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh11/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/277325_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/277325_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh11.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh11.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh11.jpg"
     },
     {
       "id": "swsh10.5",
@@ -414,10 +463,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 88,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh10.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh10.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/274421_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh10.5.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh10.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh10.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh10.5.jpg"
     },
     {
       "id": "swsh10",
@@ -425,10 +476,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 216,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh10/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh10/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/265521_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/265521_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh10.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh10.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh10.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh10.jpg"
     },
     {
       "id": "swsh9",
@@ -436,10 +489,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 186,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh9/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh9/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/256124_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh9.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh9.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh9.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh9.jpg"
     },
     {
       "id": "swsh8",
@@ -447,10 +502,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 284,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh8/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh8/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/247646_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/247646_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh8.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh8.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh8.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh8.jpg"
     },
     {
       "id": "cel25",
@@ -458,10 +515,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 25,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/cel25/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/cel25/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/248577_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/248577_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/cel25.webp",
+      "symbolUrl": "/assets-cache/symbols/cel25.webp",
+      "chaseCardUrl": "/assets-cache/chase/cel25.webp",
+      "realPackFrontUrl": "/assets-cache/packs/cel25.jpg"
     },
     {
       "id": "swsh7",
@@ -469,10 +528,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 237,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh7/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh7/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/244337_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/244337_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh7.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh7.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh7.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh7.jpg"
     },
     {
       "id": "swsh6",
@@ -480,10 +541,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 233,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh6/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh6/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/236257_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/236257_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh6.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh6.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh6.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh6.jpg"
     },
     {
       "id": "swsh5",
@@ -491,10 +554,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 183,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/229276_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/229276_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh5.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh5.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh5.jpg"
     },
     {
       "id": "swsh4.5",
@@ -502,10 +567,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 73,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh4.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh4.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/232636_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/232636_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh4.5.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh4.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh4.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh4.5.jpg"
     },
     {
       "id": "swsh4",
@@ -513,10 +580,11 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 203,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/221312_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/221312_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh4.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh4.jpg"
     },
     {
       "id": "swsh3.5",
@@ -524,10 +592,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 80,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh3.5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh3.5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/218789_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/218789_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh3.5.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh3.5.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh3.5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh3.5.jpg"
     },
     {
       "id": "swsh3",
@@ -535,10 +605,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 201,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/216852_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/216852_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh3.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh3.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh3.jpg"
     },
     {
       "id": "swsh2",
@@ -546,10 +618,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 209,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/210562_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/210562_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh2.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh2.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh2.jpg"
     },
     {
       "id": "swsh1",
@@ -557,10 +631,12 @@
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 216,
-      "logoUrl": "https://assets.tcgdex.net/en/swsh/swsh1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/swsh/swsh1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/206028_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/206028_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/swsh1.webp",
+      "symbolUrl": "/assets-cache/symbols/swsh1.webp",
+      "chaseCardUrl": "/assets-cache/chase/swsh1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/swsh1.jpg"
     },
     {
       "id": "sm12",
@@ -568,21 +644,25 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 271,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm12/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm12/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/199263_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/199263_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm12.webp",
+      "symbolUrl": "/assets-cache/symbols/sm12.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm12.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm12.jpg"
     },
     {
       "id": "sm115",
       "name": "Hidden Fates",
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
-      "cardCount": 69,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm115/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm115/symbol.webp",
+      "cardCount": 163,
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/198634_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/198634_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm115.webp",
+      "symbolUrl": "/assets-cache/symbols/sm115.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm115.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm115.jpg"
     },
     {
       "id": "sm11",
@@ -590,10 +670,11 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 258,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm11/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm11/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/191883_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/191883_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm11.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm11.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm11.jpg"
     },
     {
       "id": "sm10",
@@ -601,10 +682,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 234,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm10/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm10/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/185718_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/185718_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm10.webp",
+      "symbolUrl": "/assets-cache/symbols/sm10.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm10.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm10.jpg"
     },
     {
       "id": "det1",
@@ -612,10 +695,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 19,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/det1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/det1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/187239_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/187239_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/det1.webp",
+      "symbolUrl": "/assets-cache/symbols/det1.webp",
+      "chaseCardUrl": "/assets-cache/chase/det1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/det1.jpg"
     },
     {
       "id": "sm9",
@@ -623,10 +708,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 196,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm9/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm9/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/181699_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/181699_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm9.webp",
+      "symbolUrl": "/assets-cache/symbols/sm9.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm9.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm9.jpg"
     },
     {
       "id": "sm8",
@@ -634,10 +721,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 236,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm8/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm8/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/175510_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/175510_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm8.webp",
+      "symbolUrl": "/assets-cache/symbols/sm8.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm8.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm8.jpg"
     },
     {
       "id": "sm7",
@@ -645,10 +734,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 183,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm7/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm7/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/170274_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/170274_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm7.webp",
+      "symbolUrl": "/assets-cache/symbols/sm7.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm7.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm7.jpg"
     },
     {
       "id": "sm6",
@@ -656,10 +747,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 146,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm6/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm6/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/164297_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/164297_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm6.webp",
+      "symbolUrl": "/assets-cache/symbols/sm6.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm6.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm6.jpg"
     },
     {
       "id": "sm5",
@@ -667,10 +760,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 173,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/155662_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/155662_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm5.webp",
+      "symbolUrl": "/assets-cache/symbols/sm5.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm5.jpg"
     },
     {
       "id": "sm4",
@@ -678,10 +773,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 125,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/146996_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/146996_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm4.webp",
+      "symbolUrl": "/assets-cache/symbols/sm4.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm4.jpg"
     },
     {
       "id": "sm3",
@@ -689,10 +786,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 169,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/133774_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/133774_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm3.webp",
+      "symbolUrl": "/assets-cache/symbols/sm3.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm3.jpg"
     },
     {
       "id": "sm2",
@@ -700,10 +799,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 169,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129889_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129889_in_600x600.jpg",
+      "symbolUrl": "/assets-cache/symbols/sm2.webp",
+      "logoUrl": "/assets-cache/logos/sm2.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm2.jpg"
     },
     {
       "id": "sm1",
@@ -711,10 +812,12 @@
       "seriesId": "sm",
       "seriesName": "Sun & Moon",
       "cardCount": 172,
-      "logoUrl": "https://assets.tcgdex.net/en/sm/sm1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/sm/sm1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129385_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129385_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/sm1.webp",
+      "symbolUrl": "/assets-cache/symbols/sm1.webp",
+      "chaseCardUrl": "/assets-cache/chase/sm1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/sm1.jpg"
     },
     {
       "id": "xy12",
@@ -722,10 +825,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 113,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy12/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy12/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129907_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129907_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy12.webp",
+      "symbolUrl": "/assets-cache/symbols/xy12.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy12.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy12.jpg"
     },
     {
       "id": "xy11",
@@ -733,10 +838,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 116,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy11/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy11/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/130013_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/130013_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy11.webp",
+      "symbolUrl": "/assets-cache/symbols/xy11.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy11.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy11.jpg"
     },
     {
       "id": "xy10",
@@ -744,10 +851,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 129,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy10/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy10/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/168114_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/168114_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy10.webp",
+      "symbolUrl": "/assets-cache/symbols/xy10.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy10.jpg",
+      "chaseCardUrl": "/assets-cache/chase/xy10.webp"
     },
     {
       "id": "g1",
@@ -755,10 +864,11 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 117,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/g1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/g1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/187238_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/187238_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/g1.webp",
+      "chaseCardUrl": "/assets-cache/chase/g1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/g1.jpg"
     },
     {
       "id": "xy9",
@@ -766,10 +876,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 126,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy9/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy9/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/111279_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/111279_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy9.webp",
+      "symbolUrl": "/assets-cache/symbols/xy9.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy9.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy9.jpg"
     },
     {
       "id": "xy8",
@@ -777,10 +889,11 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 165,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy8/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy8/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/107666_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/107666_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy8.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy8.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy8.jpg"
     },
     {
       "id": "xy7",
@@ -788,10 +901,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 101,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy7/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy7/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/100490_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/100490_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy7.webp",
+      "symbolUrl": "/assets-cache/symbols/xy7.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy7.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy7.jpg"
     },
     {
       "id": "xy6",
@@ -799,10 +914,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 112,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy6/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy6/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129906_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/129906_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy6.webp",
+      "symbolUrl": "/assets-cache/symbols/xy6.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy6.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy6.jpg"
     },
     {
       "id": "dc1",
@@ -810,10 +927,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 34,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/dc1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/dc1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/229226_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/229226_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dc1.webp",
+      "symbolUrl": "/assets-cache/symbols/dc1.webp",
+      "chaseCardUrl": "/assets-cache/chase/dc1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dc1.jpg"
     },
     {
       "id": "xy5",
@@ -821,10 +940,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 164,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/97751_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/97751_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy5.webp",
+      "symbolUrl": "/assets-cache/symbols/xy5.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy5.jpg"
     },
     {
       "id": "xy4",
@@ -832,10 +953,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 124,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/94622_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/94622_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy4.webp",
+      "symbolUrl": "/assets-cache/symbols/xy4.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy4.jpg"
     },
     {
       "id": "xy3",
@@ -843,10 +966,11 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 114,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/92169_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/92169_in_600x600.jpg",
+      "symbolUrl": "/assets-cache/symbols/xy3.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy3.jpg"
     },
     {
       "id": "xy2",
@@ -854,10 +978,12 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 110,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/91595_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/91595_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy2.webp",
+      "symbolUrl": "/assets-cache/symbols/xy2.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy2.jpg"
     },
     {
       "id": "xy1",
@@ -865,10 +991,11 @@
       "seriesId": "xy",
       "seriesName": "XY",
       "cardCount": 146,
-      "logoUrl": "https://assets.tcgdex.net/en/xy/xy1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/xy/xy1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/91602_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/91602_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/xy1.webp",
+      "chaseCardUrl": "/assets-cache/chase/xy1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/xy1.jpg"
     },
     {
       "id": "bw11",
@@ -876,10 +1003,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 140,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw11/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw11/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98581_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98581_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw11.webp",
+      "symbolUrl": "/assets-cache/symbols/bw11.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw11.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw11.jpg"
     },
     {
       "id": "bw10",
@@ -887,10 +1016,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 105,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw10/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw10/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98573_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98573_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw10.webp",
+      "symbolUrl": "/assets-cache/symbols/bw10.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw10.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw10.jpg"
     },
     {
       "id": "bw9",
@@ -898,10 +1029,11 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 122,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw9/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw9/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98517_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98517_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw9.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw9.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw9.jpg"
     },
     {
       "id": "bw8",
@@ -909,10 +1041,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 138,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw8/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw8/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98526_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98526_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw8.webp",
+      "symbolUrl": "/assets-cache/symbols/bw8.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw8.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw8.jpg"
     },
     {
       "id": "bw7",
@@ -920,10 +1054,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 153,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw7/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw7/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98554_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98554_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw7.webp",
+      "symbolUrl": "/assets-cache/symbols/bw7.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw7.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw7.jpg"
     },
     {
       "id": "dv1",
@@ -931,10 +1067,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 21,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/dv1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/dv1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98948_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98948_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dv1.webp",
+      "symbolUrl": "/assets-cache/symbols/dv1.webp",
+      "chaseCardUrl": "/assets-cache/chase/dv1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dv1.jpg"
     },
     {
       "id": "bw6",
@@ -942,10 +1080,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 128,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw6/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw6/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98541_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98541_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw6.webp",
+      "symbolUrl": "/assets-cache/symbols/bw6.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw6.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw6.jpg"
     },
     {
       "id": "bw5",
@@ -953,10 +1093,11 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 111,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98521_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98521_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw5.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw5.jpg"
     },
     {
       "id": "bw4",
@@ -964,10 +1105,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 103,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98538_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98538_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw4.webp",
+      "symbolUrl": "/assets-cache/symbols/bw4.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw4.jpg"
     },
     {
       "id": "bw3",
@@ -975,10 +1118,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 102,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98570_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98570_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw3.webp",
+      "symbolUrl": "/assets-cache/symbols/bw3.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw3.jpg"
     },
     {
       "id": "bw2",
@@ -986,10 +1131,11 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 98,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98549_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98549_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw2.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw2.jpg"
     },
     {
       "id": "bw1",
@@ -997,10 +1143,12 @@
       "seriesId": "bw",
       "seriesName": "Black & White",
       "cardCount": 115,
-      "logoUrl": "https://assets.tcgdex.net/en/bw/bw1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/bw/bw1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98553_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98553_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/bw1.webp",
+      "symbolUrl": "/assets-cache/symbols/bw1.webp",
+      "chaseCardUrl": "/assets-cache/chase/bw1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/bw1.jpg"
     },
     {
       "id": "col1",
@@ -1008,10 +1156,12 @@
       "seriesId": "col",
       "seriesName": "Call of Legends",
       "cardCount": 106,
-      "logoUrl": "https://assets.tcgdex.net/en/col/col1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/col/col1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98515_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98515_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/col1.webp",
+      "symbolUrl": "/assets-cache/symbols/col1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/col1.jpg",
+      "chaseCardUrl": "/assets-cache/chase/col1.webp"
     },
     {
       "id": "hgss4",
@@ -1019,10 +1169,12 @@
       "seriesId": "hgss",
       "seriesName": "HeartGold & SoulSilver",
       "cardCount": 103,
-      "logoUrl": "https://assets.tcgdex.net/en/hgss/hgss4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/hgss/hgss4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98534_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98534_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/hgss4.webp",
+      "symbolUrl": "/assets-cache/symbols/hgss4.webp",
+      "chaseCardUrl": "/assets-cache/chase/hgss4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/hgss4.jpg"
     },
     {
       "id": "hgss3",
@@ -1030,10 +1182,11 @@
       "seriesId": "hgss",
       "seriesName": "HeartGold & SoulSilver",
       "cardCount": 91,
-      "logoUrl": "https://assets.tcgdex.net/en/hgss/hgss3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/hgss/hgss3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98586_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98586_in_600x600.jpg",
+      "symbolUrl": "/assets-cache/symbols/hgss3.webp",
+      "chaseCardUrl": "/assets-cache/chase/hgss3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/hgss3.jpg"
     },
     {
       "id": "hgss2",
@@ -1041,10 +1194,12 @@
       "seriesId": "hgss",
       "seriesName": "HeartGold & SoulSilver",
       "cardCount": 96,
-      "logoUrl": "https://assets.tcgdex.net/en/hgss/hgss2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/hgss/hgss2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98582_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98582_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/hgss2.webp",
+      "symbolUrl": "/assets-cache/symbols/hgss2.webp",
+      "chaseCardUrl": "/assets-cache/chase/hgss2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/hgss2.jpg"
     },
     {
       "id": "hgss1",
@@ -1052,10 +1207,12 @@
       "seriesId": "hgss",
       "seriesName": "HeartGold & SoulSilver",
       "cardCount": 124,
-      "logoUrl": "https://assets.tcgdex.net/en/hgss/hgss1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/hgss/hgss1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98530_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98530_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/hgss1.webp",
+      "symbolUrl": "/assets-cache/symbols/hgss1.webp",
+      "chaseCardUrl": "/assets-cache/chase/hgss1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/hgss1.jpg"
     },
     {
       "id": "pl4",
@@ -1063,10 +1220,11 @@
       "seriesId": "pl",
       "seriesName": "Platinum",
       "cardCount": 111,
-      "logoUrl": "https://assets.tcgdex.net/en/pl/pl4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/pl/pl4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98594_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98594_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/pl4.webp",
+      "chaseCardUrl": "/assets-cache/chase/pl4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/pl4.jpg"
     },
     {
       "id": "pl3",
@@ -1074,10 +1232,12 @@
       "seriesId": "pl",
       "seriesName": "Platinum",
       "cardCount": 153,
-      "logoUrl": "https://assets.tcgdex.net/en/pl/pl3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/pl/pl3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98574_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98574_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/pl3.webp",
+      "symbolUrl": "/assets-cache/symbols/pl3.webp",
+      "chaseCardUrl": "/assets-cache/chase/pl3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/pl3.jpg"
     },
     {
       "id": "pl2",
@@ -1085,10 +1245,11 @@
       "seriesId": "pl",
       "seriesName": "Platinum",
       "cardCount": 120,
-      "logoUrl": "https://assets.tcgdex.net/en/pl/pl2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/pl/pl2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98542_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98542_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/pl2.webp",
+      "chaseCardUrl": "/assets-cache/chase/pl2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/pl2.jpg"
     },
     {
       "id": "pl1",
@@ -1096,10 +1257,11 @@
       "seriesId": "pl",
       "seriesName": "Platinum",
       "cardCount": 133,
-      "logoUrl": "https://assets.tcgdex.net/en/pl/pl1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/pl/pl1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98591_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98591_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/pl1.webp",
+      "chaseCardUrl": "/assets-cache/chase/pl1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/pl1.jpg"
     },
     {
       "id": "dp7",
@@ -1107,10 +1269,12 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 106,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp7/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp7/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98589_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98589_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp7.webp",
+      "symbolUrl": "/assets-cache/symbols/dp7.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp7.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp7.jpg"
     },
     {
       "id": "dp6",
@@ -1118,10 +1282,11 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 146,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp6/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp6/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98537_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98537_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp6.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp6.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp6.jpg"
     },
     {
       "id": "dp5",
@@ -1129,10 +1294,12 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 100,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98585_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98585_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp5.webp",
+      "symbolUrl": "/assets-cache/symbols/dp5.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp5.jpg"
     },
     {
       "id": "dp4",
@@ -1140,10 +1307,12 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 106,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98545_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98545_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp4.webp",
+      "symbolUrl": "/assets-cache/symbols/dp4.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp4.jpg"
     },
     {
       "id": "dp3",
@@ -1151,10 +1320,12 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 132,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98569_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98569_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp3.webp",
+      "symbolUrl": "/assets-cache/symbols/dp3.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp3.jpg"
     },
     {
       "id": "dp2",
@@ -1162,10 +1333,11 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 124,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98561_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98561_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp2.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp2.jpg"
     },
     {
       "id": "dp1",
@@ -1173,10 +1345,12 @@
       "seriesId": "dp",
       "seriesName": "Diamond & Pearl",
       "cardCount": 130,
-      "logoUrl": "https://assets.tcgdex.net/en/dp/dp1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/dp/dp1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98525_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98525_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/dp1.webp",
+      "symbolUrl": "/assets-cache/symbols/dp1.webp",
+      "chaseCardUrl": "/assets-cache/chase/dp1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/dp1.jpg"
     },
     {
       "id": "ex16",
@@ -1184,10 +1358,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 108,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex16/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex16/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98529_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98529_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex16.webp",
+      "symbolUrl": "/assets-cache/symbols/ex16.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex16.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex16.jpg"
     },
     {
       "id": "ex15",
@@ -1195,10 +1371,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 101,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex15/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex15/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98533_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98533_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex15.webp",
+      "symbolUrl": "/assets-cache/symbols/ex15.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex15.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex15.jpg"
     },
     {
       "id": "ex14",
@@ -1206,10 +1384,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 100,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex14/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex14/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98566_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98566_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex14.webp",
+      "symbolUrl": "/assets-cache/symbols/ex14.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex14.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex14.jpg"
     },
     {
       "id": "ex13",
@@ -1217,10 +1397,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 111,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex13/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex13/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98522_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98522_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex13.webp",
+      "symbolUrl": "/assets-cache/symbols/ex13.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex13.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex13.jpg"
     },
     {
       "id": "ex12",
@@ -1228,10 +1410,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 93,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex12/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex12/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98557_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98557_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex12.webp",
+      "symbolUrl": "/assets-cache/symbols/ex12.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex12.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex12.jpg"
     },
     {
       "id": "ex11",
@@ -1239,10 +1423,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 114,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex11/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex11/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98944_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98944_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex11.webp",
+      "symbolUrl": "/assets-cache/symbols/ex11.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex11.jpg",
+      "chaseCardUrl": "/assets-cache/chase/ex11.webp"
     },
     {
       "id": "ex10",
@@ -1250,10 +1436,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 117,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex10/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex10/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98577_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98577_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex10.webp",
+      "symbolUrl": "/assets-cache/symbols/ex10.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex10.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex10.jpg"
     },
     {
       "id": "ex9",
@@ -1261,10 +1449,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 107,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex9/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex9/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98546_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98546_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex9.webp",
+      "symbolUrl": "/assets-cache/symbols/ex9.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex9.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex9.jpg"
     },
     {
       "id": "ex8",
@@ -1272,10 +1462,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 108,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex8/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex8/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98562_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98562_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex8.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex8.webp",
+      "symbolUrl": "/assets-cache/symbols/ex8.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex8.jpg"
     },
     {
       "id": "ex7",
@@ -1283,10 +1475,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 111,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex7/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex7/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98578_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98578_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex7.webp",
+      "symbolUrl": "/assets-cache/symbols/ex7.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex7.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex7.jpg"
     },
     {
       "id": "ex6",
@@ -1294,10 +1488,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 116,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex6/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex6/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98946_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98946_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex6.webp",
+      "symbolUrl": "/assets-cache/symbols/ex6.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex6.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex6.jpg"
     },
     {
       "id": "ex5",
@@ -1305,10 +1501,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 102,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98595_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98595_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex5.webp",
+      "symbolUrl": "/assets-cache/symbols/ex5.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex5.jpg"
     },
     {
       "id": "ex4",
@@ -1316,10 +1514,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 97,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98550_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98550_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex4.webp",
+      "symbolUrl": "/assets-cache/symbols/ex4.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex4.jpg"
     },
     {
       "id": "ex3",
@@ -1327,10 +1527,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 100,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98519_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98519_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex3.webp",
+      "symbolUrl": "/assets-cache/symbols/ex3.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex3.jpg"
     },
     {
       "id": "ex2",
@@ -1338,10 +1540,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 100,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98565_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98565_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex2.webp",
+      "symbolUrl": "/assets-cache/symbols/ex2.webp",
+      "chaseCardUrl": "/assets-cache/chase/ex2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex2.jpg"
     },
     {
       "id": "ex1",
@@ -1349,10 +1553,12 @@
       "seriesId": "ex",
       "seriesName": "EX",
       "cardCount": 109,
-      "logoUrl": "https://assets.tcgdex.net/en/ex/ex1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ex/ex1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98558_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98558_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ex1.webp",
+      "symbolUrl": "/assets-cache/symbols/ex1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ex1.jpg",
+      "chaseCardUrl": "/assets-cache/chase/ex1.webp"
     },
     {
       "id": "ecard3",
@@ -1360,10 +1566,12 @@
       "seriesId": "ecard",
       "seriesName": "E-Card",
       "cardCount": 182,
-      "logoUrl": "https://assets.tcgdex.net/en/ecard/ecard3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ecard/ecard3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138153_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138153_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ecard3.webp",
+      "symbolUrl": "/assets-cache/symbols/ecard3.webp",
+      "chaseCardUrl": "/assets-cache/chase/ecard3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ecard3.jpg"
     },
     {
       "id": "ecard2",
@@ -1371,10 +1579,12 @@
       "seriesId": "ecard",
       "seriesName": "E-Card",
       "cardCount": 186,
-      "logoUrl": "https://assets.tcgdex.net/en/ecard/ecard2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ecard/ecard2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138152_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138152_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ecard2.webp",
+      "symbolUrl": "/assets-cache/symbols/ecard2.webp",
+      "chaseCardUrl": "/assets-cache/chase/ecard2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ecard2.jpg"
     },
     {
       "id": "ecard1",
@@ -1382,10 +1592,12 @@
       "seriesId": "ecard",
       "seriesName": "E-Card",
       "cardCount": 165,
-      "logoUrl": "https://assets.tcgdex.net/en/ecard/ecard1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/ecard/ecard1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138151_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138151_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/ecard1.webp",
+      "symbolUrl": "/assets-cache/symbols/ecard1.webp",
+      "chaseCardUrl": "/assets-cache/chase/ecard1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/ecard1.jpg"
     },
     {
       "id": "lc",
@@ -1393,10 +1605,12 @@
       "seriesId": "lc",
       "seriesName": "Legendary Collection",
       "cardCount": 110,
-      "logoUrl": "https://assets.tcgdex.net/en/lc/lc/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/lc/lc/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138150_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138150_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/lc.webp",
+      "symbolUrl": "/assets-cache/symbols/lc.webp",
+      "chaseCardUrl": "/assets-cache/chase/lc.webp",
+      "realPackFrontUrl": "/assets-cache/packs/lc.jpg"
     },
     {
       "id": "neo4",
@@ -1404,10 +1618,12 @@
       "seriesId": "neo",
       "seriesName": "Neo",
       "cardCount": 113,
-      "logoUrl": "https://assets.tcgdex.net/en/neo/neo4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/neo/neo4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138147_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138147_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/neo4.webp",
+      "symbolUrl": "/assets-cache/symbols/neo4.webp",
+      "chaseCardUrl": "/assets-cache/chase/neo4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/neo4.jpg"
     },
     {
       "id": "neo3",
@@ -1415,10 +1631,12 @@
       "seriesId": "neo",
       "seriesName": "Neo",
       "cardCount": 66,
-      "logoUrl": "https://assets.tcgdex.net/en/neo/neo3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/neo/neo3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138146_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138146_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/neo3.webp",
+      "symbolUrl": "/assets-cache/symbols/neo3.webp",
+      "chaseCardUrl": "/assets-cache/chase/neo3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/neo3.jpg"
     },
     {
       "id": "neo2",
@@ -1426,10 +1644,12 @@
       "seriesId": "neo",
       "seriesName": "Neo",
       "cardCount": 75,
-      "logoUrl": "https://assets.tcgdex.net/en/neo/neo2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/neo/neo2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138143_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138143_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/neo2.webp",
+      "symbolUrl": "/assets-cache/symbols/neo2.webp",
+      "chaseCardUrl": "/assets-cache/chase/neo2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/neo2.jpg"
     },
     {
       "id": "neo1",
@@ -1437,10 +1657,12 @@
       "seriesId": "neo",
       "seriesName": "Neo",
       "cardCount": 111,
-      "logoUrl": "https://assets.tcgdex.net/en/neo/neo1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/neo/neo1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138142_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138142_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/neo1.webp",
+      "symbolUrl": "/assets-cache/symbols/neo1.webp",
+      "chaseCardUrl": "/assets-cache/chase/neo1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/neo1.jpg"
     },
     {
       "id": "gym2",
@@ -1448,10 +1670,12 @@
       "seriesId": "gym",
       "seriesName": "Gym",
       "cardCount": 132,
-      "logoUrl": "https://assets.tcgdex.net/en/gym/gym2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/gym/gym2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138139_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138139_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/gym2.webp",
+      "symbolUrl": "/assets-cache/symbols/gym2.webp",
+      "chaseCardUrl": "/assets-cache/chase/gym2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/gym2.jpg"
     },
     {
       "id": "gym1",
@@ -1459,10 +1683,12 @@
       "seriesId": "gym",
       "seriesName": "Gym",
       "cardCount": 132,
-      "logoUrl": "https://assets.tcgdex.net/en/gym/gym1/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/gym/gym1/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138138_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138138_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/gym1.webp",
+      "symbolUrl": "/assets-cache/symbols/gym1.webp",
+      "chaseCardUrl": "/assets-cache/chase/gym1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/gym1.jpg"
     },
     {
       "id": "base5",
@@ -1470,10 +1696,11 @@
       "seriesId": "base",
       "seriesName": "Base",
       "cardCount": 83,
-      "logoUrl": "https://assets.tcgdex.net/en/base/base5/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/base/base5/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138135_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138135_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/base5.webp",
+      "chaseCardUrl": "/assets-cache/chase/base5.webp",
+      "realPackFrontUrl": "/assets-cache/packs/base5.jpg"
     },
     {
       "id": "base4",
@@ -1481,10 +1708,12 @@
       "seriesId": "base",
       "seriesName": "Base",
       "cardCount": 130,
-      "logoUrl": "https://assets.tcgdex.net/en/base/base4/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/base/base4/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138149_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138149_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/base4.webp",
+      "symbolUrl": "/assets-cache/symbols/base4.webp",
+      "chaseCardUrl": "/assets-cache/chase/base4.webp",
+      "realPackFrontUrl": "/assets-cache/packs/base4.jpg"
     },
     {
       "id": "base3",
@@ -1492,10 +1721,12 @@
       "seriesId": "base",
       "seriesName": "Base",
       "cardCount": 62,
-      "logoUrl": "https://assets.tcgdex.net/en/base/base3/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/base/base3/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138134_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138134_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/base3.webp",
+      "symbolUrl": "/assets-cache/symbols/base3.webp",
+      "realPackFrontUrl": "/assets-cache/packs/base3.jpg",
+      "chaseCardUrl": "/assets-cache/chase/base3.webp"
     },
     {
       "id": "base2",
@@ -1503,10 +1734,11 @@
       "seriesId": "base",
       "seriesName": "Base",
       "cardCount": 64,
-      "logoUrl": "https://assets.tcgdex.net/en/base/base2/logo.webp",
-      "symbolUrl": "https://assets.tcgdex.net/univ/base/base2/symbol.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138129_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138129_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/base2.webp",
+      "chaseCardUrl": "/assets-cache/chase/base2.webp",
+      "realPackFrontUrl": "/assets-cache/packs/base2.jpg"
     },
     {
       "id": "base1",
@@ -1514,9 +1746,11 @@
       "seriesId": "base",
       "seriesName": "Base",
       "cardCount": 102,
-      "logoUrl": "https://assets.tcgdex.net/en/base/base1/logo.webp",
       "discoveredAt": "2026-11-28T17:55:01.674Z",
-      "realPackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138130_in_600x600.jpg"
+      "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138130_in_600x600.jpg",
+      "logoUrl": "/assets-cache/logos/base1.webp",
+      "chaseCardUrl": "/assets-cache/chase/base1.webp",
+      "realPackFrontUrl": "/assets-cache/packs/base1.jpg"
     }
   ]
 }

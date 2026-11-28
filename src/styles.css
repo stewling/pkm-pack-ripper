@@ -4328,3 +4328,213 @@ select {
 .foil-pack:hover .full-pack-chase-card-badge {
   transform: rotate(-2deg) scale(1.08);
 }
+
+
+/* ======================================================
+   LOGO ABOVE PACK FRONT + LARGER BOTTOM-LEFT CHASE CARD
+   ====================================================== */
+.set-card-logo-header {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+}
+
+.set-card-top-logo {
+  max-width: 100%;
+  max-height: 34px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+.set-card-top-text-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.15;
+  color: var(--gold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.set-mini-cover-scrim-light {
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 23, 0.14) 0%,
+    transparent 24%,
+    transparent 68%,
+    rgba(2, 6, 23, 0.48) 100%
+  );
+}
+
+.dynamic-set-art-vignette-clear {
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 23, 0.34) 0%,
+    transparent 20%,
+    transparent 68%,
+    rgba(2, 6, 23, 0.78) 100%
+  );
+}
+
+.set-mini-chase-card {
+  width: 47%;
+  bottom: 6px;
+  left: 6px;
+  border-radius: 7px;
+  border-width: 2px;
+}
+
+.full-pack-above-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-bottom: -10px;
+}
+
+.full-pack-above-logo-img {
+  max-height: 62px;
+  max-width: min(290px, 82vw);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+.full-pack-above-text-logo {
+  font-family: 'Bungee', 'Outfit', sans-serif;
+  font-size: 1.55rem;
+  text-align: center;
+  color: var(--gold);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+.full-pack-chase-card-badge {
+  width: 92px;
+  bottom: 58px;
+  left: 2px;
+  border-radius: 8px;
+  border-width: 2.2px;
+}
+
+
+/* ======================================================
+   UNCROPPED REAL PACK FRONTS (NO ARTIFICIAL TOP/BOTTOM FOIL)
+   ====================================================== */
+.set-mini-real-wrapper {
+  aspect-ratio: 0.56;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52);
+}
+
+.set-mini-real-body {
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.set-mini-real-pack-full {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Full-size real official pack: exact 526px tall split seamlessly across 64px top tear strip + 462px body */
+.foil-pack-official {
+  width: 294px;
+  height: 526px;
+}
+
+.foil-pack-top-strip-real {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 6px 6px 0 0;
+}
+
+.real-pack-top-slice {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  overflow: hidden;
+}
+
+.real-pack-top-slice-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 294px;
+  height: 526px;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.foil-pack-body-real {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+}
+
+.real-pack-body-slice {
+  position: relative;
+  width: 100%;
+  height: 462px;
+  overflow: hidden;
+}
+
+.real-pack-body-slice-img {
+  position: absolute;
+  top: -64px;
+  left: 0;
+  width: 294px;
+  height: 526px;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.real-pack-subtle-glare {
+  opacity: 0.24;
+}
+
+.full-pack-chase-card-clean {
+  width: 136px;
+  bottom: 14px;
+  left: 10px;
+  border-radius: 9px;
+  border-width: 2.5px;
+}
+
+@media (max-width: 720px) {
+  .foil-pack-official {
+    width: 272px;
+    height: 486px;
+  }
+
+  .real-pack-top-slice-img,
+  .real-pack-body-slice-img {
+    width: 272px;
+    height: 486px;
+  }
+
+  .real-pack-body-slice {
+    height: 422px;
+  }
+
+  .full-pack-chase-card-clean {
+    width: 124px;
+  }
+}

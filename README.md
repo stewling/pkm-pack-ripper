@@ -12,7 +12,8 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 - **Stewling Pokemon Card Booster Pack (All-Era Live Pool):** Draws randomly across `18,830+` released English Pokémon TCG cards spanning every era from 1999 through 2026.
 - **128 Individual Expansion Booster Packs:** Every released booster set (from *Base Set*, *Jungle*, *Fossil*, and *Team Rocket* through *Evolving Skies*, *Crown Zenith*, *151*, *Surging Sparks*, *Prismatic Evolutions*, and *Mega Evolution*) has its own dedicated foil booster pack.
 - **Strict Set-Only Card Pulls:** Opening any expansion pack pulls **exclusively from cards belonging to that exact set** (with official subsets like Trainer Gallery, Galarian Gallery, and Shiny Vault folded into their parent set's bonus hit slots).
-- **Real Booster Pack Covers + Top Chase Card Badge:** Every set pack displays the **actual physical booster pack front** full-bleed in its metallic foil background (resolved automatically for all 128 sets via TCGCSV / TCGplayer CDN), the **official set logo centered in the middle**, a **gold-bordered miniature preview of the set's top chase card** in the bottom-left corner, and the official set symbol in the bottom-right.
+- **Uncropped Real Booster Pack Fronts + Top Chase Card Showcase:** Every expansion pack displays the full, uncropped **actual physical booster pack front (`600×600`)** with the **official set logo positioned cleanly above the pack**, a **large gold-bordered preview of the set's top chase card** in the bottom-left corner, and the official set symbol in the bottom-right.
+- **100% Locally Cached Pack Assets (`/assets-cache/`):** All 128 pack covers, 128 top chase cards, 123 set logos, 16 series logos, and 101 set symbols are cached locally inside `public/assets-cache/` (and automatically kept updated every Sunday midnight by `scripts/sync-sets.mjs`)—so the main shelf and booster packs load instantly with **zero external image requests**.
 - **Era, Series & Instant Search Navigation:** Browse all sets grouped by series headers, filter by Era (`Modern`, `Mid-Era`, `Classic`, `Vintage WotC`) or Series chip, or search instantly by set name/code.
 
 ### 2. Tactile Swipe-to-Rip Metallic Foil Booster Packs
@@ -42,9 +43,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 ### 6. Weekly Sunday Midnight Auto-Sync (`0 0 * * 0`) & Docker Container (Port 6733)
 - **Automatic Weekly New-Set Discovery:** Checks TCGdex every **Sunday at 00:00 (midnight)** across all three layers:
   - **Inside the App:** Automatically schedules a Sunday midnight check and displays the weekly schedule, next update time, and last updated timestamp, dynamically discovering new expansions and future series with a **`NEW`** badge.
-  - **Inside the Docker Container:** Built-in BusyBox `crond` runs `scripts/sync-sets.mjs` every Sunday at `00:00` (`0 0 * * 0`) and on container boot, updating `/catalog-sync.json` automatically alongside Nginx on port `6733`.
-  - **GitHub Actions Workflow:** `.github/workflows/weekly-set-sync.yml` runs every Sunday at `00:00 UTC` (and supports manual `workflow_dispatch`) to update `public/catalog-sync.json` and commit newly released sets to `main`.
-- **Production Nginx Container:** Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build serving on port **`6733`** with gzip compression, `/health` check, SPA routing, `no-cache` on `/catalog-sync.json`, and expanded `large_client_header_buffers` for large cookie binders.
+  - **Inside the Docker Container:** Built-in BusyBox `crond` runs `scripts/sync-sets.mjs` every Sunday at `00:00` (`0 0 * * 0`) and on container boot, automatically updating `/catalog-sync.json` and caching new sets' pack covers, logos, symbols, and chase cards locally in `/assets-cache/` alongside Nginx on port `6733`.
+  - **GitHub Actions Workflow:** `.github/workflows/weekly-set-sync.yml` runs every Sunday at `00:00 UTC` (and supports manual `workflow_dispatch`) to update `public/catalog-sync.json`, locally cache newly released set assets into `public/assets-cache/`, and commit to `main`.
+- **Production Nginx Container:** Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build serving on port **`6733`** with gzip compression, `/health` check, SPA routing, 30-day caching for `/assets-cache/`, `no-cache` on `/catalog-sync.json`, and expanded `large_client_header_buffers` for large cookie binders.
 
 ### 7. Theme Selector (12 Display & Pokémon Colour Themes)
 - **Display & Editor Themes:** *Midnight Dark*, *Daylight Light*, *Pure OLED* (`#000000`), and *Dracula*.
@@ -54,6 +55,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 ---
 
 ## Screenshots
+
+### Expansion Booster Pack Shelf — Uncropped Real Pack Fronts, Logos Above & Bottom-Left Chase Cards
+![Expansion Booster Pack Shelf](docs/screenshots/01b-expansion-shelf.png)
 
 ### Signature Stewling Foil Booster Pack (Swipe Across Top to Rip)
 ![Stewling Pokemon Card Booster Pack](docs/screenshots/02-stewling-foil-pack.png)
