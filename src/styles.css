@@ -4927,3 +4927,12 @@ body,
     text-align: center;
   }
 }
+
+
+.formula-icon-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--gold);
+}

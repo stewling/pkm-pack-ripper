@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   BookOpen,
-  Info,
   LayoutGrid,
   Palette,
   RefreshCw,
@@ -327,11 +326,12 @@ export const App: React.FC = () => {
 
           <button
             type="button"
-            className="nav-pill-btn"
+            className="icon-btn formula-icon-btn"
             onClick={() => setShowFormula(true)}
+            aria-label="Standard Booster Pack & Pack Trick Formula"
+            title="Standard Booster Pack & Pack Trick Formula"
           >
-            <Info size={15} />
-            <span>Formula</span>
+            !
           </button>
 
           <button
