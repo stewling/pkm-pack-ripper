@@ -46,6 +46,11 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
   - **GitHub Actions Workflow:** `.github/workflows/weekly-set-sync.yml` runs every Sunday at `00:00 UTC` (and supports manual `workflow_dispatch`) to update `public/catalog-sync.json` and commit newly released sets to `main`.
 - **Production Nginx Container:** Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build serving on port **`6733`** with gzip compression, `/health` check, SPA routing, `no-cache` on `/catalog-sync.json`, and expanded `large_client_header_buffers` for large cookie binders.
 
+### 7. Theme Selector (12 Display & Pokémon Colour Themes)
+- **Display & Editor Themes:** *Midnight Dark*, *Daylight Light*, *Pure OLED* (`#000000`), and *Dracula*.
+- **Pokémon Colour Themes:** *Pikachu Electric*, *Charizard Flame*, *Umbreon Moonlight*, *Gengar Shadow*, *Bulbasaur Forest*, *Squirtle Wave*, *Mewtwo Psychic*, and *Rayquaza Emerald*.
+- **Per-Browser Cookie Persistence:** Saved automatically in `stewling_theme` so each user/device remembers their preferred theme.
+
 ---
 
 ## Screenshots
@@ -70,6 +75,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 
 ### Standard Booster Pack & Pack Trick Formula Reference
 ![Standard Booster Pack Formula](docs/screenshots/08-formula-modal.png)
+
+### Theme Selector (Display & Pokémon Colour Themes)
+![Theme Selector Modal](docs/screenshots/09-theme-selector.png)
 
 ---
 

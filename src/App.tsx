@@ -3,6 +3,7 @@ import {
   BookOpen,
   Info,
   LayoutGrid,
+  Palette,
   RefreshCw,
   Sparkles,
   Volume2,
@@ -32,6 +33,13 @@ import {
   saveBinderToCookies,
   savePacksRippedToCookie,
 } from './lib/cookieBinder'
+import {
+  applyThemeToDocument,
+  getThemeById,
+  loadThemeFromCookie,
+  saveThemeToCookie,
+  type ThemeId,
+} from './lib/themes'
 import { soundEngine } from './lib/sound'
 import type {
   GeneratedPack,
@@ -48,6 +56,7 @@ import { PackSummary } from './components/PackSummary'
 import { BinderModal } from './components/BinderModal'
 import { CardInspectModal } from './components/CardInspectModal'
 import { FormulaModal } from './components/FormulaModal'
+import { ThemeModal } from './components/ThemeModal'
 
 type Stage = 'selector' | 'sealed' | 'pack-trick' | 'revealing' | 'summary'
 
@@ -73,7 +82,16 @@ export const App: React.FC = () => {
   const [packsRipped, setPacksRipped] = useState<number>(() => loadPacksRippedFromCookie())
   const [showBinder, setShowBinder] = useState(false)
   const [showFormula, setShowFormula] = useState(false)
+  const [showThemes, setShowThemes] = useState(false)
+  const [themeId, setThemeId] = useState<ThemeId>(() => loadThemeFromCookie())
   const [inspectedCard, setInspectedCard] = useState<PackCard | null>(null)
+
+  const activeThemeDef = getThemeById(themeId)
+
+  useEffect(() => {
+    applyThemeToDocument(themeId)
+    saveThemeToCookie(themeId)
+  }, [themeId])
 
   const requestSeqRef = useRef(0)
   const knownSetIdsRef = useRef<Set<string>>(new Set())
@@ -306,6 +324,23 @@ export const App: React.FC = () => {
 
           <button
             type="button"
+            className="nav-pill-btn theme-trigger-btn"
+            onClick={() => setShowThemes(true)}
+            title={`Theme: ${activeThemeDef.name}`}
+          >
+            <Palette size={15} />
+            <span>{activeThemeDef.name}</span>
+            <span
+              className="theme-nav-swatch"
+              style={{
+                background: `linear-gradient(135deg, ${activeThemeDef.swatches[1]}, ${activeThemeDef.swatches[2]})`,
+              }}
+              aria-hidden="true"
+            />
+          </button>
+
+          <button
+            type="button"
             className="nav-pill-btn"
             onClick={() => setShowFormula(true)}
           >
@@ -417,6 +452,14 @@ export const App: React.FC = () => {
           poolStats={poolStats}
           onChangeMode={handleChangeTrickMode}
           onClose={() => setShowFormula(false)}
+        />
+      )}
+
+      {showThemes && (
+        <ThemeModal
+          activeTheme={themeId}
+          onSelectTheme={(nextTheme) => setThemeId(nextTheme)}
+          onClose={() => setShowThemes(false)}
         />
       )}
 
