@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
+  ArrowDown,
+  ArrowUp,
   BookOpen,
   CalendarClock,
   LayoutGrid,
@@ -324,6 +326,16 @@ export const App: React.FC = () => {
     clearBinderCookies()
   }
 
+  const handleScrollToTop = () => {
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleScrollToBottom = () => {
+    const el = scrollContainerRef.current
+    if (!el) return
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }
+
   return (
     <div className="app-shell">
       <div className="ambient-bg" aria-hidden="true" />
@@ -517,6 +529,29 @@ export const App: React.FC = () => {
           </div>
         </footer>
       </div>
+
+      {!showBinder && !showFormula && !showThemes && !inspectedCard && (
+        <div className="scroll-nav-fab" role="group" aria-label="Scroll to top or bottom">
+          <button
+            type="button"
+            className="scroll-nav-btn"
+            onClick={handleScrollToTop}
+            aria-label="Scroll to top"
+            title="Scroll to Top"
+          >
+            <ArrowUp size={17} />
+          </button>
+          <button
+            type="button"
+            className="scroll-nav-btn"
+            onClick={handleScrollToBottom}
+            aria-label="Scroll to bottom"
+            title="Scroll to Bottom"
+          >
+            <ArrowDown size={17} />
+          </button>
+        </div>
+      )}
 
       {showBinder && (
         <BinderModal
