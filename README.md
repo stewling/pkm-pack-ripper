@@ -79,6 +79,15 @@ An interactive Pokémon TCG booster pack ripper simulator featuring tactile **sw
 ### Theme Selector (Display & Pokémon Colour Themes)
 ![Theme Selector Modal](docs/screenshots/09-theme-selector.png)
 
+### Daylight Light Theme & Weekly Auto-Sync Bar
+![Daylight Light Theme](docs/screenshots/10-theme-light.png)
+
+### Charizard Flame Pokémon Theme
+![Charizard Flame Theme](docs/screenshots/11-theme-charizard.png)
+
+### Dracula Theme
+![Dracula Theme](docs/screenshots/12-theme-dracula.png)
+
 ---
 
 ## Tech Stack
