@@ -29,6 +29,7 @@ let pricesLoadingPromise: Promise<void> | null = null
  */
 const CURATED_TODAY_GBP_FALLBACK: Record<string, number> = {
   stewling: 4.29,
+  'stewling-god': 49.99,
   me01: 4.99,
   'swsh3.5': 11.5,
   dv1: 72.0,
@@ -117,6 +118,7 @@ export async function ensurePackPricesLoaded(): Promise<void> {
  */
 export function getReleaseRrpGbp(setId: string, seriesId: SeriesId): number {
   if (setId === 'stewling') return 4.29
+  if (setId === 'stewling-god') return 9.99
 
   // Limited & Promo Mini-Packs
   if (seriesId === 'trickortrade' || /^tt2\d$/.test(setId)) return 0.4 // ~£15 UK BOOster Bundle (35-40 mini packs)

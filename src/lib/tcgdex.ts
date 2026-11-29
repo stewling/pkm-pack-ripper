@@ -2853,6 +2853,163 @@ function buildPopSeries2Slots(pools: ScopedSetPools, setId: string): BuiltPackSl
   return { rawSlots: [card1, card2], trickMoveCount: 0 }
 }
 
+/**
+ * Stewling God Pack (stewling-god):
+ * 10 guaranteed high-value hits drawn across ALL released English sets (1999–2026),
+ * zero commons/uncommons/energy, zero doubles, escalating from Holo/ex/V -> IR -> Ultra Rare -> SIR/Secret -> Iconic Grails -> Ultimate Crown Grail!
+ */
+function buildStewlingGodPackSlots(allPools: CardPools): BuiltPackSlots {
+  const used = new Set<string>()
+  const usedNames = new Set<string>()
+  const fallback = [
+    allPools.chaseRare,
+    allPools.illustrationRare,
+    allPools.ultraRare,
+    allPools.doubleRare,
+    allPools.holoRare,
+  ]
+
+  const flagshipIds = new Set(Object.values(ICONIC_CHASE_CARD_BY_SET))
+  const allHitPool = [
+    ...allPools.chaseRare,
+    ...allPools.illustrationRare,
+    ...allPools.ultraRare,
+    ...allPools.holoRare,
+  ]
+
+  const flagshipGrails = allHitPool.filter((c) => flagshipIds.has(c.id))
+  const iconicChaseRares = allPools.chaseRare.filter(
+    (c) => ICONIC_POKEMON_BONUS.test(c.name) && !NON_POKEMON_NAME_HINTS.test(c.name),
+  )
+  const iconicHighTier = [
+    ...iconicChaseRares,
+    ...allPools.illustrationRare.filter((c) => ICONIC_POKEMON_BONUS.test(c.name)),
+    ...allPools.ultraRare.filter((c) => ICONIC_POKEMON_BONUS.test(c.name)),
+  ]
+  const crownPool =
+    flagshipGrails.length > 0 && Math.random() < 0.45
+      ? flagshipGrails
+      : iconicChaseRares.length > 0
+        ? iconicChaseRares
+        : allPools.chaseRare
+
+  // Pick highest-tier Crown & Iconic Grails first so earlier slots never block their names!
+  const card10: SlotPlan = {
+    brief: pickRandomUnique(crownPool, used, usedNames, fallback),
+    slotLabel: 'ULTIMATE CROWN GRAIL!',
+    finish: 'hyper-rare',
+    hitTier: 4,
+    isReverseHolo: false,
+    fallbackRarity: 'Special illustration rare',
+  }
+
+  const card9: SlotPlan = {
+    brief: pickRandomUnique(
+      iconicHighTier.length > 0 ? iconicHighTier : allPools.chaseRare,
+      used,
+      usedNames,
+      fallback,
+    ),
+    slotLabel: 'ICONIC CHASE GRAIL!',
+    finish: 'special-illustration-rare',
+    hitTier: 4,
+    isReverseHolo: false,
+    fallbackRarity: 'Special illustration rare',
+  }
+
+  const card8: SlotPlan = {
+    brief: pickRandomUnique(allPools.chaseRare, used, usedNames, fallback),
+    slotLabel: 'God Pack SIR / Secret Hit #2!',
+    finish: 'special-illustration-rare',
+    hitTier: 4,
+    isReverseHolo: false,
+    fallbackRarity: 'Special illustration rare',
+  }
+
+  const card7: SlotPlan = {
+    brief: pickRandomUnique(allPools.chaseRare, used, usedNames, fallback),
+    slotLabel: 'God Pack SIR / Secret Hit #1!',
+    finish: 'hyper-rare',
+    hitTier: 4,
+    isReverseHolo: false,
+    fallbackRarity: 'Hyper rare',
+  }
+
+  const card6: SlotPlan = {
+    brief: pickRandomUnique(allPools.ultraRare, used, usedNames, fallback),
+    slotLabel: 'God Pack Ultra Rare #2',
+    finish: 'ultra-rare',
+    hitTier: 3,
+    isReverseHolo: false,
+    fallbackRarity: 'Ultra Rare',
+  }
+
+  const card5: SlotPlan = {
+    brief: pickRandomUnique(allPools.ultraRare, used, usedNames, fallback),
+    slotLabel: 'God Pack Ultra Rare #1',
+    finish: 'ultra-rare',
+    hitTier: 3,
+    isReverseHolo: false,
+    fallbackRarity: 'Ultra Rare',
+  }
+
+  const card4: SlotPlan = {
+    brief: pickRandomUnique(allPools.illustrationRare, used, usedNames, fallback),
+    slotLabel: 'God Pack Illustration Rare #2',
+    finish: 'illustration-rare',
+    hitTier: 3,
+    isReverseHolo: false,
+    fallbackRarity: 'Illustration rare',
+  }
+
+  const card3: SlotPlan = {
+    brief: pickRandomUnique(
+      Math.random() < 0.2 && allPools.specialBonus.length > 0
+        ? allPools.specialBonus
+        : allPools.illustrationRare,
+      used,
+      usedNames,
+      fallback,
+    ),
+    slotLabel: 'God Pack Illustration / Bonus Hit',
+    finish: 'illustration-rare',
+    hitTier: 3,
+    isReverseHolo: false,
+    fallbackRarity: 'Illustration rare',
+  }
+
+  const iconicHolos = allPools.holoRare.filter((c) => ICONIC_POKEMON_BONUS.test(c.name))
+  const card2: SlotPlan = {
+    brief: pickRandomUnique(allPools.doubleRare, used, usedNames, fallback),
+    slotLabel: 'God Pack Double Rare / VMAX Hit',
+    finish: 'double-rare',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Double rare',
+  }
+
+  const card1: SlotPlan = {
+    brief: pickRandomUnique(
+      iconicHolos.length > 0 ? iconicHolos : allPools.holoRare,
+      used,
+      usedNames,
+      fallback,
+    ),
+    slotLabel: 'God Pack All-Era Holo Hit',
+    finish: 'holo',
+    hitTier: 2,
+    isReverseHolo: false,
+    fallbackRarity: 'Holo Rare',
+  }
+
+  // Reveal in escalating order of rarity & excitement (no pack trick needed!)
+  return {
+    rawSlots: [card1, card2, card3, card4, card5, card6, card7, card8, card9, card10],
+    trickMoveCount: 0,
+    specialEventLabel: 'STEWLING ALL-ERA GOD PACK!',
+  }
+}
+
 function extractMarketPriceUsd(
   detail: DetailedCardResponse | null,
   finish: CardFinish,
@@ -3201,7 +3358,12 @@ export async function generateStandardBoosterPack(
   let trickMoveCount: number
   let specialEventLabel: string | undefined
 
-  if (ruleProfile.kind === '30th-celebration') {
+  if (ruleProfile.kind === 'stewling-god-pack') {
+    const builtGod = buildStewlingGodPackSlots(allPools)
+    rawSlots = builtGod.rawSlots
+    trickMoveCount = builtGod.trickMoveCount
+    specialEventLabel = builtGod.specialEventLabel
+  } else if (ruleProfile.kind === '30th-celebration') {
     const pools30 = await ensure30thAnniversaryPools(allPools)
     const built30 = build30thCelebrationSlots(pools30)
     rawSlots = built30.rawSlots
@@ -3324,6 +3486,11 @@ export async function generateStandardBoosterPack(
         ? slot.brief.fallbackMarketPriceUsd
         : extractMarketPriceUsd(detail, classified.finish, slot.isReverseHolo)
 
+    const effectiveHitTier: HitTier =
+      ruleProfile.kind === 'stewling-god-pack'
+        ? (Math.max(classified.hitTier, slot.hitTier) as HitTier)
+        : classified.hitTier
+
     return {
       uid: `${packId}-${index}`,
       id: slot.brief.id,
@@ -3335,7 +3502,7 @@ export async function generateStandardBoosterPack(
       displayRarity: classified.displayRarity,
       slotLabel: slot.slotLabel,
       finish: classified.finish,
-      hitTier: classified.hitTier,
+      hitTier: effectiveHitTier,
       isReverseHolo: slot.isReverseHolo,
       setName: detail?.set?.name || slot.brief.fallbackSetName || 'Pokémon TCG',
       setId: detail?.set?.id || slot.brief.fallbackSetId || '',

@@ -22,6 +22,7 @@ export type PackRuleKind =
   | 'sm-swsh-standard-11'
   | 'sv-mega-modern-11'
   | 'stewling-all-era'
+  | 'stewling-god-pack'
 
 export interface PackRuleProfile {
   kind: PackRuleKind
@@ -56,6 +57,30 @@ export function getPackRuleProfile(
   seriesId: SeriesId,
   userTrickMode: PackTrickMode = 'modern',
 ): PackRuleProfile {
+  if (setId === 'stewling-god') {
+    return {
+      kind: 'stewling-god-pack',
+      title: 'Stewling God Pack (10-Card All-Era High-Value God Pack)',
+      shortBadge: '10-Card All-Hit God Pack • Iconic Grails • No Pack Trick',
+      cardCount: 10,
+      hasBasicEnergy: false,
+      isAllFoil: true,
+      trickMoveCount: 0,
+      hasCodeCard: false,
+      guaranteedHoloRare: true,
+      summaryLine:
+        '10 guaranteed high-value hits across every era (zero commons/energy, no pack trick) ending with Iconic & Crown Chase Grails!',
+      slotsDescription: [
+        'Cards 1–2: 2 × All-Era Double Rare (ex / V / VMAX / VSTAR) or Vintage Holo Rares',
+        'Cards 3–4: 2 × Guaranteed Illustration Rares / Special Bonus Hits',
+        'Cards 5–6: 2 × Guaranteed Ultra Rares / Full Arts / Mega Attack / Prime / LV.X',
+        'Cards 7–8: 2 × Guaranteed Special Illustration Rares / Hyper / Secret Rares',
+        'Card 9: Iconic Grail Slot — Fan-Favourite Chase Pokémon (Charizard, Umbreon, Pikachu, Lugia, Rayquaza, Mewtwo, Gengar, Giratina, etc.)',
+        'Card 10 (Final Crown Grail): Ultimate Flagship Chase Secret / SIR / Vintage Grail from across Pokémon TCG history!',
+      ],
+    }
+  }
+
   if (setId === 'stewling') {
     const isModern = userTrickMode === 'modern'
     return {

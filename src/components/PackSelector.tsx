@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
+  STEWLING_GOD_SERIES,
+  STEWLING_GOD_SET_OPTION,
   STEWLING_SERIES,
   STEWLING_SET_OPTION,
   type BoosterSeriesConfig,
@@ -132,54 +134,107 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
 
   return (
     <div className="selector-stage">
-      {/* Featured Hero: Signature Stewling Pokemon Card Booster Pack */}
-      <section
-        className="stewling-hero-card"
-        onClick={() => onSelectSet(STEWLING_SET_OPTION)}
-      >
-        <div className="stewling-hero-mini-pack" aria-hidden="true">
-          <div className="mini-foil-crimp" />
-          <div className="mini-foil-body">
-            <div className="mini-foil-shine" />
-            <span className="mini-foil-badge">ALL SETS</span>
-            <div className="mini-foil-orb" />
-            <div className="mini-foil-title">STEWLING</div>
-            <div className="mini-foil-sub">POKEMON CARD BOOSTER PACK</div>
+      {/* Featured Side-by-Side Stewling Signature Packs */}
+      <section className="stewling-duo-grid" aria-label="Signature Stewling Booster Packs">
+        {/* Pack 1: Classic Stewling All-Era Booster Pack */}
+        <article
+          className="stewling-hero-card stewling-pack-option"
+          onClick={() => onSelectSet(STEWLING_SET_OPTION)}
+        >
+          <div className="stewling-hero-mini-pack" aria-hidden="true">
+            <div className="mini-foil-crimp" />
+            <div className="mini-foil-body">
+              <div className="mini-foil-shine" />
+              <span className="mini-foil-badge">ALL SETS</span>
+              <div className="mini-foil-orb" />
+              <div className="mini-foil-title">STEWLING</div>
+              <div className="mini-foil-sub">POKEMON CARD BOOSTER PACK</div>
+            </div>
+            <div className="mini-foil-crimp" />
           </div>
-          <div className="mini-foil-crimp" />
-        </div>
 
-        <div className="stewling-hero-copy">
-          <span className="hero-eyebrow">
-            <Sparkles size={13} />
-            SIGNATURE COLLECTOR PACK • ALL RELEASED SETS
-          </span>
-          <h2>{STEWLING_SERIES.name}</h2>
-          <p>{STEWLING_SERIES.tagline}</p>
-
-          <div className="hero-meta-pills">
-            <span className="hero-pill">
-              <Layers size={13} />
-              {poolStats
-                ? `${poolStats.totalCardsAvailable.toLocaleString()} Live Cards • ${sets.length || poolStats.setsCount} Booster Sets`
-                : 'Connecting to Live Pokémon TCG Catalog…'}
+          <div className="stewling-hero-copy">
+            <span className="hero-eyebrow">
+              <Sparkles size={13} />
+              ALL-ERA STANDARD • 11 CARDS
             </span>
-            <span className="hero-pill">Standard Booster Formula</span>
-            <span className="hero-pill">1-From-Back Pack Trick</span>
+            <h2>{STEWLING_SERIES.name}</h2>
+            <p className="stewling-pack-desc">
+              Standard all-era booster odds across{' '}
+              {poolStats ? `${poolStats.totalCardsAvailable.toLocaleString()}+` : '18,500+'} English
+              cards (1999–2026) — 4 Commons, 3 Uncommons, 2 Reverse Holos, 1 guaranteed Holo Rare+
+              &amp; 1 Basic Energy.
+            </p>
+
+            <div className="hero-meta-pills">
+              <span className="hero-pill">
+                <Layers size={12} />
+                {sets.length || poolStats?.setsCount || 150} Sets Pool
+              </span>
+              <span className="hero-pill">1-Back Pack Trick</span>
+            </div>
+
+            <button
+              type="button"
+              className="btn-primary hero-rip-btn"
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelectSet(STEWLING_SET_OPTION)
+              }}
+            >
+              Rip Standard Pack
+              <ChevronRight size={17} />
+            </button>
+          </div>
+        </article>
+
+        {/* Pack 2: Stewling God Pack (High-Value All-Era Hits) */}
+        <article
+          className="stewling-hero-card stewling-pack-option stewling-pack-god"
+          onClick={() => onSelectSet(STEWLING_GOD_SET_OPTION)}
+        >
+          <div className="stewling-hero-mini-pack stewling-mini-god" aria-hidden="true">
+            <div className="mini-foil-crimp mini-foil-crimp-gold" />
+            <div className="mini-foil-body mini-foil-body-god">
+              <div className="mini-foil-shine" />
+              <span className="mini-foil-badge mini-foil-badge-god">GOD PACK</span>
+              <div className="mini-foil-orb mini-foil-orb-god" />
+              <div className="mini-foil-title mini-foil-title-god">STEWLING</div>
+              <div className="mini-foil-sub">ALL-ERA GOD PACK</div>
+            </div>
+            <div className="mini-foil-crimp mini-foil-crimp-gold" />
           </div>
 
-          <button
-            type="button"
-            className="btn-primary hero-rip-btn"
-            onClick={(e) => {
-              e.stopPropagation()
-              onSelectSet(STEWLING_SET_OPTION)
-            }}
-          >
-            Rip Stewling Booster Pack
-            <ChevronRight size={17} />
-          </button>
-        </div>
+          <div className="stewling-hero-copy">
+            <span className="hero-eyebrow hero-eyebrow-god">
+              <Sparkles size={13} />
+              HIGH-VALUE GOD PACK • 10 ALL HITS
+            </span>
+            <h2>{STEWLING_GOD_SERIES.name}</h2>
+            <p className="stewling-pack-desc">
+              God-pack pull rates drawn from every set — zero commons or energy. Packed with
+              Illustration Rares, Ultra Rares, SIRs, Secret/Hyper Rares &amp; 2 guaranteed Iconic
+              Chase Grails at the back!
+            </p>
+
+            <div className="hero-meta-pills">
+              <span className="hero-pill hero-pill-god">10/10 Guaranteed Hits</span>
+              <span className="hero-pill hero-pill-god">Crown Grail Final Slot</span>
+            </div>
+
+            <button
+              type="button"
+              className="btn-primary hero-rip-btn hero-rip-btn-god"
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelectSet(STEWLING_GOD_SET_OPTION)
+              }}
+            >
+              Rip Stewling God Pack
+              <ChevronRight size={17} />
+            </button>
+          </div>
+        </article>
       </section>
 
       {/* All Released Booster Sets Grouped by Era & Series */}

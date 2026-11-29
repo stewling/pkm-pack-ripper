@@ -72,6 +72,35 @@ export const STEWLING_SET_OPTION: BoosterSetOption = {
   foilBg: STEWLING_SERIES.foilBg,
 }
 
+export const STEWLING_GOD_SERIES: BoosterSeriesConfig = {
+  id: 'stewling-god',
+  name: 'Stewling God Pack',
+  shortName: 'Stewling God Pack',
+  years: '1999–2026 • All-Era Hits',
+  era: 'featured',
+  tagline:
+    '10 guaranteed high-value hits from across every set — zero commons or energy, stacked with IRs, Ultra Rares, SIRs, Hyper Rares & iconic chase grails!',
+  defaultTrickMode: 'modern',
+  accentPrimary: '#fde047',
+  accentSecondary: '#f472b6',
+  foilBg:
+    'linear-gradient(155deg, #1c1002 0%, #451a03 24%, #78350f 48%, #581c87 74%, #09050f 100%)',
+}
+
+export const STEWLING_GOD_SET_OPTION: BoosterSetOption = {
+  id: 'stewling-god',
+  name: STEWLING_GOD_SERIES.name,
+  seriesId: 'stewling-god',
+  seriesName: 'All-Era High-Value God Pack',
+  era: 'featured',
+  years: STEWLING_GOD_SERIES.years,
+  cardCount: 0,
+  defaultTrickMode: 'modern',
+  accentPrimary: STEWLING_GOD_SERIES.accentPrimary,
+  accentSecondary: STEWLING_GOD_SERIES.accentSecondary,
+  foilBg: STEWLING_GOD_SERIES.foilBg,
+}
+
 export const OFFICIAL_BOOSTER_SERIES: BoosterSeriesConfig[] = [
   {
     id: 'me',

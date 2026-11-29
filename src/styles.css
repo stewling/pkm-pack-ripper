@@ -5360,3 +5360,295 @@ body,
 .series-popover-option.active small {
   color: var(--gold);
 }
+
+/* Side-by-Side Stewling Signature Packs Duo */
+.stewling-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stewling-pack-option {
+  gap: 20px;
+  padding: 20px 22px;
+  border-radius: 20px;
+}
+
+.stewling-pack-option .stewling-hero-mini-pack {
+  width: 118px;
+  height: 194px;
+}
+
+.stewling-pack-option .stewling-hero-copy h2 {
+  font-size: 1.28rem;
+  line-height: 1.2;
+}
+
+.stewling-pack-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.stewling-pack-god {
+  background:
+    radial-gradient(circle at 14% 24%, rgba(250, 204, 21, 0.28), transparent 52%),
+    radial-gradient(circle at 86% 18%, rgba(244, 114, 182, 0.24), transparent 50%),
+    linear-gradient(145deg, rgba(28, 16, 2, 0.94), rgba(69, 26, 3, 0.88) 46%, rgba(59, 7, 100, 0.88));
+  border: 1.5px solid rgba(253, 224, 71, 0.72);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.58), 0 0 28px rgba(250, 204, 21, 0.14);
+}
+
+.stewling-pack-god:hover {
+  border-color: #fef08a;
+  box-shadow: 0 24px 62px rgba(0, 0, 0, 0.65), 0 0 38px rgba(250, 204, 21, 0.3);
+}
+
+[data-theme='light'] .stewling-pack-god {
+  background:
+    radial-gradient(circle at 14% 24%, rgba(250, 204, 21, 0.34), transparent 52%),
+    radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.18), transparent 50%),
+    linear-gradient(145deg, #fffbeb 0%, #fef3c7 52%, #f5f3ff 100%);
+  border-color: rgba(217, 119, 6, 0.52);
+}
+
+.mini-foil-crimp-gold {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(254, 240, 138, 0.55) 0 2px,
+      rgba(120, 53, 15, 0.6) 2px 4px
+    ),
+    linear-gradient(90deg, #b45309, #fde047, #f59e0b, #fef08a, #b45309);
+}
+
+.mini-foil-body-god {
+  background: linear-gradient(160deg, #1c1002 0%, #78350f 34%, #b45309 54%, #6b21a8 82%, #09050f 100%);
+  border-left: 1px solid rgba(254, 240, 138, 0.48);
+  border-right: 1px solid rgba(254, 240, 138, 0.38);
+}
+
+.mini-foil-badge-god {
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  color: #1c1002;
+  font-weight: 900;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.mini-foil-orb-god {
+  background: linear-gradient(
+    to bottom,
+    #fef08a 0%,
+    #f59e0b 45%,
+    #1c1002 45%,
+    #1c1002 55%,
+    #f8fafc 55%,
+    #cbd5e1 100%
+  );
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.85), inset 0 0 10px rgba(255, 255, 255, 0.45);
+  border-color: #fef08a;
+}
+
+.mini-foil-title-god {
+  background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-eyebrow-god {
+  color: #fde047;
+}
+
+[data-theme='light'] .hero-eyebrow-god {
+  color: #b45309;
+}
+
+.hero-pill-god {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+}
+
+[data-theme='light'] .hero-pill-god {
+  background: rgba(254, 243, 199, 0.95);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #92400e;
+}
+
+.hero-rip-btn-god {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #ec4899 100%);
+  color: #111827;
+  font-weight: 800;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.4);
+}
+
+.hero-rip-btn-god:hover {
+  filter: brightness(1.06);
+}
+
+/* Full 3D Stewling God Pack foil — exact 1-to-1 match with Selector God Pack art */
+.foil-pack-stewling-god .foil-pack-top-strip {
+  background: linear-gradient(
+    110deg,
+    #1c1002 0%,
+    #78350f 30%,
+    #b45309 55%,
+    #6b21a8 84%,
+    #09050f 100%
+  );
+  border-left: 1px solid rgba(254, 240, 138, 0.48);
+  border-right: 1px solid rgba(254, 240, 138, 0.38);
+  box-shadow:
+    inset 0 -2px 6px rgba(254, 240, 138, 0.32),
+    0 18px 46px rgba(0, 0, 0, 0.65);
+}
+
+.foil-pack-stewling-god .foil-pack-body {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(253, 224, 71, 0.34), transparent 56%),
+    radial-gradient(circle at 50% 66%, rgba(236, 72, 153, 0.22), transparent 54%),
+    linear-gradient(
+      160deg,
+      #1c1002 0%,
+      #78350f 34%,
+      #b45309 54%,
+      #6b21a8 82%,
+      #09050f 100%
+    );
+  border-left: 1px solid rgba(254, 240, 138, 0.48);
+  border-right: 1px solid rgba(254, 240, 138, 0.38);
+  box-shadow:
+    inset 0 2px 12px rgba(254, 240, 138, 0.25),
+    inset 0 -24px 32px rgba(0, 0, 0, 0.52),
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(250, 204, 21, 0.28);
+}
+
+.foil-pack-stewling-god .foil-crimp {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(254, 240, 138, 0.55) 0 2px,
+      rgba(120, 53, 15, 0.6) 2px 4px
+    ),
+    linear-gradient(90deg, #b45309, #fde047, #f59e0b, #fef08a, #b45309);
+}
+
+.foil-pack-stewling-god .pack-edition-badge {
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  color: #1c1002;
+  border-color: rgba(255, 255, 255, 0.6);
+  font-weight: 900;
+}
+
+.foil-pack-stewling-god .pack-brand-stewling {
+  background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.foil-pack-stewling-god .pack-spec-tag {
+  border-color: rgba(254, 240, 138, 0.48);
+  background: rgba(28, 16, 2, 0.62);
+}
+
+/* Keep both Stewling packs compact & side-by-side on mobile so zero scrolling is needed */
+@media (max-width: 960px) {
+  .stewling-duo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stewling-pack-option {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .stewling-pack-option .stewling-hero-copy {
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .stewling-pack-option .stewling-hero-mini-pack {
+    width: 84px;
+    height: 136px;
+    transform: none;
+  }
+
+  .stewling-pack-option .hero-meta-pills {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .stewling-duo-grid {
+    gap: 8px;
+  }
+
+  .stewling-pack-option {
+    padding: 10px 9px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  .stewling-pack-option .stewling-hero-mini-pack {
+    width: 68px;
+    height: 110px;
+  }
+
+  .stewling-pack-option .mini-foil-body {
+    padding: 6px 5px;
+  }
+
+  .stewling-pack-option .mini-foil-badge {
+    font-size: 0.42rem;
+    padding: 1px 4px;
+  }
+
+  .stewling-pack-option .mini-foil-orb {
+    width: 24px;
+    height: 24px;
+  }
+
+  .stewling-pack-option .mini-foil-title {
+    font-size: 0.62rem;
+  }
+
+  .stewling-pack-option .mini-foil-sub {
+    display: none;
+  }
+
+  .stewling-pack-option .hero-eyebrow,
+  .stewling-pack-option .hero-meta-pills {
+    display: none;
+  }
+
+  .stewling-pack-option .stewling-hero-copy h2 {
+    font-size: 0.88rem;
+    line-height: 1.18;
+  }
+
+  .stewling-pack-option .stewling-pack-desc {
+    font-size: 0.7rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .stewling-pack-option .hero-rip-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 0.72rem;
+    margin-top: 2px;
+  }
+}

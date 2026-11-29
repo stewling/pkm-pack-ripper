@@ -8,8 +8,10 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ## Full Feature List
 
-### 1. All 150 Released Booster & Limited Promo Mini-Pack Sets + Signature Stewling Pack
-- **Stewling Pokemon Card Booster Pack (All-Era Live Pool):** Draws randomly across `18,500+` released English Pokémon TCG cards spanning every era from 1999 through 2026.
+### 1. All 150 Released Booster & Limited Promo Mini-Pack Sets + Dual Signature Stewling Packs
+- **Dual Signature Stewling Booster Packs (Side-by-Side at Top):**
+  - **Stewling Pokemon Card Booster Pack (All-Era Standard):** Draws 11 authentic cards across `18,500+` released English Pokémon TCG cards spanning 1999–2026 (standard booster odds, 2 Reverse Holos, 1 guaranteed Holo Rare+, `1-Back` trick).
+  - **Stewling God Pack (All-Era High-Value God Pack):** 10 guaranteed high-value hits across every set (zero commons, uncommons, or energy; zero doubles; no Pack Trick) — 2 Holo/Double Rares, 2 Illustration Rares, 2 Ultra Rares, 2 SIR/Secret Rares, 1 **Iconic Chase Grail**, and 1 **Ultimate Crown Grail** in a matching obsidian-gold prismatic foil pack!
 - **128 Individual Expansion Booster Packs + 22 Limited & Promo Mini-Packs:** Every released expansion (from *Base Set*, *Jungle*, *Fossil*, and *Team Rocket* through *Evolving Skies*, *Crown Zenith*, *151*, *Prismatic Evolutions*, *Mega Evolution*, and *30th Celebration*) **plus** a dedicated **Promo & Mini Packs** section featuring:
   - **First Partner Illustration Collection Series 1–3 (2026) & First Partner Pack (2021):** 3-card Full-Art Starter Illustration Rare packs & 3-card regional starter trios!
   - **Halloween — Trick or Trade BOOster Packs (2022, 2023, 2024):** 3-card packs with 2 Non-Holos + **100% Guaranteed Pumpkin-Stamped Holo**!

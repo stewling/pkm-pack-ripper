@@ -49,7 +49,8 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, px: 50, py: 40 })
   const [hintShake, setHintShake] = useState(false)
 
-  const isStewling = setOption.id === 'stewling'
+  const isStewlingGod = setOption.id === 'stewling-god'
+  const isStewling = setOption.id === 'stewling' || isStewlingGod
 
   const spawnSparks = (normX: number) => {
     const created: TearSpark[] = Array.from({ length: 4 }, () => {
@@ -253,7 +254,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
 
       <div
         ref={packRef}
-        className={`foil-pack ${isStewling ? 'foil-pack-stewling' : 'foil-pack-official'} ${isDragging ? 'is-dragging' : ''} ${isTearHover ? 'is-tear-hover' : ''} ${isRipped ? 'is-ripped' : ''} ${!ready ? 'is-loading' : ''} ${hintShake ? 'hint-shake' : ''}`}
+        className={`foil-pack ${isStewling ? 'foil-pack-stewling' : 'foil-pack-official'} ${isStewlingGod ? 'foil-pack-stewling-god' : ''} ${isDragging ? 'is-dragging' : ''} ${isTearHover ? 'is-tear-hover' : ''} ${isRipped ? 'is-ripped' : ''} ${!ready ? 'is-loading' : ''} ${hintShake ? 'hint-shake' : ''}`}
         style={packStyle}
         onPointerMove={handlePackPointerMove}
         onPointerLeave={handlePackPointerLeave}
@@ -275,8 +276,10 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
             <>
               <div className="foil-crimp foil-crimp-top" />
               <div className="foil-top-band">
-                <span className="foil-top-micro">AUTHENTIC COLLECTOR FOIL</span>
-                <span className="foil-top-series">SERIES Ω</span>
+                <span className="foil-top-micro">
+                  {isStewlingGod ? 'ULTRA PRISMATIC GOD PACK' : 'AUTHENTIC COLLECTOR FOIL'}
+                </span>
+                <span className="foil-top-series">{isStewlingGod ? 'GOD ★' : 'SERIES Ω'}</span>
               </div>
               <div className="foil-sheen-layer" />
             </>
@@ -423,7 +426,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               <div className="pack-art-header">
                 <span className="pack-edition-pill">
                   <Sparkles size={11} />
-                  ALL-ERA LIVE POOL
+                  {isStewlingGod ? 'ALL-ERA GOD PACK' : 'ALL-ERA LIVE POOL'}
                 </span>
               </div>
 
@@ -432,9 +435,9 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                   <defs>
                     <radialGradient id="stewlingGlow" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#fff7b0" stopOpacity="0.95" />
-                      <stop offset="40%" stopColor="#fbbf24" stopOpacity="0.45" />
-                      <stop offset="75%" stopColor="#38bdf8" stopOpacity="0.18" />
-                      <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0" />
+                      <stop offset="40%" stopColor="#fbbf24" stopOpacity={isStewlingGod ? '0.68' : '0.45'} />
+                      <stop offset="75%" stopColor={isStewlingGod ? '#ec4899' : '#38bdf8'} stopOpacity={isStewlingGod ? '0.28' : '0.18'} />
+                      <stop offset="100%" stopColor={isStewlingGod ? '#1c1002' : '#1e1b4b'} stopOpacity="0" />
                     </radialGradient>
                     <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#fef08a" />
@@ -472,20 +475,20 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                   />
                   <polygon
                     points="16,110 46,98 46,108 68,100 42,122 42,112"
-                    fill="#38bdf8"
-                    opacity="0.85"
+                    fill={isStewlingGod ? '#fde047' : '#38bdf8'}
+                    opacity="0.9"
                   />
                   <polygon
                     points="204,110 174,122 174,112 152,120 178,98 178,108"
-                    fill="#38bdf8"
-                    opacity="0.85"
+                    fill={isStewlingGod ? '#fde047' : '#38bdf8'}
+                    opacity="0.9"
                   />
 
-                  <circle cx="110" cy="110" r="52" fill="#0f172a" stroke="url(#goldFoil)" strokeWidth="4" />
-                  <path d="M 60 110 A 50 50 0 0 1 160 110 Z" fill="url(#crimsonFoil)" />
+                  <circle cx="110" cy="110" r="52" fill={isStewlingGod ? '#1c1002' : '#0f172a'} stroke="url(#goldFoil)" strokeWidth="4" />
+                  <path d="M 60 110 A 50 50 0 0 1 160 110 Z" fill={isStewlingGod ? 'url(#goldFoil)' : 'url(#crimsonFoil)'} />
                   <path d="M 60 110 A 50 50 0 0 0 160 110 Z" fill="url(#silverFoil)" />
-                  <rect x="58" y="103" width="104" height="14" fill="#0f172a" />
-                  <circle cx="110" cy="110" r="18" fill="#0f172a" stroke="url(#goldFoil)" strokeWidth="3" />
+                  <rect x="58" y="103" width="104" height="14" fill={isStewlingGod ? '#1c1002' : '#0f172a'} />
+                  <circle cx="110" cy="110" r="18" fill={isStewlingGod ? '#1c1002' : '#0f172a'} stroke="url(#goldFoil)" strokeWidth="3" />
                   <circle cx="110" cy="110" r="10" fill="#fef08a" />
                   <circle cx="106" cy="106" r="3.5" fill="#ffffff" opacity="0.9" />
                 </svg>
@@ -494,19 +497,33 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               <div className="pack-title-block">
                 <div className="pack-brand-stewling">STEWLING</div>
                 <div className="pack-brand-sub-ribbon">
-                  <span>POKEMON CARD</span>
-                  <span>BOOSTER PACK</span>
+                  <span>{isStewlingGod ? 'ALL-ERA' : 'POKEMON CARD'}</span>
+                  <span>{isStewlingGod ? 'GOD PACK' : 'BOOSTER PACK'}</span>
                 </div>
               </div>
 
               <div className="pack-art-footer">
                 <div className="pack-spec-tag">
-                  <strong>10</strong> ADDITIONAL GAME CARDS + <strong>1</strong> BASIC ENERGY
+                  {isStewlingGod ? (
+                    <>
+                      <strong>10</strong> GUARANTEED HIGH-VALUE HITS • <strong>ALL SETS</strong>
+                    </>
+                  ) : (
+                    <>
+                      <strong>10</strong> ADDITIONAL GAME CARDS + <strong>1</strong> BASIC ENERGY
+                    </>
+                  )}
                 </div>
                 <div className="pack-footer-meta">
-                  <span>STANDARD BOOSTER</span>
+                  <span>{isStewlingGod ? 'GOD PACK EDITION' : 'STANDARD BOOSTER'}</span>
                   <span className="pack-dot">•</span>
-                  <span>{trickMode === 'modern' ? '1-FROM-BACK TRICK' : '4-FROM-BACK TRICK'}</span>
+                  <span>
+                    {isStewlingGod
+                      ? 'ZERO COMMONS • NO PACK TRICK'
+                      : trickMode === 'modern'
+                        ? '1-FROM-BACK TRICK'
+                        : '4-FROM-BACK TRICK'}
+                  </span>
                 </div>
               </div>
 
