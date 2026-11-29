@@ -5366,17 +5366,31 @@ body,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .stewling-pack-option {
   gap: 20px;
   padding: 20px 22px;
   border-radius: 20px;
+  height: 100%;
+  align-items: stretch;
 }
 
 .stewling-pack-option .stewling-hero-mini-pack {
   width: 118px;
   height: 194px;
+  align-self: center;
+}
+
+.stewling-pack-option .stewling-hero-copy {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.stewling-pack-option .hero-rip-btn {
+  margin-top: auto;
 }
 
 .stewling-pack-option .stewling-hero-copy h2 {
@@ -5563,14 +5577,19 @@ body,
   }
 
   .stewling-pack-option {
-    grid-template-columns: 1fr;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     padding: 14px 12px;
     gap: 10px;
+    height: 100%;
   }
 
   .stewling-pack-option .stewling-hero-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     width: 100%;
     gap: 6px;
@@ -5593,14 +5612,14 @@ body,
   }
 
   .stewling-pack-option {
-    padding: 10px 9px;
+    padding: 12px 10px;
     border-radius: 16px;
     gap: 8px;
   }
 
   .stewling-pack-option .stewling-hero-mini-pack {
-    width: 68px;
-    height: 110px;
+    width: 66px;
+    height: 106px;
   }
 
   .stewling-pack-option .mini-foil-body {
@@ -5632,16 +5651,15 @@ body,
 
   .stewling-pack-option .stewling-hero-copy h2 {
     font-size: 0.88rem;
-    line-height: 1.18;
+    line-height: 1.2;
   }
 
   .stewling-pack-option .stewling-pack-desc {
-    font-size: 0.7rem;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    display: block;
+    overflow: visible;
+    margin-bottom: 4px;
   }
 
   .stewling-pack-option .hero-rip-btn {
@@ -5649,6 +5667,6 @@ body,
     justify-content: center;
     padding: 7px 8px;
     font-size: 0.72rem;
-    margin-top: 2px;
+    margin-top: auto;
   }
 }

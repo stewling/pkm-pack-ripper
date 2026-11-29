@@ -160,10 +160,8 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
             </span>
             <h2>{STEWLING_SERIES.name}</h2>
             <p className="stewling-pack-desc">
-              Standard all-era booster odds across{' '}
-              {poolStats ? `${poolStats.totalCardsAvailable.toLocaleString()}+` : '18,500+'} English
-              cards (1999–2026) — 4 Commons, 3 Uncommons, 2 Reverse Holos, 1 guaranteed Holo Rare+
-              &amp; 1 Basic Energy.
+              11 all-era cards (1999–2026) with standard odds: 4 Commons, 3 Uncommons, 2 Reverse
+              Holos, 1 Holo Rare+ &amp; 1 Energy.
             </p>
 
             <div className="hero-meta-pills">
@@ -212,9 +210,8 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
             </span>
             <h2>{STEWLING_GOD_SERIES.name}</h2>
             <p className="stewling-pack-desc">
-              God-pack pull rates drawn from every set — zero commons or energy. Packed with
-              Illustration Rares, Ultra Rares, SIRs, Secret/Hyper Rares &amp; 2 guaranteed Iconic
-              Chase Grails at the back!
+              10 guaranteed all-era hits (no commons or energy): Holo/ex, IRs, Ultra Rares, SIRs,
+              Secret Rares &amp; 2 Iconic Chase Grails!
             </p>
 
             <div className="hero-meta-pills">
