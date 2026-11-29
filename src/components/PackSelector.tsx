@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronDown, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
   STEWLING_SERIES,
@@ -23,13 +23,13 @@ interface PackSelectorProps {
 
 type EraFilter = 'all' | Exclude<EraGroup, 'featured'>
 
-const ERA_FILTERS: Array<{ id: EraFilter; label: string }> = [
-  { id: 'all', label: 'All Eras' },
-  { id: 'modern', label: 'Modern (2020–2026)' },
-  { id: 'mid', label: 'Mid-Era (2011–2019)' },
-  { id: 'classic', label: 'Classic (2003–2011)' },
-  { id: 'vintage', label: 'Vintage WotC (1999–2003)' },
-  { id: 'promo', label: 'Promo & Mini Packs' },
+const ERA_FILTERS: Array<{ id: EraFilter; label: string; title: string }> = [
+  { id: 'all', label: 'All Eras', title: 'All Eras (1999–2026 + Promos)' },
+  { id: 'modern', label: 'Modern', title: 'Modern Era (2020–2026)' },
+  { id: 'mid', label: 'Mid-Era', title: 'Mid-Era (2011–2019)' },
+  { id: 'classic', label: 'Classic', title: 'Classic Era (2003–2011)' },
+  { id: 'vintage', label: 'Vintage', title: 'Vintage WotC Era (1999–2003)' },
+  { id: 'promo', label: 'Promo & Mini', title: 'Limited & Promo Mini Packs' },
 ]
 
 export const PackSelector: React.FC<PackSelectorProps> = ({
@@ -42,14 +42,34 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
 }) => {
   const [eraFilter, setEraFilter] = useState<EraFilter>('all')
   const [seriesFilter, setSeriesFilter] = useState<SeriesId | 'all'>('all')
+  const [seriesMenuOpen, setSeriesMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [, setPricesLoadedTick] = useState(0)
+  const seriesPopoverRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     void ensurePackPricesLoaded().then(() => {
       setPricesLoadedTick((n) => n + 1)
     })
   }, [])
+
+  useEffect(() => {
+    if (!seriesMenuOpen) return
+    const onPointerDown = (e: MouseEvent) => {
+      if (seriesPopoverRef.current && !seriesPopoverRef.current.contains(e.target as Node)) {
+        setSeriesMenuOpen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSeriesMenuOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [seriesMenuOpen])
 
   const activeSeriesList = seriesList.length > 0 ? seriesList : OFFICIAL_BOOSTER_SERIES
 
@@ -58,9 +78,20 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
     return activeSeriesList.filter((s) => s.era === eraFilter)
   }, [eraFilter, activeSeriesList])
 
+  const activeSeriesObj = useMemo(
+    () => (seriesFilter === 'all' ? null : availableSeriesInEra.find((s) => s.id === seriesFilter) ?? null),
+    [seriesFilter, availableSeriesInEra],
+  )
+
   const handleSelectEra = (nextEra: EraFilter) => {
     setEraFilter(nextEra)
     setSeriesFilter('all')
+    setSeriesMenuOpen(false)
+  }
+
+  const handleSelectSeries = (nextSeries: SeriesId | 'all') => {
+    setSeriesFilter(nextSeries)
+    setSeriesMenuOpen(false)
   }
 
   const groupedBySeries = useMemo(() => {
@@ -196,8 +227,8 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           </div>
         )}
 
-        {/* Era Tabs */}
-        <div className="filter-stack">
+        {/* Compact Single-Row Filter Bar: Era Pill Tabs + Series Popover */}
+        <div className="filter-bar-row">
           <div className="era-filter-bar" role="tablist" aria-label="Filter booster sets by era">
             {ERA_FILTERS.map((f) => (
               <button
@@ -206,6 +237,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 role="tab"
                 aria-selected={eraFilter === f.id}
                 className={eraFilter === f.id ? 'active' : ''}
+                title={f.title}
                 onClick={() => handleSelectEra(f.id)}
               >
                 {f.label}
@@ -213,28 +245,68 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
             ))}
           </div>
 
-          {/* Series Quick-Filter Chips */}
-          <div className="series-jump-bar" role="tablist" aria-label="Filter by series">
+          <div className="series-popover-wrap" ref={seriesPopoverRef}>
             <button
               type="button"
-              className={seriesFilter === 'all' ? 'active' : ''}
-              onClick={() => setSeriesFilter('all')}
+              className={`series-popover-trigger ${seriesFilter !== 'all' ? 'has-selection' : ''} ${seriesMenuOpen ? 'open' : ''}`}
+              aria-expanded={seriesMenuOpen}
+              aria-haspopup="listbox"
+              onClick={() => setSeriesMenuOpen((prev) => !prev)}
             >
-              All Series
+              <span className="series-trigger-label">Series:</span>
+              <strong>
+                {activeSeriesObj
+                  ? activeSeriesObj.shortName
+                  : `All (${availableSeriesInEra.length})`}
+              </strong>
+              <ChevronDown size={15} className="series-trigger-chevron" />
             </button>
-            {availableSeriesInEra.map((s) => (
+
+            {seriesFilter !== 'all' && (
               <button
-                key={s.id}
                 type="button"
-                className={seriesFilter === s.id ? 'active' : ''}
-                onClick={() => setSeriesFilter(s.id)}
+                className="series-clear-chip-btn"
+                onClick={() => handleSelectSeries('all')}
+                aria-label="Clear series filter"
+                title="Show all series in this era"
               >
-                <span>{s.shortName}</span>
-                {setCountBySeries[s.id] ? (
-                  <small>{setCountBySeries[s.id]}</small>
-                ) : null}
+                <X size={13} />
               </button>
-            ))}
+            )}
+
+            {seriesMenuOpen && (
+              <div className="series-popover-panel" role="listbox" aria-label="Choose a series">
+                <div className="series-popover-header">
+                  <span>Select Series</span>
+                  <small>{availableSeriesInEra.length} available</small>
+                </div>
+                <div className="series-popover-grid">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={seriesFilter === 'all'}
+                    className={`series-popover-option ${seriesFilter === 'all' ? 'active' : ''}`}
+                    onClick={() => handleSelectSeries('all')}
+                  >
+                    <span>All Series</span>
+                    <small>{availableSeriesInEra.reduce((sum, s) => sum + (setCountBySeries[s.id] ?? 0), 0)}</small>
+                  </button>
+                  {availableSeriesInEra.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="option"
+                      aria-selected={seriesFilter === s.id}
+                      className={`series-popover-option ${seriesFilter === s.id ? 'active' : ''}`}
+                      onClick={() => handleSelectSeries(s.id)}
+                    >
+                      <span>{s.shortName}</span>
+                      {setCountBySeries[s.id] ? <small>{setCountBySeries[s.id]}</small> : null}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
