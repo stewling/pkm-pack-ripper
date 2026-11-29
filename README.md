@@ -131,6 +131,20 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ---
 
+## Mobile Screenshots
+
+Responsive mobile layout featuring side-by-side Dual Stewling Packs with full readable descriptions (zero horizontal scrolling), a clean 3×2 Era tab bar, compact Series dropdown, touch swipe-to-rip 3D foil packs, live GBP (`£`) pricing, and floating Top/Bottom scroll controls.
+
+| Dual Stewling Packs & 3×2 Era Tabs | Expansion Shelf & Price Badges | Stewling God Pack Swipe-to-Rip |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/m01-mobile-pack-selector.png" width="260" alt="Mobile Pack Selector" /> | <img src="docs/screenshots/m02-mobile-expansion-shelf.png" width="260" alt="Mobile Expansion Shelf" /> | <img src="docs/screenshots/m03-mobile-god-pack-rip.png" width="260" alt="Mobile Stewling God Pack Rip" /> |
+
+| Interactive Card Reveal (GBP) | 10-Card God Pack Pull Summary | Cookie-Based Pull Binder |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/m04-mobile-card-reveal.png" width="260" alt="Mobile Card Reveal" /> | <img src="docs/screenshots/m05-mobile-pack-summary.png" width="260" alt="Mobile Pack Pull Summary" /> | <img src="docs/screenshots/m06-mobile-binder.png" width="260" alt="Mobile Pull Binder" /> |
+
+---
+
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite 6, Lucide Icons, `canvas-confetti`
