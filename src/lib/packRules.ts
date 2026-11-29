@@ -61,7 +61,7 @@ export function getPackRuleProfile(
     return {
       kind: 'stewling-god-pack',
       title: 'Stewling God Pack (10-Card All-Era High-Value God Pack)',
-      shortBadge: '10-Card All-Hit God Pack • Iconic Grails • No Pack Trick',
+      shortBadge: '10-Card All-Hit God Pack • Iconic Grails',
       cardCount: 10,
       hasBasicEnergy: false,
       isAllFoil: true,
@@ -69,7 +69,7 @@ export function getPackRuleProfile(
       hasCodeCard: false,
       guaranteedHoloRare: true,
       summaryLine:
-        '10 guaranteed high-value hits across every era (zero commons/energy, no pack trick) ending with Iconic & Crown Chase Grails!',
+        '10 guaranteed high-value hits across every era (zero commons/energy) ending with Iconic & Crown Chase Grails!',
       slotsDescription: [
         'Cards 1–2: 2 × All-Era Double Rare (ex / V / VMAX / VSTAR) or Vintage Holo Rares',
         'Cards 3–4: 2 × Guaranteed Illustration Rares / Special Bonus Hits',
@@ -86,9 +86,9 @@ export function getPackRuleProfile(
     return {
       kind: 'stewling-all-era',
       title: isModern
-        ? 'Stewling All-Era Pack (Modern 1-Back)'
-        : 'Stewling All-Era Pack (Classic 4-Back)',
-      shortBadge: isModern ? '11 Cards • All-Era 1-Back' : '11 Cards • All-Era 4-Back',
+        ? 'Stewling All-Era Pack (Standard)'
+        : 'Stewling All-Era Pack (Classic)',
+      shortBadge: isModern ? '11 Cards • All-Era Standard' : '11 Cards • All-Era Classic',
       cardCount: 11,
       hasBasicEnergy: true,
       isAllFoil: false,
@@ -122,7 +122,7 @@ export function getPackRuleProfile(
     return {
       kind: 'firstpartner-illustration-3',
       title: 'First Partner Illustration Collection (3-Card All-IR Promo Pack)',
-      shortBadge: '3-Card All-IR • Starter Promos • No Pack Trick',
+      shortBadge: '3-Card All-IR • Starter Promos',
       cardCount: 3,
       hasBasicEnergy: false,
       isAllFoil: true,
@@ -130,7 +130,7 @@ export function getPackRuleProfile(
       hasCodeCard: false,
       guaranteedHoloRare: true,
       summaryLine:
-        '3 full-art Illustration Rare First Partner starter cards (no Energy, no Pack Trick)',
+        '3 full-art Illustration Rare First Partner starter cards (no Energy)',
       slotsDescription: [
         'Cards 1–3: 3 unique Full-Art Illustration Rare First Partner Pokémon from this 9-card Series',
       ],
@@ -142,7 +142,7 @@ export function getPackRuleProfile(
     return {
       kind: 'firstpartner-2021-3',
       title: 'First Partner Pack 2021 (3-Card Regional Starter Promo Pack)',
-      shortBadge: '3-Card Regional Starters • 25th Stamp • No Pack Trick',
+      shortBadge: '3-Card Regional Starters • 25th Stamp',
       cardCount: 3,
       hasBasicEnergy: false,
       isAllFoil: true,
@@ -162,7 +162,7 @@ export function getPackRuleProfile(
     return {
       kind: 'trick-or-trade-3',
       title: 'Halloween Trick or Trade BOOster Pack (3-Card Mini Pack)',
-      shortBadge: '3-Card Halloween Pack • 100% Pumpkin Holo • No Pack Trick',
+      shortBadge: '3-Card Halloween Pack • 100% Pumpkin Holo',
       cardCount: 3,
       hasBasicEnergy: false,
       isAllFoil: false,
@@ -170,7 +170,7 @@ export function getPackRuleProfile(
       hasCodeCard: false,
       guaranteedHoloRare: true,
       summaryLine:
-        '3 Pikachu-pumpkin-stamped Halloween cards (2 Non-Holo + 1 Guaranteed Cosmos Holo, no Pack Trick)',
+        '3 Pikachu-pumpkin-stamped Halloween cards (2 Non-Holo + 1 Guaranteed Cosmos Holo)',
       slotsDescription: [
         'Cards 1–2: 2 × Trick or Trade Pumpkin-Stamped Non-Holo cards',
         'Card 3 (100% Guaranteed): Trick or Trade Pumpkin-Stamped Cosmos Holo Rare!',
@@ -183,7 +183,7 @@ export function getPackRuleProfile(
     return {
       kind: 'mcdonalds-4',
       title: "McDonald's Collection Happy Meal Pack (4-Card Promo Pack)",
-      shortBadge: '4-Card Happy Meal • 100% Confetti Holo • No Pack Trick',
+      shortBadge: '4-Card Happy Meal • 100% Confetti Holo',
       cardCount: 4,
       hasBasicEnergy: false,
       isAllFoil: false,
@@ -191,7 +191,7 @@ export function getPackRuleProfile(
       hasCodeCard: false,
       guaranteedHoloRare: true,
       summaryLine:
-        "4 McDonald's Happy Meal cards (3 Non-Holo + 1 Guaranteed Confetti Holo, no Pack Trick)",
+        "4 McDonald's Happy Meal cards (3 Non-Holo + 1 Guaranteed Confetti Holo)",
       slotsDescription: [
         "Cards 1–3: 3 × McDonald's Collection Non-Holo Promo cards",
         "Card 4 (100% Guaranteed): McDonald's Exclusive Confetti Holo!",
@@ -204,7 +204,7 @@ export function getPackRuleProfile(
     return {
       kind: 'general-mills-3',
       title: 'General Mills Cereal Promo Pack (3-Card Mini Pack)',
-      shortBadge: '3-Card Cereal Pack • 100% Sequins Holo Pikachu • No Pack Trick',
+      shortBadge: '3-Card Cereal Pack • 100% Sequins Holo Pikachu',
       cardCount: 3,
       hasBasicEnergy: false,
       isAllFoil: false,
@@ -229,8 +229,8 @@ export function getPackRuleProfile(
         ? 'POP Series 5 (2-Card League Pack • Umbreon ☆ & Espeon ☆ Chase)'
         : 'POP Series (2-Card Organized Play Promo Pack)',
       shortBadge: isPop5
-        ? '2-Card POP Pack • Gold Star Chase • No Pack Trick'
-        : '2-Card POP Promo Pack • No Pack Trick',
+        ? '2-Card POP Pack • Gold Star Chase'
+        : '2-Card POP Promo Pack',
       cardCount: 2,
       hasBasicEnergy: false,
       isAllFoil: false,
@@ -239,7 +239,7 @@ export function getPackRuleProfile(
       guaranteedHoloRare: false,
       summaryLine: isPop5
         ? '2 Organized Play promo cards (1 Common/Uncommon + 1 Rare / Delta Holo / Umbreon ☆ or Espeon ☆!)'
-        : '2 Organized Play promo cards (1 Common/Uncommon + 1 Rare / Holo / Pokémon-ex, no Pack Trick)',
+        : '2 Organized Play promo cards (1 Common/Uncommon + 1 Rare / Holo / Pokémon-ex)',
       slotsDescription: [
         'Card 1: 1 × POP Series Common or Uncommon promo card',
         isPop5
@@ -254,7 +254,7 @@ export function getPackRuleProfile(
     return {
       kind: '30th-celebration',
       title: '30th Celebration (5-Card All-Foil Anniversary Pack)',
-      shortBadge: '5-Card All-Foil • 100% Pikachu Rare • No Pack Trick',
+      shortBadge: '5-Card All-Foil • 100% Pikachu Rare',
       cardCount: 5,
       hasBasicEnergy: false,
       isAllFoil: true,
@@ -262,7 +262,7 @@ export function getPackRuleProfile(
       hasCodeCard: true,
       guaranteedHoloRare: true,
       summaryLine:
-        '5 all-foil cards (no Energy, no Pack Trick): Guaranteed Holo Pikachu Rare + Classic Collection / IR + Final Hit',
+        '5 all-foil cards (no Energy): Guaranteed Holo Pikachu Rare + Classic Collection / IR + Final Hit',
       slotsDescription: [
         'Cards 1–2: 2 × 30th Anniversary Foil Commons',
         'Card 3 (100% Guaranteed): Holo Pikachu Rare (1 of 30 unique artist variants)',
@@ -277,7 +277,7 @@ export function getPackRuleProfile(
     return {
       kind: 'cel25-celebrations',
       title: 'Celebrations 25th Anniversary (4-Card All-Foil Pack)',
-      shortBadge: '4-Card All-Foil • 37% Classic Collection • No Pack Trick',
+      shortBadge: '4-Card All-Foil • 37% Classic Collection',
       cardCount: 4,
       hasBasicEnergy: false,
       isAllFoil: true,
@@ -285,7 +285,7 @@ export function getPackRuleProfile(
       hasCodeCard: true,
       guaranteedHoloRare: true,
       summaryLine:
-        '4 all-foil anniversary cards (no Energy, no Pack Trick) with ~37% Classic Collection gold-stamp hit rate',
+        '4 all-foil anniversary cards (no Energy) with ~37% Classic Collection gold-stamp hit rate',
       slotsDescription: [
         'Cards 1–2: 2 × Celebrations Main Set Legendary Foil Holos',
         'Card 3 (Classic Collection Slot): 37% Celebrations Classic Collection reprint (Base Charizard, Umbreon ☆, Shining Magikarp, etc.) or 63% Main Set Holo',
@@ -299,14 +299,14 @@ export function getPackRuleProfile(
     return {
       kind: 'det1-detective-pikachu',
       title: 'Detective Pikachu (4-Card All-Foil Mini Pack)',
-      shortBadge: '4-Card All-Foil • 25% Ultra Rare • No Pack Trick',
+      shortBadge: '4-Card All-Foil • 25% Ultra Rare',
       cardCount: 4,
       hasBasicEnergy: false,
       isAllFoil: true,
       trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
-      summaryLine: '4 all-foil live-action cards (no Energy, no Pack Trick) with 1 guaranteed Holo Rare or Ultra Rare',
+      summaryLine: '4 all-foil live-action cards (no Energy) with 1 guaranteed Holo Rare or Ultra Rare',
       slotsDescription: [
         'Cards 1–3: 3 × Detective Pikachu All-Foil Common / Uncommon cards',
         'Card 4 (Final Hit Slot): 25% Detective Pikachu Ultra Rare (Charizard, Mewtwo, Greninja, Detective Pikachu) or 75% Holo Rare',
@@ -319,14 +319,14 @@ export function getPackRuleProfile(
     return {
       kind: 'dv1-dragon-vault',
       title: 'Dragon Vault (5-Card All-Foil Mini Pack)',
-      shortBadge: '5-Card All-Foil • Dragon Mini-Set • No Pack Trick',
+      shortBadge: '5-Card All-Foil • Dragon Mini-Set',
       cardCount: 5,
       hasBasicEnergy: false,
       isAllFoil: true,
       trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
-      summaryLine: '5 all-foil Dragon-type cards (no Energy, no Pack Trick) with ~10% Secret Rare Kyurem chase',
+      summaryLine: '5 all-foil Dragon-type cards (no Energy) with ~10% Secret Rare Kyurem chase',
       slotsDescription: [
         'Cards 1–4: 4 × Dragon Vault All-Foil Dragon & Trainer cards',
         'Card 5 (Final Hit Slot): Dragon Vault Holo Rare — upgrades to Secret Rare Kyurem (#21/20, 10%)',
@@ -339,14 +339,14 @@ export function getPackRuleProfile(
     return {
       kind: 'dc1-double-crisis',
       title: 'Double Crisis (7-Card All-Foil Mini Pack)',
-      shortBadge: '7-Card All-Foil • Team Magma vs Aqua • No Pack Trick',
+      shortBadge: '7-Card All-Foil • Team Magma vs Aqua',
       cardCount: 7,
       hasBasicEnergy: false,
       isAllFoil: true,
       trickMoveCount: 0,
       hasCodeCard: true,
       guaranteedHoloRare: true,
-      summaryLine: '7 all-foil Team Magma & Team Aqua cards (no Energy, no Pack Trick) + Full Art Groudon/Kyogre-EX',
+      summaryLine: '7 all-foil Team Magma & Team Aqua cards (no Energy) + Full Art Groudon/Kyogre-EX',
       slotsDescription: [
         'Cards 1–4: 4 × Double Crisis Foil Commons',
         'Cards 5–6: 2 × Double Crisis Foil Uncommons',

@@ -169,7 +169,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 <Layers size={12} />
                 {sets.length || poolStats?.setsCount || 150} Sets Pool
               </span>
-              <span className="hero-pill">1-Back Pack Trick</span>
+              <span className="hero-pill">Guaranteed Holo Rare+</span>
             </div>
 
             <button

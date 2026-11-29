@@ -517,13 +517,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                 <div className="pack-footer-meta">
                   <span>{isStewlingGod ? 'GOD PACK EDITION' : 'STANDARD BOOSTER'}</span>
                   <span className="pack-dot">•</span>
-                  <span>
-                    {isStewlingGod
-                      ? 'ZERO COMMONS • NO PACK TRICK'
-                      : trickMode === 'modern'
-                        ? '1-FROM-BACK TRICK'
-                        : '4-FROM-BACK TRICK'}
-                  </span>
+                  <span>{isStewlingGod ? 'ZERO COMMONS' : 'ALL ERAS'}</span>
                 </div>
               </div>
 

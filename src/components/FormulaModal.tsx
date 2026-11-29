@@ -54,7 +54,7 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({
           )}
 
           <div className="formula-list">
-            <h3>All-Foil Mini, Anniversary &amp; Promo Packs (No Pack Trick — Straight to Reveal)</h3>
+            <h3>All-Foil Mini, Anniversary &amp; Promo Packs</h3>
             <ol>
               <li><strong>Stewling God Pack (10-Card All-Era God Pack):</strong> 10 guaranteed high-value hits across every set (zero commons or energy) — 2 Holo/Double Rares, 2 Illustration Rares, 2 Ultra Rares, 2 SIR/Secret Rares, 1 Iconic Chase Grail &amp; 1 Ultimate Crown Grail!</li>
               <li><strong>30th Celebration (5-Card All-Foil):</strong> 2 Foils, <strong>100% Holo Pikachu Rare</strong>, Bonus Slot (<strong>10%</strong> Gold-Border Classic Collection, <strong>18%</strong> IR), Main Hit (<strong>21.7%</strong> ex, <strong>5.5%</strong> SIR, <strong>1.2%</strong> Futuristic, <strong>0.15%</strong> RGB Mew).</li>
