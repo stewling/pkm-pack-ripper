@@ -20,6 +20,12 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
   onOpenBinder,
 }) => {
   const hitsCount = pack.revealOrder.filter((c) => c.hitTier >= 2).length
+  const ripAnotherLabel =
+    pack.setId === 'stewling'
+      ? 'Stewling Pack'
+      : /\bpack$/i.test(pack.setName.trim())
+        ? pack.setName
+        : `${pack.setName} Pack`
 
   return (
     <div className="summary-stage">
@@ -68,7 +74,7 @@ export const PackSummary: React.FC<PackSummaryProps> = ({
       <div className="summary-actions-bar">
         <button type="button" className="btn-primary btn-rip-again" onClick={onRipAnother}>
           <RotateCcw size={17} />
-          Rip Another {pack.setId === 'stewling' ? 'Stewling' : pack.setName} Pack
+          Rip Another {ripAnotherLabel}
         </button>
         <button type="button" className="btn-ghost" onClick={onChooseAnotherSet}>
           <ArrowLeft size={16} />

@@ -1,6 +1,6 @@
 # Stewling Pokemon Card Booster Pack — Pack Ripper Simulator
 
-An interactive Pokémon TCG booster pack ripper simulator featuring **tactile swipe-to-rip 3D foil packs**, **128 released English expansion sets** plus the signature **Stewling Pokemon Card Booster Pack**, **100% locally cached pack artwork/logos/chase cards**, authentic **Standard Booster Pack** collation (zero doubles, strictly 1 Energy per pack), animated **Pokémon Card Pack Tricks**, 3D holographic card inspection, live market pricing, Web Audio sound effects, a **session UK RRP (£4.29/pack) cost tracker**, **12 themes**, and **cookie-based per-browser pull binders**.
+An interactive Pokémon TCG booster pack ripper simulator featuring **tactile swipe-to-rip 3D foil packs**, **150 released English sets** (128 expansions + 22 Limited & Promo Mini-Packs) plus **dual signature Stewling packs** (**Stewling Booster Pack** & **Stewling God Pack**), **100% locally cached pack artwork/logos/chase cards**, authentic era- & set-specific collation (zero doubles), automatic **Pokémon Card Pack Tricks**, 3D holographic card inspection, **live GBP (`£`) market pricing**, a **dual session cost tracker** (`Cost to open today` vs `Release RRP total`), **weekly Sunday midnight auto-sync**, Web Audio sound effects, **12 themes**, and **cookie-based per-browser pull binders**.
 
 ![Booster Pack Selector](docs/screenshots/01-pack-selector.png)
 
@@ -10,8 +10,8 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ### 1. All 150 Released Booster & Limited Promo Mini-Pack Sets + Dual Signature Stewling Packs
 - **Dual Signature Stewling Booster Packs (Side-by-Side at Top):**
-  - **Stewling Pokemon Card Booster Pack (All-Era Standard):** Draws 11 authentic cards across `18,500+` released English Pokémon TCG cards spanning 1999–2026 (standard booster odds, 2 Reverse Holos, 1 guaranteed Holo Rare+, `1-Back` trick).
-  - **Stewling God Pack (All-Era High-Value God Pack):** 10 guaranteed high-value hits across every set (zero commons, uncommons, or energy; zero doubles; no Pack Trick) — 2 Holo/Double Rares, 2 Illustration Rares, 2 Ultra Rares, 2 SIR/Secret Rares, 1 **Iconic Chase Grail**, and 1 **Ultimate Crown Grail** in a matching obsidian-gold prismatic foil pack!
+  - **Stewling Booster Pack (All-Era Standard):** Draws 11 authentic cards across `18,500+` released English Pokémon TCG cards spanning 1999–2026 with standard booster odds, 2 Reverse Holos, and 1 guaranteed Holo Rare or better.
+  - **Stewling God Pack (All-Era High-Value God Pack):** 10 guaranteed high-value hits pulled from every era and set (zero commons, uncommons, or energy; zero doubles) — 2 Holo/Double Rares, 2 Illustration Rares, 2 Ultra Rares, 2 SIR/Secret Rares, 1 **Iconic Chase Grail**, and 1 **Ultimate Crown Grail**, featuring matching obsidian-gold prismatic 3D foil artwork on both the selector and rip screen.
 - **128 Individual Expansion Booster Packs + 22 Limited & Promo Mini-Packs:** Every released expansion (from *Base Set*, *Jungle*, *Fossil*, and *Team Rocket* through *Evolving Skies*, *Crown Zenith*, *151*, *Prismatic Evolutions*, *Mega Evolution*, and *30th Celebration*) **plus** a dedicated **Promo & Mini Packs** section featuring:
   - **First Partner Illustration Collection Series 1–3 (2026) & First Partner Pack (2021):** 3-card Full-Art Starter Illustration Rare packs & 3-card regional starter trios!
   - **Halloween — Trick or Trade BOOster Packs (2022, 2023, 2024):** 3-card packs with 2 Non-Holos + **100% Guaranteed Pumpkin-Stamped Holo**!
@@ -19,9 +19,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
   - **General Mills Cereal Promo Packs (2019 & 2021):** 3-card cereal mini-packs with **100% Guaranteed Sequins Holo Pikachu**!
   - **POP Series 1–9 (2004–2009):** 2-card Organized Play league promo packs (including POP Series 5 **Umbreon ☆ & Espeon ☆**)!
 - **Strict Set-Only Card Pulls:** Opening any expansion pack pulls **exclusively from cards belonging to that exact set** (with official subsets like Trainer Gallery, Galarian Gallery, and Shiny Vault folded into their parent set's bonus hit slots).
-- **Uncropped Real Booster Pack Fronts + Top Chase Card & Dual Price Badge:** Every expansion & promo pack on the shelf displays the full, uncropped **actual physical booster pack front (`600×600`)** with the **official set logo positioned cleanly above the pack**, a **top-right price pill showing Today's sealed selling price & original Release RRP**, a **large gold-bordered preview of the set's top chase card** in the bottom-left corner, and the official set symbol in the bottom-right.
-- **100% Locally Cached Pack Assets (`/assets-cache/`):** All `128` pack covers, `128` top chase cards, `123` set logos, `16` series logos, and `101` set symbols are cached locally inside `public/assets-cache/`—so the pack shelf and rip screen load instantaneously with **zero external image requests**.
-- **Era, Series & Instant Search Navigation:** Browse all sets grouped under series headers, filter by Era (`Modern`, `Mid-Era`, `Classic`, `Vintage WotC`) or Series chip, or search instantly by set name or set code.
+- **Uncropped Real Booster Pack Fronts + Top Chase Card & Top-Right Dual Price Badge:** Every expansion & promo pack on the shelf displays the full, uncropped **actual physical booster pack front (`600×600`)** with the **official set logo positioned cleanly above the pack**, a **top-right price pill showing Today's sealed selling price & original Release RRP in GBP (`£`)**, a **large gold-bordered preview of the set's top chase card** in the bottom-left corner, and the official set symbol in the bottom-right.
+- **100% Locally Cached Pack Assets (`/assets-cache/`):** All `150` pack covers, chase cards, set/series logos, set symbols, and `226` locally cached promo/anniversary cards (*30th Classic Collection*, *Celebrations Classic Collection*, & Limited Promo sets) are stored inside `public/assets-cache/`—so the pack shelf and rip screen load instantaneously with **zero external pack-image requests**.
+- **Compact Era Tabs, Series Popover, Instant Search & Floating Scroll Arrows:** Filter cleanly with a single-row segmented Era bar (`All Eras`, `Modern`, `Mid-Era`, `Classic`, `Vintage WotC`, `Promo & Mini` — snapping to a clean 3×2 grid on mobile), a **Series popover dropdown** showing all 21 series in a neat grid, instant search by set name/code, and floating **Top (`↑`) / Bottom (`↓`)** smooth auto-scroll buttons pinned to the bottom-right.
 
 ### 2. Realistic 3D Swipe-to-Rip Booster Packs & Live Tear Physics
 - **Pure Booster Pack Rip Screen:** Clean, unobstructed realistic 3D booster pack with cylindrical foil pillow shading, pointer-reactive metallic glare, sealed bevel highlights, and authentic left/right V-shaped tear notches.
@@ -29,8 +29,8 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 - **Progressive Hinge-Peel Tear Effect:** As you drag across the seam, the top foil strip hinges and peels upward from the side you tear, opens a widening jagged silver-foil gash revealing the cards peeking inside, flexes subtly under pull tension, and emits foil sparks along a glowing tear flare before snapping cleanly off.
 - **Synthesized Web Audio SFX:** Real-time foil crinkling while dragging, crisp rip snap when opened, cardstock whooshes during the pack trick, and tiered rarity chimes/fanfare on pulls (with a mute/unmute toggle in the footer).
 
-### 3. Authentic Set- & Era-Specific Booster Pack Rules (All 128 Sets), Zero Doubles & Pack Trick
-- **Zero Doubles & Max 1 Basic Energy Per Pack:** Every ripped pack across all 128 sets guarantees **100% unique cards** (no duplicate card IDs or names) and strictly **1 Basic Energy card** on 11-card Energy eras (and **0 Energy cards** on authentic 4/5/7/9/10-card all-foil & pre-Sun & Moon eras).
+### 3. Authentic Set- & Era-Specific Booster Pack Rules (All 150 Sets), Zero Doubles & Pack Trick
+- **Zero Doubles & Max 1 Basic Energy Per Pack:** Every ripped pack across all 150 sets guarantees **100% unique cards** (no duplicate card IDs or names) and strictly **1 Basic Energy card** on 11-card Energy eras (and **0 Energy cards** on authentic 2/3/4/5/7/9/10-card mini, promo, all-foil, God Pack & pre-Sun & Moon eras).
 - **Special All-Foil Mini & Anniversary Packs:**
   - **30th Celebration (5-Card All-Foil):** 2 × 30th Foil Commons, **100% Guaranteed Holo Pikachu Rare** (30 unique artist variants), Bonus Slot (**10%** locally cached gold-border *30th Classic Collection*, **18%** *Illustration Rare*), and Main Final Hit Slot (**21.7%** *Double Rare ex*, **5.5%** *SIR*, **1.2%** *Futuristic Rare*, **0.15%** *RGB Mew Secret Rare*, or *30th Holo Rare*).
   - **Celebrations 25th Anniversary (4-Card All-Foil):** 2 Legendary Foil Holos, **37% locally cached Classic Collection** reprint slot (*Base Charizard, Umbreon ☆, Shining Magikarp, Blastoise, Venusaur*), and Final Hit Slot (*Pokémon V, VMAX, Full Art, Secret Gold Mew*).
@@ -46,10 +46,10 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 - **Automatic Per-Set Pack Trick & Compact Header Controls:** Every set automatically follows its real-world Pack Trick (`1-Back`, `2-Back`, `3-Back`, or `4-Back`)—and skips the Pack Trick animation completely for all-foil mini/anniversary sets that don't require one (*30th Celebration, Celebrations, Detective Pikachu, Dragon Vault, Double Crisis*). The fixed non-scrolling top bar stays ultra-clean with **Rip New Pack** beside the header, a read-only **`!`** authentic pack rules reference modal, and **Binder** button.
 
 ### 4. Interactive 3D Holo Card Reveals, Live Market Pricing & Pack Summary
-- **Card-by-Card Reveal Stage:** Click, swipe, or press `Space` / `→` to reveal all 11 cards in post-pack-trick order with 3D flip animations, live progress filmstrip, and confetti celebrations on big hits.
+- **Card-by-Card Reveal Stage:** Click, swipe, or press `Space` / `→` to reveal every card in order with 3D flip animations, live progress filmstrip, and confetti celebrations on big hits.
 - **Rarity-Accurate 3D Holo Shaders:** Hover or move across revealed cards for interactive 3D tilt and distinct foil reflections for Reverse Holo, Holo Rare, Double Rare, Illustration Rare, Ultra Rare, Special Illustration Rare, and Hyper/Secret Rare cards.
 - **Live GBP (`£`) Pricing & Metadata:** Powered by the free, CORS-enabled **TCGdex API** and live exchange-rate conversion (`open.er-api.com`), automatically converting all USD/EUR TCGPlayer & Cardmarket prices into **GBP (`£`)** at the current exchange rate across cards, pack values, binders, and sealed pack prices.
-- **Full Pack Summary & Card Inspector:** View all 11 pulls together with **Estimated Pack Value**, **Best Pull**, **Holo+ Hit count**, click-to-inspect full-size 3D card modal, and one-click **"Rip Another Pack"** or **"Rip New Pack"**.
+- **Full Pack Summary & Card Inspector:** View all pulls together with **Estimated Pack Value (GBP `£`)**, **Best Pull**, **Holo+ Hit count**, click-to-inspect full-size 3D card modal, and one-click **"Rip Another Pack"** or **"Rip New Pack"**.
 
 ### 5. Cookie-Based Per-User Pull Binder & Dual Session Cost Tracker
 - **Isolated Per-Browser / Per-Device Binders:** Pulls and ripped pack counts are stored directly in chunked browser cookies (`stewling_uid`, `stewling_packs`, `stewling_b0..N`) safely under the 4KB per-cookie limit—so different users on different devices or browsers automatically keep their own private binders without requiring accounts or a backend database.
@@ -58,7 +58,7 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ### 6. Weekly Sunday Midnight Auto-Sync (`0 0 * * 0` — Sets & Pack Prices) & Docker Container (Port 6733)
 - **Automatic Weekly New-Set Discovery & Sealed Pack Price Refresh:** Runs every **Sunday at 00:00 (midnight)** across all three layers:
-  - **Inside the App:** Read-only schedule bar displaying the weekly Sunday midnight schedule, next update time, and last updated timestamp, dynamically discovering new expansions and fetching fresh sealed pack selling prices from `/pack-prices.json`.
+  - **Inside the App (Bottom Footer Row):** Read-only schedule bar positioned at the very bottom of the footer displaying the weekly Sunday midnight schedule, next update time, and last updated timestamp, dynamically discovering new expansions and fetching fresh sealed pack selling prices from `/pack-prices.json`.
   - **Inside the Docker Container:** Built-in BusyBox `crond` runs `scripts/sync-sets.mjs` every Sunday at `00:00` (`0 0 * * 0`) and on container boot, automatically updating `/catalog-sync.json`, refreshing `/pack-prices.json` (live sealed booster pack selling prices in GBP), and caching new sets' pack covers, logos, symbols, and chase cards locally in `/assets-cache/` alongside Nginx on port `6733`.
   - **GitHub Actions Workflow:** `.github/workflows/weekly-set-sync.yml` runs every Sunday at `00:00 UTC` (and supports manual `workflow_dispatch`) to update `public/catalog-sync.json`, refresh `public/pack-prices.json`, locally cache newly released set assets into `public/assets-cache/`, and commit to `main`.
 - **Production Nginx Container:** Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build serving on port **`6733`** with gzip compression, `/health` check, SPA routing, 30-day caching for `/assets-cache/`, `no-cache` on `/catalog-sync.json` & `/pack-prices.json`, and expanded `large_client_header_buffers` for large cookie binders.
@@ -72,7 +72,7 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ## Screenshots
 
-### Expansion Booster Pack Shelf — Uncropped Real Pack Fronts, Logos Above & Bottom-Left Chase Cards
+### Expansion Booster Pack Shelf — Series Popover Filter, Top-Right Today/RRP Price Badges & Floating Scroll Controls
 ![Expansion Booster Pack Shelf](docs/screenshots/01b-expansion-shelf.png)
 
 ### Limited & Promo Mini-Packs Section — First Partner Illustration, Halloween Trick or Trade, McDonald's, General Mills & POP Series
@@ -80,6 +80,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 
 ### Signature Stewling Foil Booster Pack (Swipe Across Highlighted Tear Line)
 ![Stewling Pokemon Card Booster Pack](docs/screenshots/02-stewling-foil-pack.png)
+
+### Stewling God Pack — Obsidian-Gold Prismatic 3D Foil Pack
+![Stewling God Pack](docs/screenshots/02b-stewling-god-pack.png)
 
 ### Expansion Foil Pack — Realistic 3D Booster Pack & Highlighted Tear Line
 ![Scarlet & Violet 151 Foil Booster Pack](docs/screenshots/03-set-chase-foil-pack.png)
@@ -93,7 +96,10 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### Interactive Card Reveal Stage with Live Pricing & Filmstrip
 ![Interactive Card Reveal](docs/screenshots/05-card-reveal.png)
 
-### 11-Card Pack Pull Summary & Footer Session UK RRP Cost Tracker
+### Stewling God Pack — 10-Card All-Hit Pull Summary (GBP Pricing)
+![Stewling God Pack 10-Card Pull Summary](docs/screenshots/06e-stewling-god-pack-summary.png)
+
+### Pack Pull Summary, Dual Session Cost Tracker & Bottom Weekly Auto-Sync Bar
 ![Pack Pull Summary](docs/screenshots/06-pack-summary.png)
 
 ### 30th Celebration — 5-Card All-Foil Anniversary Pack Pull Summary
@@ -102,19 +108,19 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### Celebrations 25th Anniversary — 4-Card All-Foil Pack Pull Summary
 ![Celebrations 4-Card All-Foil Summary](docs/screenshots/06c-celebrations-4card-summary.png)
 
-### First Partner Illustration Series 1 — 3-Card All-IR Promo Pack Pull Summary (No Pack Trick)
+### First Partner Illustration Series 1 — 3-Card All-IR Promo Pack Pull Summary
 ![First Partner Illustration 3-Card Promo Summary](docs/screenshots/06d-promo-pack-summary.png)
 
 ### Cookie-Based Per-User Pull Binder
 ![Cookie-Based Pull Binder](docs/screenshots/07-cookie-binder.png)
 
-### Standard Booster Pack & Pack Trick Formula Reference
+### Authentic Booster Pack Rules & Pack Trick Reference
 ![Standard Booster Pack Formula](docs/screenshots/08-formula-modal.png)
 
 ### Theme Selector (Display & Pokémon Colour Themes)
 ![Theme Selector Modal](docs/screenshots/09-theme-selector.png)
 
-### Daylight Light Theme & Read-Only Weekly Auto-Sync Bar
+### Daylight Light Theme
 ![Daylight Light Theme](docs/screenshots/10-theme-light.png)
 
 ### Charizard Flame Pokémon Theme
@@ -128,9 +134,9 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite 6, Lucide Icons, `canvas-confetti`
-- **Card Data & Local Assets:** Live [TCGdex API](https://tcgdex.dev/) + locally cached pack fronts, set/series logos, set symbols, and top chase cards via [TCGCSV](https://tcgcsv.com/)
+- **Card Data, Pricing & Local Assets:** Live [TCGdex API](https://tcgdex.dev/), live FX conversion to GBP (`£`) via [ExchangeRate-API](https://open.er-api.com/), and locally cached pack fronts, set/series logos, set symbols, top chase cards & promo sets via [TCGCSV](https://tcgcsv.com/)
 - **Audio:** Zero-dependency synthesized Web Audio API sound engine
-- **Persistence:** Compact chunked browser cookies (`document.cookie`) + `sessionStorage` for session UK RRP tracker
+- **Persistence:** Compact chunked browser cookies (`document.cookie`) + `sessionStorage` for the dual session cost tracker (`Cost to open today` & `Release RRP total`)
 - **Deployment:** Multi-stage Docker + Nginx + BusyBox `crond` on port `6733`
 
 ---
