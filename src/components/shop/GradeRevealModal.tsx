@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { Award, Sparkles, X } from 'lucide-react'
+import { Award, Hammer, Sparkles, X } from 'lucide-react'
 import { formatGbp } from '../../lib/currency'
 import { getItemCurrentValueGbp, getItemDisplayName } from '../../lib/shopEngine'
 import { soundEngine } from '../../lib/sound'
@@ -12,6 +12,7 @@ interface GradeRevealModalProps {
   shopState: ShopSaveState
   onClose: () => void
   onListNow?: (itemId: string) => void
+  onCrackNow?: (item: ShopInventoryItem) => void
 }
 
 export function GradeRevealModal({
@@ -19,6 +20,7 @@ export function GradeRevealModal({
   shopState,
   onClose,
   onListNow,
+  onCrackNow,
 }: GradeRevealModalProps) {
   const [step, setStep] = useState(0) // 0..4 subgrades, 5 = final grade!
   const grade = item.grade!
@@ -159,6 +161,18 @@ export function GradeRevealModal({
                       }}
                     >
                       List in Display Case
+                    </button>
+                  )}
+                  {onCrackNow && (
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => {
+                        onClose()
+                        onCrackNow(item)
+                      }}
+                    >
+                      <Hammer size={14} /> Crack Slab
                     </button>
                   )}
                   <button type="button" className="btn-ghost" onClick={onClose}>

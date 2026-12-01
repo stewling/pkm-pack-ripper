@@ -69,6 +69,7 @@ interface ShopShellProps {
     artSecondary?: string,
   ) => void
   onRevealOrder: (orderId: string) => void
+  onCrackSlab: (itemId: string) => void
   onQuickSell: (itemId: string) => void
   onBulkQuickSellJunk: () => void
   onListItem: (itemId: string, askingPriceGbp: number) => void
@@ -98,6 +99,7 @@ export function ShopShell({
   onRipSealedPack,
   onSubmitGrading,
   onRevealOrder,
+  onCrackSlab,
   onQuickSell,
   onBulkQuickSellJunk,
   onListItem,
@@ -223,6 +225,42 @@ export function ShopShell({
       ],
       confirmLabel: 'Confirm & Rip Pack',
       onConfirm: () => onRipSealedPack(item),
+    })
+  }
+
+  const requestCrackSlab = (item: ShopInventoryItem) => {
+    const isPack = item.itemType === 'graded_pack'
+    const currentSlabVal = getItemCurrentValueGbp(item, shopState)
+    const rawPreviewItem: ShopInventoryItem = {
+      ...item,
+      itemType: isPack ? 'sealed_pack' : 'raw_card',
+      grade: undefined,
+    }
+    const ungradedVal = getItemCurrentValueGbp(rawPreviewItem, shopState)
+
+    setPendingConfirm({
+      title: 'Confirm Crack Stewling Slab',
+      subtitle: `${getItemDisplayName(item)}${item.grade ? ` (Stewling ${item.grade.score})` : ''}`,
+      badgeText: 'Removes Slab Case',
+      tone: 'neutral',
+      previewImageUrl: item.card?.imageUrl || item.packArtUrl,
+      cashDeltaGbp: 0,
+      currentCashGbp: shopState.cashGbp,
+      details: [
+        { label: 'Current Slab Value', value: formatGbp(currentSlabVal) },
+        {
+          label: isPack ? 'Est. Sealed Pack Value' : `Est. Raw Value (${item.condition})`,
+          value: formatGbp(ungradedVal),
+        },
+        {
+          label: 'Result',
+          value: isPack
+            ? 'Returns as Sealed Pack — Rip, Regrade, or Sell Sealed'
+            : `Returns as Raw Card (${item.condition}) — Regrade or Sell Ungraded`,
+        },
+      ],
+      confirmLabel: 'Confirm Crack Slab',
+      onConfirm: () => onCrackSlab(item.id),
     })
   }
 
@@ -518,6 +556,7 @@ export function ShopShell({
           shopState={shopState}
           onRipSealedPack={requestRipVaultPack}
           onSendToGrading={handleOpenGradeForItem}
+          onCrackSlab={requestCrackSlab}
           onOpenListModal={(it) => setListingItem(it)}
           onQuickSell={requestQuickSell}
           onBulkQuickSellJunk={requestBulkQuickSell}
@@ -586,6 +625,7 @@ export function ShopShell({
                   const target = shopState.inventory.find((i) => i.id === id)
                   if (target) setListingItem(target)
                 }}
+                onCrackNow={(it) => requestCrackSlab(it)}
               />
             )}
 

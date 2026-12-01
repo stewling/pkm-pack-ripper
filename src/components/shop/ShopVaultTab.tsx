@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Award, Coins, Eye, PackageOpen, Sparkles, Tag, Trash2 } from 'lucide-react'
+import { Award, Coins, Eye, Hammer, PackageOpen, Sparkles, Tag, Trash2 } from 'lucide-react'
 import { formatGbp } from '../../lib/currency'
 import {
   getItemCurrentValueGbp,
@@ -15,6 +15,7 @@ interface ShopVaultTabProps {
   shopState: ShopSaveState
   onRipSealedPack: (item: ShopInventoryItem) => void
   onSendToGrading: (itemId: string) => void
+  onCrackSlab: (item: ShopInventoryItem) => void
   onOpenListModal: (item: ShopInventoryItem) => void
   onQuickSell: (itemId: string) => void
   onBulkQuickSellJunk: () => void
@@ -28,6 +29,7 @@ export function ShopVaultTab({
   shopState,
   onRipSealedPack,
   onSendToGrading,
+  onCrackSlab,
   onOpenListModal,
   onQuickSell,
   onBulkQuickSellJunk,
@@ -229,6 +231,17 @@ export function ShopVaultTab({
                         title="Submit to Stewling Grading"
                       >
                         <Award size={13} /> Grade
+                      </button>
+                    )}
+
+                    {(item.itemType === 'graded_card' || item.itemType === 'graded_pack') && (
+                      <button
+                        type="button"
+                        className="btn-ghost shop-sm-btn"
+                        onClick={() => onCrackSlab(item)}
+                        title="Crack out of slab to regrade, sell ungraded, or rip pack"
+                      >
+                        <Hammer size={13} /> Crack
                       </button>
                     )}
 

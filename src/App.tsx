@@ -98,6 +98,7 @@ import {
   bulkQuickSellLowValue,
   buyCounterListing,
   buySealedPacks,
+  crackGradedSlab,
   createInitialShopState,
   depositRippedPackCards,
   generateDailyCounterListings,
@@ -939,6 +940,23 @@ export const App: React.FC = () => {
     [shopState],
   )
 
+  const handleShopCrackSlab = useCallback(
+    (itemId: string) => {
+      const res = crackGradedSlab(shopState, itemId)
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      showShopToast(
+        res.isPack
+          ? `Cracked ${res.crackedName} from slab — now a Sealed Pack in your Vault!`
+          : `Cracked ${res.crackedName} from slab — ready to regrade or sell ungraded!`,
+      )
+    },
+    [shopState, showShopToast],
+  )
+
   const handleShopQuickSell = useCallback(
     (itemId: string) => {
       setShopState((prev) => quickSellItem(prev, itemId))
@@ -1323,6 +1341,7 @@ export const App: React.FC = () => {
               onRipSealedPack={handleRipShopVaultPack}
               onSubmitGrading={handleShopSubmitGrading}
               onRevealOrder={handleShopRevealOrder}
+              onCrackSlab={handleShopCrackSlab}
               onQuickSell={handleShopQuickSell}
               onBulkQuickSellJunk={handleShopBulkQuickSell}
               onListItem={handleShopListItem}

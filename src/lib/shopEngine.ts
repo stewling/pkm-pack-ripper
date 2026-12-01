@@ -965,6 +965,55 @@ export function revealCompletedAceOrder(
   }
 }
 
+export function crackGradedSlab(
+  state: ShopSaveState,
+  inventoryItemId: string,
+): { nextState: ShopSaveState; crackedName: string; isPack: boolean; error?: string } {
+  const item = state.inventory.find(
+    (i) =>
+      i.id === inventoryItemId &&
+      i.status === 'inventory' &&
+      (i.itemType === 'graded_card' || i.itemType === 'graded_pack'),
+  )
+  if (!item) {
+    return {
+      nextState: state,
+      crackedName: '',
+      isPack: false,
+      error: 'Only graded cards or packs stored in your Vault can be cracked.',
+    }
+  }
+
+  const isPack = item.itemType === 'graded_pack'
+  const oldScore = item.grade?.score
+  const displayName = getItemDisplayName(item)
+
+  const nextInventory = state.inventory.map((i) => {
+    if (i.id !== item.id) return i
+    return {
+      ...i,
+      itemType: isPack ? ('sealed_pack' as const) : ('raw_card' as const),
+      grade: undefined,
+    }
+  })
+
+  return {
+    crackedName: displayName,
+    isPack,
+    nextState: {
+      ...state,
+      inventory: nextInventory,
+      transactions: appendTx(state.transactions, {
+        day: state.day,
+        type: 'grading_fee',
+        description: `Cracked Stewling ${oldScore ?? ''} slab — ${displayName} (now ${isPack ? 'sealed pack' : `raw ${item.condition}`})`,
+        amountGbp: 0,
+      }),
+      lastUpdatedAt: Date.now(),
+    },
+  }
+}
+
 export function quickSellItem(state: ShopSaveState, inventoryItemId: string): ShopSaveState {
   const item = state.inventory.find(
     (i) => i.id === inventoryItemId && (i.status === 'inventory' || i.status === 'listed'),
