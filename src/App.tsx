@@ -3,8 +3,11 @@ import confetti from 'canvas-confetti'
 import {
   ArrowDown,
   ArrowUp,
+  ArrowUpCircle,
   BookOpen,
+  Briefcase,
   CalendarClock,
+  Coins,
   Crosshair,
   LayoutGrid,
   Package,
@@ -12,6 +15,8 @@ import {
   RefreshCw,
   Sparkles,
   Store,
+  Sun,
+  TrendingUp,
   User,
   Volume2,
   VolumeX,
@@ -98,11 +103,13 @@ import {
   bulkQuickSellLowValue,
   buyCounterListing,
   buySealedPacks,
+  canWorkTradeShowShift,
   crackGradedSlab,
   createInitialShopState,
   depositRippedPackCards,
   generateDailyCounterListings,
   getShopNetWorthGbp,
+  getShopRank,
   listItemInDisplayCase,
   purchaseShopUpgrade,
   quickSellItem,
@@ -259,6 +266,7 @@ export const App: React.FC = () => {
   const [shopToast, setShopToast] = useState<string | null>(null)
   const [morningReport, setMorningReport] = useState<MorningReport | null>(null)
   const [revealedSlabItem, setRevealedSlabItem] = useState<ShopInventoryItem | null>(null)
+  const [shopUpgradesOpen, setShopUpgradesOpen] = useState(false)
   const [activeShopRipPackId, setActiveShopRipPackId] = useState<string | null>(null)
   const toastTimerRef = useRef<number | null>(null)
 
@@ -1051,6 +1059,9 @@ export const App: React.FC = () => {
     sessionStats.todayCostGbp > 0
       ? Math.round((sessionNetGbp / sessionStats.todayCostGbp) * 100)
       : 0
+  const shopNetWorthGbp = useMemo(() => getShopNetWorthGbp(shopState), [shopState])
+  const shopRank = useMemo(() => getShopRank(shopState.shopXp), [shopState.shopXp])
+  const showShopShiftBailout = useMemo(() => canWorkTradeShowShift(shopState), [shopState])
 
   return (
     <div className="app-shell">
@@ -1146,6 +1157,62 @@ export const App: React.FC = () => {
           )}
         </div>
       </header>
+
+      {appMode === 'shop-sim' && (
+        <div className="top-shop-banner" role="region" aria-label="Card Shop Status Bar">
+          <div className="top-shop-banner-inner">
+            <div className="top-shop-metrics tabular-nums">
+              <span className="nav-wallet-chip is-cash" title="Available Cash Balance">
+                <Coins size={14} />
+                <em>Cash</em>
+                <strong>{formatGbp(shopState.cashGbp)}</strong>
+              </span>
+              <span className="nav-wallet-chip is-net" title="Estimated Total Net Worth">
+                <TrendingUp size={14} />
+                <em>Net</em>
+                <strong>{formatGbp(shopNetWorthGbp)}</strong>
+              </span>
+              <span className="nav-wallet-chip is-day" title={`Day ${shopState.day} · Lv.${shopRank.level} ${shopRank.title}`}>
+                <Store size={14} />
+                <strong>Day {shopState.day}</strong>
+                <em className="top-shop-rank-lbl">
+                  · Lv.{shopRank.level} {shopRank.title}
+                </em>
+              </span>
+            </div>
+
+            <div className="top-shop-actions">
+              {showShopShiftBailout && (
+                <button
+                  type="button"
+                  className="btn-ghost top-shop-btn"
+                  onClick={handleShopWorkShift}
+                  title="Low on funds? Work a Weekend Trade Show table shift to earn £25.00 (+1 Day)"
+                >
+                  <Briefcase size={14} />
+                  <span>Shift +£25</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn-ghost top-shop-btn shop-upgrade-trigger"
+                onClick={() => setShopUpgradesOpen(true)}
+              >
+                <ArrowUpCircle size={14} />
+                <span>Upgrades</span>
+              </button>
+              <button
+                type="button"
+                className="btn-primary top-shop-btn shop-end-day-btn"
+                onClick={handleShopEndDay}
+              >
+                <Sun size={14} />
+                <span>End Day {shopState.day} →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div
         ref={scrollContainerRef}
@@ -1334,6 +1401,8 @@ export const App: React.FC = () => {
               toastMessage={shopToast}
               morningReport={morningReport}
               revealedSlabItem={revealedSlabItem}
+              upgradesOpen={shopUpgradesOpen}
+              onCloseUpgrades={() => setShopUpgradesOpen(false)}
               onChangeTab={setShopTab}
               onEndDay={handleShopEndDay}
               onWorkShift={handleShopWorkShift}

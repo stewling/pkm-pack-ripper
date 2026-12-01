@@ -1,28 +1,15 @@
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import {
-  ArrowUpCircle,
-  Award,
-  Briefcase,
-  Coins,
-  Package,
-  ShoppingBag,
-  Store,
-  Sun,
-  TrendingUp,
-} from 'lucide-react'
+import { Award, Package, ShoppingBag, Store } from 'lucide-react'
 import type { BoosterSetOption } from '../../lib/seriesCatalog'
 import { formatGbp } from '../../lib/currency'
 import {
   ACE_TIERS,
-  canWorkTradeShowShift,
   getAceSubmissionFeeGbp,
   getItemCurrentValueGbp,
   getItemDisplayName,
   getQuickSellValueGbp,
   getSealedPackUnitPriceGbp,
-  getShopNetWorthGbp,
-  getShopRank,
   roundGbp,
   SHOP_UPGRADE_CONFIGS,
 } from '../../lib/shopEngine'
@@ -55,6 +42,8 @@ interface ShopShellProps {
   toastMessage: string | null
   morningReport: MorningReport | null
   revealedSlabItem: ShopInventoryItem | null
+  upgradesOpen: boolean
+  onCloseUpgrades: () => void
   onChangeTab: (tab: ShopTab) => void
   onEndDay: () => void
   onWorkShift: () => void
@@ -91,9 +80,11 @@ export function ShopShell({
   toastMessage,
   morningReport,
   revealedSlabItem,
+  upgradesOpen,
+  onCloseUpgrades,
   onChangeTab,
-  onEndDay,
-  onWorkShift,
+  onEndDay: _onEndDay,
+  onWorkShift: _onWorkShift,
   onBuySealed,
   onBuyCounter,
   onHaggleCounter,
@@ -112,13 +103,12 @@ export function ShopShell({
   onCloseMorningReport,
   onCloseGradeReveal,
 }: ShopShellProps) {
-  const [upgradesOpen, setUpgradesOpen] = useState(false)
+  void _onEndDay
+  void _onWorkShift
   const [listingItem, setListingItem] = useState<ShopInventoryItem | null>(null)
   const [preselectedGradeId, setPreselectedGradeId] = useState<string | null>(null)
   const [pendingConfirm, setPendingConfirm] = useState<PendingShopConfirm | null>(null)
 
-  const netWorthGbp = useMemo(() => getShopNetWorthGbp(shopState), [shopState])
-  const rank = useMemo(() => getShopRank(shopState.shopXp), [shopState.shopXp])
   const vaultCount = useMemo(
     () => shopState.inventory.filter((i) => i.status === 'inventory').length,
     [shopState.inventory],
@@ -139,7 +129,6 @@ export function ShopShell({
     () => shopState.inventory.filter((i) => i.status === 'listed').length,
     [shopState.inventory],
   )
-  const showShiftBailout = useMemo(() => canWorkTradeShowShift(shopState), [shopState])
 
   const handleOpenGradeForItem = (itemId: string) => {
     setPreselectedGradeId(itemId)
@@ -436,58 +425,6 @@ export function ShopShell({
 
   return (
     <div className="shop-shell">
-      {/* Persistent Card Shop HUD */}
-      <section className="shop-hud-bar" aria-label="Card Shop Status">
-        <div className="shop-hud-stats tabular-nums">
-          <div className="shop-hud-stat is-cash">
-            <Coins size={16} />
-            <div>
-              <span>Cash Balance</span>
-              <strong>{formatGbp(shopState.cashGbp)}</strong>
-            </div>
-          </div>
-          <div className="shop-hud-stat">
-            <TrendingUp size={16} />
-            <div>
-              <span>Est. Net Worth</span>
-              <strong>{formatGbp(netWorthGbp)}</strong>
-            </div>
-          </div>
-          <div className="shop-hud-stat">
-            <Store size={16} />
-            <div>
-              <span>Day {shopState.day}</span>
-              <strong>
-                Lv.{rank.level} {rank.title}
-              </strong>
-            </div>
-          </div>
-        </div>
-
-        <div className="shop-hud-actions">
-          {showShiftBailout && (
-            <button
-              type="button"
-              className="btn-ghost shop-shift-btn"
-              onClick={onWorkShift}
-              title="Low on funds? Work a Weekend Trade Show table shift to earn £25.00 (+1 Day)"
-            >
-              <Briefcase size={15} /> Trade Show Shift (+£25)
-            </button>
-          )}
-          <button
-            type="button"
-            className="btn-ghost shop-upgrade-trigger"
-            onClick={() => setUpgradesOpen(true)}
-          >
-            <ArrowUpCircle size={15} /> Upgrades
-          </button>
-          <button type="button" className="btn-primary shop-end-day-btn" onClick={onEndDay}>
-            <Sun size={15} /> End Day {shopState.day} →
-          </button>
-        </div>
-      </section>
-
       {toastMessage && <div className="shop-toast-bar">{toastMessage}</div>}
 
       {/* Main 4-Tab Shop Navigation */}
@@ -596,7 +533,7 @@ export function ShopShell({
                 shopState={shopState}
                 onBuyUpgrade={requestBuyUpgrade}
                 onResetShop={onResetShop}
-                onClose={() => setUpgradesOpen(false)}
+                onClose={onCloseUpgrades}
               />
             )}
 

@@ -8390,11 +8390,12 @@ body,
 }
 
 .shop-vault-pack-thumb img {
-  width: 132px;
-  height: 206px;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  width: auto;
+  max-width: 148px;
+  height: 214px;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.36));
 }
 
 .shop-counter-meta,
@@ -8742,34 +8743,35 @@ body,
 .ace-slab-pack-frame {
   position: relative;
   width: 100%;
-  padding: 8px;
+  padding: 8px 6px 7px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 6px;
 }
 
 .ace-slab-pack-img {
-  width: 112px;
-  height: 174px;
-  object-fit: cover;
-  border-radius: 7px;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 206px;
+  object-fit: contain;
+  border-radius: 6px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42));
 }
 
 .ace-slab-lg .ace-slab-pack-img {
-  width: 168px;
-  height: 262px;
+  height: 316px;
 }
 
 .ace-slab-pack-seal-pill {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.86);
   border: 1px solid rgba(250, 204, 21, 0.55);
   color: #fde68a;
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -9986,10 +9988,10 @@ body:has(.series-popover-panel) .scroll-nav-fab {
 
 .shop-alloc-pack-wrap img {
   width: 100%;
-  height: 108px;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
+  height: 112px;
+  object-fit: contain;
+  border-radius: 6px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.34));
 }
 
 .shop-alloc-title-col {
@@ -10218,4 +10220,196 @@ body:has(.series-popover-panel) .scroll-nav-fab {
 
 :root[data-theme='light'] .clear-toploader-slot {
   background: rgba(15, 23, 42, 0.16);
+}
+
+
+/* ============================================================================
+ * PINNED TOP-NAV CASH BALANCE & NET WORTH WALLET (CARD SHOP MODE)
+ * ============================================================================ */
+.nav-shop-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-wallet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.nav-wallet-chip em {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.nav-wallet-chip strong {
+  font-weight: 800;
+}
+
+.nav-wallet-chip.is-cash {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.nav-wallet-chip.is-cash svg,
+.nav-wallet-chip.is-cash strong {
+  color: #34d399;
+}
+
+.nav-wallet-chip.is-net svg {
+  color: #93c5fd;
+}
+
+:root[data-theme='light'] .nav-wallet-chip {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme='light'] .nav-wallet-chip.is-cash {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(5, 150, 105, 0.4);
+}
+
+:root[data-theme='light'] .nav-wallet-chip.is-cash svg,
+:root[data-theme='light'] .nav-wallet-chip.is-cash strong {
+  color: #047857;
+}
+
+:root[data-theme='light'] .nav-wallet-chip.is-net svg {
+  color: #1d4ed8;
+}
+
+@media (max-width: 720px) {
+  .nav-shop-wallet {
+    order: 4;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-wallet-chip {
+    justify-content: center;
+    padding: 5px 8px;
+    font-size: 0.76rem;
+  }
+}
+
+
+/* ============================================================================
+ * PINNED CARD SHOP TOP BANNER (CASH, NET WORTH, DAY, UPGRADES, END DAY)
+ * ============================================================================ */
+.top-shop-banner {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 45;
+  padding: 7px 22px;
+  background: color-mix(in srgb, var(--nav-bg, rgba(7, 11, 24, 0.85)) 92%, rgba(15, 23, 42, 0.96));
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.top-shop-banner-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.top-shop-metrics {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nav-wallet-chip.is-day svg {
+  color: #fbbf24;
+}
+
+.top-shop-rank-lbl {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 0.72rem !important;
+}
+
+.top-shop-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.top-shop-btn {
+  padding: 6px 12px !important;
+  font-size: 0.78rem !important;
+  border-radius: 999px !important;
+  gap: 6px !important;
+  white-space: nowrap;
+}
+
+:root[data-theme='light'] .top-shop-banner {
+  background: rgba(248, 250, 252, 0.94);
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme='light'] .nav-wallet-chip.is-day svg {
+  color: #b45309;
+}
+
+@media (max-width: 720px) {
+  .top-shop-banner {
+    padding: 7px 12px;
+  }
+
+  .top-shop-banner-inner {
+    gap: 7px;
+  }
+
+  .top-shop-metrics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .top-shop-metrics .nav-wallet-chip {
+    justify-content: center;
+    padding: 4px 6px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .top-shop-rank-lbl {
+    display: none;
+  }
+
+  .top-shop-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .top-shop-btn {
+    justify-content: center;
+    padding: 6px 10px !important;
+    font-size: 0.74rem !important;
+  }
 }
