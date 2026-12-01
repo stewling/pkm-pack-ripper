@@ -9895,3 +9895,218 @@ body:has(.series-popover-panel) .scroll-nav-fab {
     padding: 14px 16px 18px;
   }
 }
+
+
+/* ============================================================================
+ * DAILY SEALED DISTRIBUTOR ALLOCATION GRID (~10 SETS, RANDOM LIMITED FORMATS)
+ * ============================================================================ */
+.shop-alloc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+}
+
+.shop-alloc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+
+.shop-alloc-card.has-deal {
+  border-color: rgba(251, 191, 36, 0.42);
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), var(--bg-panel) 55%);
+}
+
+.shop-alloc-card.is-soldout {
+  opacity: 0.62;
+}
+
+.shop-alloc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.alloc-wave-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.alloc-wave-pill.tag-new {
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.42);
+  color: #93c5fd;
+}
+
+.alloc-wave-pill.tag-print {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #6ee7b7;
+}
+
+.alloc-wave-pill.tag-reprint {
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  color: #e9d5ff;
+}
+
+.alloc-wave-pill.tag-vintage {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+}
+
+.alloc-deal-pill {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.shop-alloc-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.shop-alloc-pack-wrap {
+  width: 68px;
+  flex-shrink: 0;
+}
+
+.shop-alloc-pack-wrap img {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
+}
+
+.shop-alloc-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.shop-alloc-logo {
+  max-height: 28px;
+  max-width: 150px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.shop-alloc-title-col strong {
+  font-size: 0.94rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-alloc-unit {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.shop-alloc-unit .deal-was {
+  font-style: normal;
+  margin-left: 5px;
+}
+
+.shop-alloc-formats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.alloc-format-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.alloc-format-row.is-etb {
+  border-color: rgba(96, 165, 250, 0.28);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.alloc-format-row.is-box {
+  border-color: rgba(250, 204, 21, 0.38);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.alloc-format-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alloc-format-info strong {
+  font-size: 0.8rem;
+}
+
+.alloc-format-info span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.alloc-format-row.is-box .alloc-format-info span {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.alloc-format-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-theme='light'] .alloc-wave-pill.tag-new {
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .alloc-wave-pill.tag-print {
+  color: #047857;
+}
+
+:root[data-theme='light'] .alloc-wave-pill.tag-reprint {
+  color: #7e22ce;
+}
+
+:root[data-theme='light'] .alloc-wave-pill.tag-vintage,
+:root[data-theme='light'] .alloc-format-row.is-box .alloc-format-info span {
+  color: #b45309;
+}
+
+:root[data-theme='light'] .shop-alloc-unit {
+  color: #047857;
+}
+
+:root[data-theme='light'] .alloc-format-row {
+  background: rgba(15, 23, 42, 0.035);
+}
+
+@media (max-width: 720px) {
+  .shop-alloc-grid {
+    grid-template-columns: 1fr;
+  }
+}

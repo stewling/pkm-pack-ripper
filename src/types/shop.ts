@@ -79,6 +79,26 @@ export interface DailyMarketMover {
   headline: string
 }
 
+export type DistributorAllocationTag =
+  | 'In Print'
+  | 'New Wave'
+  | 'Reprint Wave'
+  | 'Warehouse Find'
+  | 'Vintage Allocation'
+
+export interface DailyDistributorStockItem {
+  setId: string
+  setName: string
+  allocationTag: DistributorAllocationTag
+  discountPct: number // 0 or e.g. 0.14
+  /** Available loose single packs (0 = not allocated in single-pack format today) */
+  singlePacksLeft: number
+  /** Available ETBs (9 packs each; 0 = not available today) */
+  etbsLeft: number
+  /** Available Booster Boxes (36 packs each; 0 = not available today) */
+  boxesLeft: number
+}
+
 export interface DailyDistributorDeal {
   setId: string
   setName: string
@@ -178,6 +198,8 @@ export interface ShopSaveState {
   /** Daily rotating state */
   dailyMovers: DailyMarketMover[]
   dailyDeals: DailyDistributorDeal[]
+  /** ~10 sets allocated by the UK Sealed Distributor for the current day */
+  dailyDistributorStock?: DailyDistributorStockItem[]
   dailyCounter: DailyCounterListing[]
   dailyCounterGeneratedForDay: number
   lastUpdatedAt: number

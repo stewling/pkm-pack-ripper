@@ -12,7 +12,9 @@ import type {
   CardCondition,
   DailyCounterListing,
   DailyDistributorDeal,
+  DailyDistributorStockItem,
   DailyMarketMover,
+  DistributorAllocationTag,
   MorningReport,
   ShopBuyerOffer,
   ShopInventoryItem,
@@ -294,8 +296,9 @@ export function getSealedPackUnitPriceGbp(
   const pricing = getPackPricingGbp(setOption.id, setOption.seriesId)
   const moverMult = getSetMarketMultiplier(state, setOption.id)
   const baseTodayGbp = roundGbp(Math.max(0.4, pricing.todayPriceGbp * moverMult))
-  const deal = state.dailyDeals.find((d) => d.setId === setOption.id && d.stockLeft > 0)
-  const dealDiscountPct = deal ? deal.discountPct : 0
+  const stockEntry = state.dailyDistributorStock?.find((d) => d.setId === setOption.id)
+  const legacyDeal = state.dailyDeals.find((d) => d.setId === setOption.id && d.stockLeft > 0)
+  const dealDiscountPct = stockEntry ? stockEntry.discountPct : legacyDeal ? legacyDeal.discountPct : 0
   const wholesalePct = getWholesaleDiscountPct(state.upgrades)
   const effectiveDiscount = Math.min(0.32, dealDiscountPct + wholesalePct)
   const unitPriceGbp = roundGbp(Math.max(0.35, baseTodayGbp * (1 - effectiveDiscount)))
@@ -395,12 +398,126 @@ export function getOfficialShopSets(allSets: BoosterSetOption[]): BoosterSetOpti
   return allSets.filter((s) => s.id !== 'stewling' && s.id !== 'stewling-god')
 }
 
+export function generateDailyDistributorStock(
+  allSets: BoosterSetOption[],
+): DailyDistributorStockItem[] {
+  const official = getOfficialShopSets(allSets)
+  if (official.length === 0) return []
+
+  // Mostly latest sets (Mega Evolution + Scarlet & Violet) + random older reprints / restocks (~10 sets total)
+  const newestMega = official.filter((s) => s.seriesId === 'me')
+  const latestSv = official.filter((s) => s.seriesId === 'sv')
+  const reprintSwshSm = official.filter((s) => s.seriesId === 'swsh' || s.seriesId === 'sm')
+  const olderClassicVintage = official.filter(
+    (s) => s.seriesId !== 'me' && s.seriesId !== 'sv' && s.seriesId !== 'swsh' && s.seriesId !== 'sm',
+  )
+
+  const picked: Array<{ set: BoosterSetOption; tag: DistributorAllocationTag; isModern: boolean }> = []
+  const usedIds = new Set<string>()
+  const addFrom = (pool: BoosterSetOption[], count: number, tag: DistributorAllocationTag, isModern: boolean) => {
+    const avail = pool.filter((s) => !usedIds.has(s.id))
+    for (const s of pickRandomDistinct(avail, count)) {
+      usedIds.add(s.id)
+      picked.push({ set: s, tag, isModern })
+    }
+  }
+
+  // Target 10 sets total: 3 Mega Evolution (New Wave) + 4 Scarlet & Violet (In Print) + 2 SwSh/SM (Reprint Wave) + 1 Older/Vintage/Promo (Warehouse Find / Vintage Allocation)
+  addFrom(newestMega, 3, 'New Wave', true)
+  addFrom(latestSv, 4, 'In Print', true)
+  addFrom(reprintSwshSm, 2, 'Reprint Wave', false)
+  const olderPick = pickRandomDistinct(
+    olderClassicVintage.filter((s) => !usedIds.has(s.id)),
+    1,
+  )
+  for (const s of olderPick) {
+    usedIds.add(s.id)
+    const tag: DistributorAllocationTag =
+      s.era === 'vintage' ? 'Vintage Allocation' : 'Warehouse Find'
+    picked.push({ set: s, tag, isModern: false })
+  }
+
+  // Fallback fill if catalog is smaller
+  if (picked.length < 10) {
+    addFrom(official, 10 - picked.length, 'Warehouse Find', false)
+  }
+
+  // Decide which sets get Booster Boxes (scarce: only 2 sets, favouring modern in-print)
+  const modernIndices = picked.map((p, idx) => (p.isModern ? idx : -1)).filter((i) => i >= 0)
+  const allIndices = picked.map((_, idx) => idx)
+  const boxEligible = modernIndices.length >= 2 ? [...modernIndices, ...allIndices.filter((i) => !modernIndices.includes(i)).slice(0, 1)] : allIndices
+  const boxIndexSet = new Set(pickRandomDistinct(boxEligible, Math.min(2, boxEligible.length)))
+
+  // Decide which sets get ETBs (moderate: 4-5 sets, mostly modern & SwSh/SM reprints)
+  const etbEligible = picked
+    .map((p, idx) => (p.isModern || p.tag === 'Reprint Wave' ? idx : -1))
+    .filter((i) => i >= 0)
+  const etbCount = Math.min(etbEligible.length, 4 + (Math.random() < 0.5 ? 1 : 0))
+  const etbIndexSet = new Set(pickRandomDistinct(etbEligible, etbCount))
+
+  // Decide which 3 sets get a wholesale deal discount (-10% to -20%)
+  const dealIndexSet = new Set(pickRandomDistinct(allIndices, Math.min(3, picked.length)))
+
+  const stock: DailyDistributorStockItem[] = picked.map((entry, idx) => {
+    const hasBox = boxIndexSet.has(idx)
+    const hasEtb = etbIndexSet.has(idx)
+    // Most sets (~85-90%) carry loose single packs; if a set has neither ETB nor Box, it MUST have single packs
+    const hasSingles = (!hasBox && !hasEtb) || Math.random() < 0.88
+
+    const singlePacksLeft = hasSingles
+      ? entry.isModern
+        ? 5 + Math.floor(Math.random() * 8) // 5–12 packs
+        : 3 + Math.floor(Math.random() * 5) // 3–7 packs for older reprints
+      : 0
+
+    const etbsLeft = hasEtb
+      ? entry.isModern
+        ? 1 + Math.floor(Math.random() * 3) // 1–3 ETBs
+        : 1 + Math.floor(Math.random() * 2) // 1–2 ETBs
+      : 0
+
+    const boxesLeft = hasBox
+      ? 1 + (Math.random() < 0.35 ? 1 : 0) // 1–2 Booster Boxes max
+      : 0
+
+    const discountPct = dealIndexSet.has(idx)
+      ? Math.round((0.1 + Math.random() * 0.1) * 100) / 100
+      : 0
+
+    return {
+      setId: entry.set.id,
+      setName: entry.set.name,
+      allocationTag: entry.tag,
+      discountPct,
+      singlePacksLeft,
+      etbsLeft,
+      boxesLeft,
+    }
+  })
+
+  // Sort: Deals first, then New Wave -> In Print -> Reprint Wave -> Warehouse/Vintage
+  const tagOrder: Record<DistributorAllocationTag, number> = {
+    'New Wave': 0,
+    'In Print': 1,
+    'Reprint Wave': 2,
+    'Warehouse Find': 3,
+    'Vintage Allocation': 4,
+  }
+  return stock.sort((a, b) => {
+    if ((b.discountPct > 0 ? 1 : 0) !== (a.discountPct > 0 ? 1 : 0)) {
+      return (b.discountPct > 0 ? 1 : 0) - (a.discountPct > 0 ? 1 : 0)
+    }
+    return tagOrder[a.allocationTag] - tagOrder[b.allocationTag]
+  })
+}
+
 export function generateDailyMoversAndDeals(allSets: BoosterSetOption[]): {
   dailyMovers: DailyMarketMover[]
   dailyDeals: DailyDistributorDeal[]
+  dailyDistributorStock: DailyDistributorStockItem[]
 } {
   const official = getOfficialShopSets(allSets)
-  if (official.length === 0) return { dailyMovers: [], dailyDeals: [] }
+  if (official.length === 0) return { dailyMovers: [], dailyDeals: [], dailyDistributorStock: [] }
 
   const moverSets = pickRandomDistinct(official, 3)
   const dailyMovers: DailyMarketMover[] = moverSets.map((s, idx) => {
@@ -419,18 +536,17 @@ export function generateDailyMoversAndDeals(allSets: BoosterSetOption[]): {
     }
   })
 
-  // Prefer affordable-to-mid sets for daily distributor deals so Day 1 players can buy them!
-  const affordable = official.filter((s) => getPackPricingGbp(s.id, s.seriesId).todayPriceGbp <= 28)
-  const dealPool = affordable.length >= 6 ? affordable : official
-  const dealSets = pickRandomDistinct(dealPool, 3)
-  const dailyDeals: DailyDistributorDeal[] = dealSets.map((s) => ({
-    setId: s.id,
-    setName: s.name,
-    discountPct: Math.round((0.12 + Math.random() * 0.09) * 100) / 100,
-    stockLeft: 6 + Math.floor(Math.random() * 7),
-  }))
+  const dailyDistributorStock = generateDailyDistributorStock(allSets)
+  const dailyDeals: DailyDistributorDeal[] = dailyDistributorStock
+    .filter((s) => s.discountPct > 0)
+    .map((s) => ({
+      setId: s.setId,
+      setName: s.setName,
+      discountPct: s.discountPct,
+      stockLeft: s.singlePacksLeft + s.etbsLeft * 9 + s.boxesLeft * 36,
+    }))
 
-  return { dailyMovers, dailyDeals }
+  return { dailyMovers, dailyDeals, dailyDistributorStock }
 }
 
 export async function generateDailyCounterListings(
@@ -596,7 +712,7 @@ export async function generateDailyCounterListings(
 }
 
 export function createInitialShopState(allSets: BoosterSetOption[]): ShopSaveState {
-  const { dailyMovers, dailyDeals } = generateDailyMoversAndDeals(allSets)
+  const { dailyMovers, dailyDeals, dailyDistributorStock } = generateDailyMoversAndDeals(allSets)
   return {
     version: 1,
     cashGbp: STARTING_CASH_GBP,
@@ -629,6 +745,7 @@ export function createInitialShopState(allSets: BoosterSetOption[]): ShopSaveSta
     ],
     dailyMovers,
     dailyDeals,
+    dailyDistributorStock,
     dailyCounter: [],
     dailyCounterGeneratedForDay: 0,
     lastUpdatedAt: Date.now(),
@@ -654,6 +771,28 @@ export function buySealedPacks(
   if (setOption.id === 'stewling' || setOption.id === 'stewling-god') {
     return { nextState: state, createdIds: [], error: 'Stewling Packs are Free Rip only.' }
   }
+
+  // Enforce daily distributor format stock limits
+  const stockEntry = state.dailyDistributorStock?.find((s) => s.setId === setOption.id)
+  if (state.dailyDistributorStock && state.dailyDistributorStock.length > 0) {
+    if (!stockEntry) {
+      return {
+        nextState: state,
+        createdIds: [],
+        error: `${setOption.name} is not in today's distributor allocation.`,
+      }
+    }
+    if (qty === 1 && stockEntry.singlePacksLeft < 1) {
+      return { nextState: state, createdIds: [], error: 'Single packs sold out for today.' }
+    }
+    if (qty === 9 && stockEntry.etbsLeft < 1) {
+      return { nextState: state, createdIds: [], error: 'ETBs sold out for today.' }
+    }
+    if (qty === 36 && stockEntry.boxesLeft < 1) {
+      return { nextState: state, createdIds: [], error: 'Booster Boxes sold out for today.' }
+    }
+  }
+
   const { unitPriceGbp, baseTodayGbp } = getSealedPackUnitPriceGbp(setOption, state)
   // Small bulk bundle savings for ETB (3%) and Booster Box (6%)
   const bundleMult = qty === 36 ? 0.94 : qty === 9 ? 0.97 : 1
@@ -688,6 +827,16 @@ export function buySealedPacks(
     })
   }
 
+  const nextDistributorStock = state.dailyDistributorStock?.map((s) => {
+    if (s.setId !== setOption.id) return s
+    return {
+      ...s,
+      singlePacksLeft: qty === 1 ? Math.max(0, s.singlePacksLeft - 1) : s.singlePacksLeft,
+      etbsLeft: qty === 9 ? Math.max(0, s.etbsLeft - 1) : s.etbsLeft,
+      boxesLeft: qty === 36 ? Math.max(0, s.boxesLeft - 1) : s.boxesLeft,
+    }
+  })
+
   const nextDeals = state.dailyDeals.map((d) =>
     d.setId === setOption.id ? { ...d, stockLeft: Math.max(0, d.stockLeft - qty) } : d,
   )
@@ -702,6 +851,7 @@ export function buySealedPacks(
       shopXp: state.shopXp + (qty === 36 ? 25 : qty === 9 ? 10 : 3),
       inventory: [...newItems, ...state.inventory],
       dailyDeals: nextDeals,
+      dailyDistributorStock: nextDistributorStock,
       transactions: appendTx(state.transactions, {
         day: state.day,
         type: 'buy_pack',
@@ -1354,7 +1504,7 @@ export function advanceShopDay(
     return order
   })
 
-  const { dailyMovers, dailyDeals } = generateDailyMoversAndDeals(allSets)
+  const { dailyMovers, dailyDeals, dailyDistributorStock } = generateDailyMoversAndDeals(allSets)
   const totalOvernightRevenueGbp = roundGbp(
     outrightSales.reduce((sum, s) => sum + s.soldPriceGbp, 0),
   )
@@ -1377,6 +1527,7 @@ export function advanceShopDay(
     transactions: txs,
     dailyMovers,
     dailyDeals,
+    dailyDistributorStock,
     dailyCounter: [],
     dailyCounterGeneratedForDay: 0,
     lastUpdatedAt: Date.now(),

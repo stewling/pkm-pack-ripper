@@ -4,10 +4,8 @@ import {
   Handshake,
   Package,
   RefreshCw,
-  Search,
   ShoppingBag,
   Sparkles,
-  Tag,
   TrendingDown,
   TrendingUp,
 } from 'lucide-react'
@@ -29,8 +27,9 @@ interface ShopMarketTabProps {
   onBuySealed: (setOption: BoosterSetOption, qty: 1 | 9 | 36, ripImmediately?: boolean) => void
   onBuyCounter: (listingId: string) => void
   onHaggleCounter: (listingId: string) => void
-  onRefreshCounter?: () => void
 }
+
+type FormatFilter = 'all' | 'singles' | 'etbs' | 'boxes'
 
 export function ShopMarketTab({
   shopState,
@@ -41,28 +40,48 @@ export function ShopMarketTab({
   onHaggleCounter,
 }: ShopMarketTabProps) {
   const [subView, setSubView] = useState<'sealed' | 'counter'>('sealed')
-  const [buyQty, setBuyQty] = useState<1 | 9 | 36>(1)
-  const [search, setSearch] = useState('')
-  const [maxPriceOnly, setMaxPriceOnly] = useState(false)
+  const [formatFilter, setFormatFilter] = useState<FormatFilter>('all')
+  const [affordableOnly, setAffordableOnly] = useState(false)
 
   const officialSets = useMemo(() => getOfficialShopSets(allSets), [allSets])
   const setById = useMemo(() => new Map(officialSets.map((s) => [s.id, s])), [officialSets])
 
-  const filteredSets = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    const bundleMult = buyQty === 36 ? 0.94 : buyQty === 9 ? 0.97 : 1
-    return officialSets.filter((s) => {
-      if (q && !s.name.toLowerCase().includes(q) && !s.id.toLowerCase().includes(q)) return false
-      if (maxPriceOnly) {
-        const { unitPriceGbp } = getSealedPackUnitPriceGbp(s, shopState)
-        if (roundGbp(unitPriceGbp * buyQty * bundleMult) > shopState.cashGbp) return false
+  const stockItems = useMemo(() => shopState.dailyDistributorStock || [], [shopState.dailyDistributorStock])
+
+  const formatCounts = useMemo(() => {
+    let singles = 0
+    let etbs = 0
+    let boxes = 0
+    for (const s of stockItems) {
+      if (s.singlePacksLeft > 0) singles += 1
+      if (s.etbsLeft > 0) etbs += 1
+      if (s.boxesLeft > 0) boxes += 1
+    }
+    return { all: stockItems.length, singles, etbs, boxes }
+  }, [stockItems])
+
+  const visibleStock = useMemo(() => {
+    return stockItems.filter((item) => {
+      const setOpt = setById.get(item.setId)
+      if (!setOpt) return false
+
+      if (formatFilter === 'singles' && item.singlePacksLeft <= 0) return false
+      if (formatFilter === 'etbs' && item.etbsLeft <= 0) return false
+      if (formatFilter === 'boxes' && item.boxesLeft <= 0) return false
+
+      if (affordableOnly) {
+        const { unitPriceGbp } = getSealedPackUnitPriceGbp(setOpt, shopState)
+        const minAffordable =
+          (item.singlePacksLeft > 0 && unitPriceGbp <= shopState.cashGbp) ||
+          (item.etbsLeft > 0 && roundGbp(unitPriceGbp * 9 * 0.97) <= shopState.cashGbp) ||
+          (item.boxesLeft > 0 && roundGbp(unitPriceGbp * 36 * 0.94) <= shopState.cashGbp)
+        if (!minAffordable) return false
       }
       return true
     })
-  }, [officialSets, search, maxPriceOnly, buyQty, shopState])
+  }, [stockItems, setById, formatFilter, affordableOnly, shopState])
 
   const availableCounterCount = shopState.dailyCounter.filter((l) => !l.sold).length
-  const bundleMult = buyQty === 36 ? 0.94 : buyQty === 9 ? 0.97 : 1
 
   return (
     <div className="shop-tab-pane">
@@ -95,7 +114,7 @@ export function ShopMarketTab({
             className={subView === 'sealed' ? 'active' : ''}
             onClick={() => setSubView('sealed')}
           >
-            <Package size={14} /> Sealed Distributor ({officialSets.length} Sets)
+            <Package size={14} /> Sealed Distributor ({stockItems.length} Sets Today)
           </button>
           <button
             type="button"
@@ -109,158 +128,210 @@ export function ShopMarketTab({
         {subView === 'sealed' && (
           <div className="shop-market-tools">
             <div className="pack-qty-toggle">
-              {([1, 9, 36] as const).map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  className={buyQty === q ? 'active' : ''}
-                  onClick={() => setBuyQty(q)}
-                >
-                  {q === 1 ? '1 Pack' : q === 9 ? 'ETB (9)' : 'Box (36)'}
-                </button>
-              ))}
+              <button
+                type="button"
+                className={formatFilter === 'all' ? 'active' : ''}
+                onClick={() => setFormatFilter('all')}
+              >
+                All ({formatCounts.all})
+              </button>
+              <button
+                type="button"
+                className={formatFilter === 'singles' ? 'active' : ''}
+                onClick={() => setFormatFilter('singles')}
+              >
+                1 Pack ({formatCounts.singles})
+              </button>
+              <button
+                type="button"
+                className={formatFilter === 'etbs' ? 'active' : ''}
+                onClick={() => setFormatFilter('etbs')}
+              >
+                ETB ({formatCounts.etbs})
+              </button>
+              <button
+                type="button"
+                className={formatFilter === 'boxes' ? 'active' : ''}
+                onClick={() => setFormatFilter('boxes')}
+              >
+                Box ({formatCounts.boxes})
+              </button>
             </div>
             <label className="shop-affordable-check">
               <input
                 type="checkbox"
-                checked={maxPriceOnly}
-                onChange={(e) => setMaxPriceOnly(e.target.checked)}
+                checked={affordableOnly}
+                onChange={(e) => setAffordableOnly(e.target.checked)}
               />
               <span>Affordable only</span>
             </label>
-            <div className="set-search-box shop-search">
-              <Search size={14} />
-              <input
-                type="text"
-                placeholder="Search official sets..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
           </div>
         )}
       </div>
 
       {subView === 'sealed' ? (
-        <>
-          {/* Daily Distributor Deals */}
-          {shopState.dailyDeals.length > 0 && !search.trim() && (
-            <section className="shop-deals-section">
-              <div className="shop-section-heading">
-                <h3>
-                  <Tag size={15} /> Today&apos;s Distributor Deals
-                </h3>
-                <span>Discounted sealed stock refreshes on End Day</span>
-              </div>
-              <div className="shop-deals-grid">
-                {shopState.dailyDeals.map((deal) => {
-                  const setOpt = setById.get(deal.setId)
-                  if (!setOpt) return null
-                  const { unitPriceGbp, baseTodayGbp } = getSealedPackUnitPriceGbp(setOpt, shopState)
-                  const totalCost = roundGbp(unitPriceGbp * buyQty * bundleMult)
-                  const canAfford = shopState.cashGbp >= totalCost && deal.stockLeft > 0
-                  return (
-                    <div key={deal.setId} className="shop-deal-card">
-                      <div className="shop-deal-art">
+        <section className="shop-distributor-section">
+          <div className="shop-section-heading">
+            <h3>
+              <Package size={15} /> Day {shopState.day} UK Distributor Allocation ({stockItems.length}{' '}
+              Sets)
+            </h3>
+            <span>
+              Mostly latest in-print releases + random older reprints &amp; warehouse finds. Stock
+              &amp; formats rotate every End Day!
+            </span>
+          </div>
+
+          {visibleStock.length === 0 ? (
+            <div className="shop-empty-state">
+              <Package size={26} />
+              <h3>No Matching Distributor Stock</h3>
+              <p>Try switching the format filter or click End Day for a fresh distributor drop.</p>
+            </div>
+          ) : (
+            <div className="shop-alloc-grid">
+              {visibleStock.map((alloc) => {
+                const setOpt = setById.get(alloc.setId)
+                if (!setOpt) return null
+
+                const { unitPriceGbp, baseTodayGbp } = getSealedPackUnitPriceGbp(setOpt, shopState)
+                const singleCost = unitPriceGbp
+                const etbCost = roundGbp(unitPriceGbp * 9 * 0.97)
+                const boxCost = roundGbp(unitPriceGbp * 36 * 0.94)
+                const isSoldOut =
+                  alloc.singlePacksLeft <= 0 && alloc.etbsLeft <= 0 && alloc.boxesLeft <= 0
+
+                const tagClass =
+                  alloc.allocationTag === 'New Wave'
+                    ? 'tag-new'
+                    : alloc.allocationTag === 'In Print'
+                      ? 'tag-print'
+                      : alloc.allocationTag === 'Reprint Wave'
+                        ? 'tag-reprint'
+                        : 'tag-vintage'
+
+                return (
+                  <div
+                    key={alloc.setId}
+                    className={`shop-alloc-card ${alloc.discountPct > 0 ? 'has-deal' : ''} ${isSoldOut ? 'is-soldout' : ''}`}
+                  >
+                    <div className="shop-alloc-header">
+                      <span className={`alloc-wave-pill ${tagClass}`}>{alloc.allocationTag}</span>
+                      {alloc.discountPct > 0 && (
+                        <span className="alloc-deal-pill tabular-nums">
+                          -{Math.round(alloc.discountPct * 100)}% DEAL
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="shop-alloc-top">
+                      <div className="shop-alloc-pack-wrap">
                         <img src={setOpt.officialPackArtUrl} alt={setOpt.name} loading="lazy" />
-                        <span className="shop-deal-badge">
-                          -{Math.round(deal.discountPct * 100)}%
+                      </div>
+                      <div className="shop-alloc-title-col">
+                        {setOpt.logoUrl && (
+                          <img
+                            src={setOpt.logoUrl}
+                            alt={setOpt.name}
+                            className="shop-alloc-logo"
+                            loading="lazy"
+                          />
+                        )}
+                        <strong>{setOpt.name}</strong>
+                        <span className="shop-alloc-unit tabular-nums">
+                          {formatGbp(unitPriceGbp)}/pack
+                          {alloc.discountPct > 0 && (
+                            <em className="deal-was"> {formatGbp(baseTodayGbp)}</em>
+                          )}
                         </span>
                       </div>
-                      <div className="shop-deal-info">
-                        <strong>{setOpt.name}</strong>
-                        <div className="shop-deal-prices tabular-nums">
-                          <span className="deal-now">{formatGbp(totalCost)}</span>
-                          <span className="deal-was">{formatGbp(baseTodayGbp * buyQty)}</span>
-                        </div>
-                        <span className="shop-deal-stock">
-                          {deal.stockLeft > 0 ? `${deal.stockLeft} packs left at deal price` : 'Sold out'}
-                        </span>
-                        <div className="shop-deal-btns">
-                          <button
-                            type="button"
-                            className="btn-primary shop-sm-btn"
-                            disabled={!canAfford}
-                            onClick={() => onBuySealed(setOpt, buyQty, buyQty === 1)}
-                          >
-                            {buyQty === 1 ? 'Buy & Rip' : `Buy ${buyQty}`}
-                          </button>
-                          {buyQty === 1 && (
+                    </div>
+
+                    <div className="shop-alloc-formats">
+                      {/* Single Packs Row */}
+                      {alloc.singlePacksLeft > 0 && (
+                        <div className="alloc-format-row">
+                          <div className="alloc-format-info tabular-nums">
+                            <strong>1 Pack · {formatGbp(singleCost)}</strong>
+                            <span>{alloc.singlePacksLeft} left today</span>
+                          </div>
+                          <div className="alloc-format-btns">
+                            <button
+                              type="button"
+                              className="btn-primary shop-sm-btn"
+                              disabled={shopState.cashGbp < singleCost}
+                              onClick={() => onBuySealed(setOpt, 1, true)}
+                            >
+                              <ShoppingBag size={12} /> Buy &amp; Rip
+                            </button>
                             <button
                               type="button"
                               className="btn-ghost shop-sm-btn"
-                              disabled={!canAfford}
+                              disabled={shopState.cashGbp < singleCost}
                               onClick={() => onBuySealed(setOpt, 1, false)}
+                              title="Store sealed in your Vault to resell or send to Stewling Grading"
                             >
                               Keep Sealed
                             </button>
-                          )}
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          )}
+                      )}
 
-          {/* Full Official 150-Set Sealed Catalog (No Stewling Packs!) */}
-          <div className="shop-sealed-grid">
-            {filteredSets.map((setOpt) => {
-              const { unitPriceGbp, dealDiscountPct } = getSealedPackUnitPriceGbp(setOpt, shopState)
-              const totalCost = roundGbp(unitPriceGbp * buyQty * bundleMult)
-              const canAfford = shopState.cashGbp >= totalCost
-              return (
-                <div key={setOpt.id} className="shop-sealed-tile">
-                  <div className="shop-sealed-top">
-                    {setOpt.logoUrl ? (
-                      <img src={setOpt.logoUrl} alt={setOpt.name} className="shop-set-logo" loading="lazy" />
-                    ) : (
-                      <span className="shop-set-title-fallback">{setOpt.name}</span>
-                    )}
-                  </div>
-                  <div className="shop-sealed-pack-wrap">
-                    <img src={setOpt.officialPackArtUrl} alt={setOpt.name} loading="lazy" />
-                    {dealDiscountPct > 0 && (
-                      <span className="shop-deal-badge">-{Math.round(dealDiscountPct * 100)}%</span>
-                    )}
-                  </div>
-                  <div className="shop-sealed-meta">
-                    <strong title={setOpt.name}>{setOpt.name}</strong>
-                    <div className="shop-sealed-price-row tabular-nums">
-                      <span className="shop-price-main">{formatGbp(totalCost)}</span>
-                      <span className="shop-price-sub">
-                        {buyQty === 1 ? '1 pack' : buyQty === 9 ? 'ETB · -3%' : 'Box · -6%'}
-                      </span>
-                    </div>
-                    <div className="shop-tile-actions">
-                      <button
-                        type="button"
-                        className="btn-primary shop-sm-btn"
-                        disabled={!canAfford}
-                        onClick={() => onBuySealed(setOpt, buyQty, buyQty === 1)}
-                      >
-                        <ShoppingBag size={13} />
-                        {buyQty === 1 ? 'Buy & Rip' : `Buy ${buyQty}`}
-                      </button>
-                      {buyQty === 1 && (
-                        <button
-                          type="button"
-                          className="btn-ghost shop-sm-btn"
-                          disabled={!canAfford}
-                          onClick={() => onBuySealed(setOpt, 1, false)}
-                          title="Store sealed in your Vault to resell or send to Stewling Grading"
-                        >
-                          Vault
-                        </button>
+                      {/* ETB (9 Packs) Row */}
+                      {alloc.etbsLeft > 0 && (
+                        <div className="alloc-format-row is-etb">
+                          <div className="alloc-format-info tabular-nums">
+                            <strong>ETB (9) · {formatGbp(etbCost)}</strong>
+                            <span>
+                              {alloc.etbsLeft} {alloc.etbsLeft === 1 ? 'ETB' : 'ETBs'} left · -3%
+                            </span>
+                          </div>
+                          <div className="alloc-format-btns">
+                            <button
+                              type="button"
+                              className="btn-primary shop-sm-btn"
+                              disabled={shopState.cashGbp < etbCost}
+                              onClick={() => onBuySealed(setOpt, 9, false)}
+                            >
+                              Buy ETB
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Booster Box (36 Packs) Row */}
+                      {alloc.boxesLeft > 0 && (
+                        <div className="alloc-format-row is-box">
+                          <div className="alloc-format-info tabular-nums">
+                            <strong>Booster Box (36) · {formatGbp(boxCost)}</strong>
+                            <span>
+                              LIMITED: {alloc.boxesLeft}{' '}
+                              {alloc.boxesLeft === 1 ? 'Box' : 'Boxes'} left · -6%
+                            </span>
+                          </div>
+                          <div className="alloc-format-btns">
+                            <button
+                              type="button"
+                              className="btn-primary shop-sm-btn"
+                              disabled={shopState.cashGbp < boxCost}
+                              onClick={() => onBuySealed(setOpt, 36, false)}
+                            >
+                              Buy Box
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {isSoldOut && (
+                        <div className="shop-sold-banner">Allocation Sold Out — Restocks Tomorrow</div>
                       )}
                     </div>
                   </div>
-                </div>
-              )
-            })}
-          </div>
-        </>
+                )
+              })}
+            </div>
+          )}
+        </section>
       ) : (
         <div className="shop-counter-section">
           <div className="shop-section-heading">
@@ -289,9 +360,7 @@ export function ShopMarketTab({
                     className={`shop-counter-card ${listing.sold ? 'is-sold' : ''}`}
                   >
                     <div className="shop-counter-badges">
-                      <span
-                        className={`shop-tag-pill ${diffPct <= -5 ? 'is-deal' : ''}`}
-                      >
+                      <span className={`shop-tag-pill ${diffPct <= -5 ? 'is-deal' : ''}`}>
                         {listing.tag}
                       </span>
                       <span className="shop-cond-pill">
@@ -303,7 +372,9 @@ export function ShopMarketTab({
                       {listing.grade ? (
                         <AceSlabView
                           grade={listing.grade}
-                          itemType={listing.listingType === 'graded_pack' ? 'graded_pack' : 'graded_card'}
+                          itemType={
+                            listing.listingType === 'graded_pack' ? 'graded_pack' : 'graded_card'
+                          }
                           title={title}
                           setName={listing.setName}
                           card={listing.card}

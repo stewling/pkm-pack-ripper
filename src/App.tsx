@@ -273,16 +273,18 @@ export const App: React.FC = () => {
     saveLocalShopSave(shopState)
   }, [shopState])
 
-  // Populate initial daily deals & movers once the 150 official sets finish loading
+  // Populate initial daily distributor stock, deals & movers once official sets finish loading
   useEffect(() => {
     if (allSets.length === 0) return
     setShopState((prev) => {
-      if (prev.dailyDeals.length > 0 && prev.dailyMovers.length > 0) return prev
+      const hasStock = Array.isArray(prev.dailyDistributorStock) && prev.dailyDistributorStock.length > 0
+      if (hasStock && prev.dailyMovers.length > 0) return prev
       const seeded = createInitialShopState(allSets)
       return {
         ...prev,
-        dailyMovers: seeded.dailyMovers,
+        dailyMovers: prev.dailyMovers.length > 0 ? prev.dailyMovers : seeded.dailyMovers,
         dailyDeals: seeded.dailyDeals,
+        dailyDistributorStock: seeded.dailyDistributorStock,
       }
     })
   }, [allSets])
