@@ -422,13 +422,19 @@ export function generateDailyDistributorStock(
     }
   }
 
-  // Target 10 sets total: 3 Mega Evolution (New Wave) + 4 Scarlet & Violet (In Print) + 2 SwSh/SM (Reprint Wave) + 1 Older/Vintage/Promo (Warehouse Find / Vintage Allocation)
-  addFrom(newestMega, 3, 'New Wave', true)
-  addFrom(latestSv, 4, 'In Print', true)
-  addFrom(reprintSwshSm, 2, 'Reprint Wave', false)
+  // Roll random daily allocation size between 8 and 16 sets
+  const totalSets = Math.min(official.length, 8 + Math.floor(Math.random() * 9))
+  const megaTarget = Math.min(newestMega.length, Math.max(2, Math.round(totalSets * 0.28)))
+  const svTarget = Math.min(latestSv.length, Math.max(3, Math.round(totalSets * 0.4)))
+  const reprintTarget = Math.min(reprintSwshSm.length, Math.max(1, Math.round(totalSets * 0.22)))
+  const olderTarget = Math.max(1, totalSets - megaTarget - svTarget - reprintTarget)
+
+  addFrom(newestMega, megaTarget, 'New Wave', true)
+  addFrom(latestSv, svTarget, 'In Print', true)
+  addFrom(reprintSwshSm, reprintTarget, 'Reprint Wave', false)
   const olderPick = pickRandomDistinct(
     olderClassicVintage.filter((s) => !usedIds.has(s.id)),
-    1,
+    olderTarget,
   )
   for (const s of olderPick) {
     usedIds.add(s.id)
@@ -437,26 +443,37 @@ export function generateDailyDistributorStock(
     picked.push({ set: s, tag, isModern: false })
   }
 
-  // Fallback fill if catalog is smaller
-  if (picked.length < 10) {
-    addFrom(official, 10 - picked.length, 'Warehouse Find', false)
+  // Fallback fill to hit exact rolled totalSets
+  if (picked.length < totalSets) {
+    addFrom(official, totalSets - picked.length, 'Warehouse Find', false)
   }
 
-  // Decide which sets get Booster Boxes (scarce: only 2 sets, favouring modern in-print)
+  // Decide which sets get Booster Boxes (scarce: ~18-22% of stocked sets, i.e. 1-3 sets)
   const modernIndices = picked.map((p, idx) => (p.isModern ? idx : -1)).filter((i) => i >= 0)
   const allIndices = picked.map((_, idx) => idx)
-  const boxEligible = modernIndices.length >= 2 ? [...modernIndices, ...allIndices.filter((i) => !modernIndices.includes(i)).slice(0, 1)] : allIndices
-  const boxIndexSet = new Set(pickRandomDistinct(boxEligible, Math.min(2, boxEligible.length)))
+  const boxEligible =
+    modernIndices.length >= 2
+      ? [...modernIndices, ...allIndices.filter((i) => !modernIndices.includes(i)).slice(0, 1)]
+      : allIndices
+  const boxTarget = Math.min(
+    boxEligible.length,
+    Math.max(1, Math.round(picked.length * (0.16 + Math.random() * 0.08))),
+  )
+  const boxIndexSet = new Set(pickRandomDistinct(boxEligible, boxTarget))
 
-  // Decide which sets get ETBs (moderate: 4-5 sets, mostly modern & SwSh/SM reprints)
+  // Decide which sets get ETBs (moderate: ~40-50% of stocked sets, mostly modern & SwSh/SM reprints)
   const etbEligible = picked
     .map((p, idx) => (p.isModern || p.tag === 'Reprint Wave' ? idx : -1))
     .filter((i) => i >= 0)
-  const etbCount = Math.min(etbEligible.length, 4 + (Math.random() < 0.5 ? 1 : 0))
+  const etbCount = Math.min(
+    etbEligible.length,
+    Math.max(3, Math.round(picked.length * (0.4 + Math.random() * 0.12))),
+  )
   const etbIndexSet = new Set(pickRandomDistinct(etbEligible, etbCount))
 
-  // Decide which 3 sets get a wholesale deal discount (-10% to -20%)
-  const dealIndexSet = new Set(pickRandomDistinct(allIndices, Math.min(3, picked.length)))
+  // Decide which sets get a wholesale deal discount (~25% of stocked sets, 2-4 sets)
+  const dealCount = Math.min(picked.length, Math.max(2, Math.round(picked.length * 0.25)))
+  const dealIndexSet = new Set(pickRandomDistinct(allIndices, dealCount))
 
   const stock: DailyDistributorStockItem[] = picked.map((entry, idx) => {
     const hasBox = boxIndexSet.has(idx)
@@ -558,11 +575,21 @@ export async function generateDailyCounterListings(
   const official = getOfficialShopSets(allSets)
   if (official.length === 0) return []
 
-  // Pick 3-4 varied sets (always include modern affordable sets so £100 players have fun targets!)
+  // Roll random daily counter size between 8 and 16 listings
+  const targetTotal = 8 + Math.floor(Math.random() * 9)
+  const packSlabTarget = targetTotal >= 12 ? 2 : 1
+  const cardSlabTarget = Math.max(2, Math.min(4, Math.round(targetTotal * 0.25)))
+  const rawTarget = Math.max(4, targetTotal - packSlabTarget - cardSlabTarget)
+
+  // Pick 4-5 varied sets so we have plenty of diverse real cards for 8-16 listings
   const modernSets = official.filter(
     (s) => s.era === 'modern' || s.era === 'mid' || s.id === 'sv03.5' || s.id === 'sv08.5',
   )
-  const chosenSets = pickRandomDistinct(modernSets.length >= 4 ? modernSets : official, 3)
+  const setsToSample = targetTotal >= 12 ? 5 : 4
+  const chosenSets = pickRandomDistinct(
+    modernSets.length >= setsToSample ? modernSets : official,
+    setsToSample,
+  )
 
   const fetchedCardBuckets = await Promise.all(
     chosenSets.map(async (setOpt) => {
@@ -578,10 +605,12 @@ export async function generateDailyCounterListings(
   const listings: DailyCounterListing[] = []
   const moverMap = new Map(dailyMovers.map((m) => [m.setId, 1 + m.deltaPct]))
   const allCandidates: Array<{ setOpt: BoosterSetOption; card: PackCard; gbp: number }> = []
+  const seenCardIds = new Set<string>()
 
   for (const bucket of fetchedCardBuckets) {
     for (const card of bucket.cards) {
-      if (!card.imageUrl) continue
+      if (!card.imageUrl || seenCardIds.has(card.id)) continue
+      seenCardIds.add(card.id)
       const baseGbp =
         card.marketPriceUsd !== null && card.marketPriceUsd > 0
           ? roundGbp(usdToGbp(card.marketPriceUsd))
@@ -593,19 +622,23 @@ export async function generateDailyCounterListings(
   }
 
   // Sort to ensure we offer a great mix of affordable flips (under cash) AND aspirational slabs
-  const shuffled = pickRandomDistinct(allCandidates, Math.min(allCandidates.length, 12))
+  const shuffled = pickRandomDistinct(allCandidates, Math.min(allCandidates.length, targetTotal + 8))
   const maxAffordableTarget = Math.max(75, cashGbp * 0.9)
 
-  // 1) Up to 5 Raw Singles (including 2 underpriced "Binder Find!" deals)
-  const rawPool = shuffled
-    .filter((c) => c.gbp <= maxAffordableTarget * 1.4)
-    .slice(0, 5)
+  // 1) Raw Singles in Clear Toploaders (including 2-3 underpriced "Binder Find!" deals)
+  const affordableFirst = [
+    ...shuffled.filter((c) => c.gbp <= maxAffordableTarget * 1.4),
+    ...shuffled.filter((c) => c.gbp > maxAffordableTarget * 1.4),
+  ]
+  const rawPool = affordableFirst.slice(0, rawTarget)
+  const dealCount = rawTarget >= 8 ? 3 : 2
 
   rawPool.forEach((entry, idx) => {
-    const cond: CardCondition = idx === 0 || idx === 2 ? 'NM' : idx === 3 ? 'LP' : idx === 4 ? 'MP' : 'NM'
+    const cond: CardCondition =
+      idx % 5 === 3 ? 'LP' : idx % 5 === 4 ? 'MP' : 'NM'
     const moverMult = moverMap.get(entry.setOpt.id) ?? 1
     const trueMarket = roundGbp(entry.gbp * getConditionMultiplier(cond) * moverMult)
-    const isDeal = idx < 2
+    const isDeal = idx < dealCount
     const priceFactor = isDeal ? 0.78 + Math.random() * 0.1 : 0.94 + Math.random() * 0.12
     const asking = roundGbp(Math.max(1.0, trueMarket * priceFactor))
 
@@ -625,14 +658,14 @@ export async function generateDailyCounterListings(
     })
   })
 
-  // 2) Up to 2 Pre-Graded Stewling Card Slabs (1 Standard, 1 Stewling Art Slab!)
+  // 2) Pre-Graded Stewling Card Slabs (mix of Stewling Slabs & colourful Stewling Art Slabs!)
   const slabPool = shuffled
     .filter((c) => !rawPool.some((r) => r.card.id === c.card.id))
-    .slice(0, 2)
+    .slice(0, cardSlabTarget)
 
   slabPool.forEach((entry, idx) => {
-    const labelStyle: AceLabelStyle = idx === 0 ? 'ace_art' : 'standard'
-    const score = idx === 0 ? (Math.random() < 0.55 ? 10 : 9) : Math.random() < 0.5 ? 9 : 8
+    const labelStyle: AceLabelStyle = idx % 2 === 0 ? 'ace_art' : 'standard'
+    const score = idx % 2 === 0 ? (Math.random() < 0.55 ? 10 : 9) : Math.random() < 0.5 ? 9 : 8
     const grade: AceGradeInfo = {
       company: 'STEWLING',
       score,
@@ -670,10 +703,13 @@ export async function generateDailyCounterListings(
     })
   })
 
-  // 3) 1 Pre-Graded Stewling Sealed Booster Pack Slab!
+  // 3) 1-2 Pre-Graded Stewling Sealed Booster Pack Slabs!
   const packSlabCandidates = official.filter((s) => getPackPricingGbp(s.id, s.seriesId).todayPriceGbp <= 24)
-  const packOpt = pickRandomDistinct(packSlabCandidates.length > 0 ? packSlabCandidates : official, 1)[0]
-  if (packOpt) {
+  const packPicks = pickRandomDistinct(
+    packSlabCandidates.length >= packSlabTarget ? packSlabCandidates : official,
+    packSlabTarget,
+  )
+  packPicks.forEach((packOpt, idx) => {
     const basePack = getPackPricingGbp(packOpt.id, packOpt.seriesId).todayPriceGbp
     const score = Math.random() < 0.5 ? 10 : 9
     const labelStyle: AceLabelStyle = Math.random() < 0.6 ? 'ace_art' : 'standard'
@@ -702,11 +738,11 @@ export async function generateDailyCounterListings(
       marketValueGbp: trueMarket,
       askingPriceGbp: roundGbp(Math.max(8, trueMarket * (0.86 + Math.random() * 0.14))),
       tag: labelStyle === 'ace_art' ? `Stewling ${score} Art Pack` : `Stewling ${score} Graded Pack`,
-      sellerName: NPC_SELLER_NAMES[(day + 6) % NPC_SELLER_NAMES.length],
+      sellerName: NPC_SELLER_NAMES[(day + 6 + idx) % NPC_SELLER_NAMES.length],
       haggled: false,
       sold: false,
     })
-  }
+  })
 
   return listings
 }
