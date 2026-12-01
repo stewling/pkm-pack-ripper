@@ -306,7 +306,7 @@ export function getSealedPackUnitPriceGbp(
 }
 
 /* ============================================================================
- * ACE Grading Roll Math (Cards & Sealed Booster Packs)
+ * Stewling Grading Roll Math (Cards & Sealed Booster Packs)
  * ============================================================================ */
 
 function clampGrade(n: number): number {
@@ -1404,7 +1404,7 @@ export function workTradeShowShift(
 }
 
 /* ============================================================================
- * End Day Engine (Sales, Buyer Offers, ACE Grading Delivery & Fresh Market)
+ * End Day Engine (Sales, Buyer Offers, Stewling Grading Delivery & Fresh Market)
  * ============================================================================ */
 
 export function advanceShopDay(
@@ -1494,7 +1494,7 @@ export function advanceShopDay(
     return item
   })
 
-  // Advance ACE Grading Orders
+  // Advance Stewling Grading Orders
   let gradesReadyCount = 0
   const nextOrders = state.gradingOrders.map((order) => {
     if (order.status === 'in_progress' && order.readyDay <= toDay) {

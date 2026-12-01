@@ -17,6 +17,7 @@ import {
   roundGbp,
 } from '../../lib/shopEngine'
 import type { ShopSaveState } from '../../types/shop'
+import { normalizeLegacyGradingText } from '../../lib/shopStorage'
 import { PokemonCardView } from '../PokemonCardView'
 import { AceSlabView } from './AceSlabView'
 
@@ -361,7 +362,7 @@ export function ShopMarketTab({
                   >
                     <div className="shop-counter-badges">
                       <span className={`shop-tag-pill ${diffPct <= -5 ? 'is-deal' : ''}`}>
-                        {listing.tag}
+                        {normalizeLegacyGradingText(listing.tag)}
                       </span>
                       <span className="shop-cond-pill">
                         {listing.grade ? `STW ${listing.grade.score}` : listing.condition}

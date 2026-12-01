@@ -117,7 +117,7 @@ export interface DailyCounterListing {
   grade?: AceGradeInfo
   marketValueGbp: number
   askingPriceGbp: number
-  tag: string // e.g. "Binder Find!", "Fresh Slab", "ACE Art Label"
+  tag: string // e.g. "Binder Find!", "Fresh Slab", "Stewling Art Slab"
   sellerName: string
   haggled: boolean
   sold: boolean
@@ -156,7 +156,7 @@ export interface ShopTransaction {
 export interface ShopUpgradesState {
   /** 0 -> 6 slots, 1 -> 12, 2 -> 18, 3 -> 24 */
   displayCaseLevel: number
-  /** 0 -> 0%, 1 -> 15% off ACE fees, 2 -> 25% off + free Art Label */
+  /** 0 -> 0%, 1 -> 15% off Stewling Grading fees, 2 -> 25% off + free Art Slabs */
   aceTradeLevel: number
   /** 0 -> 0%, 1 -> 8% off sealed packs, 2 -> 15% off sealed packs */
   wholesaleLevel: number

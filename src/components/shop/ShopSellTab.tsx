@@ -17,6 +17,7 @@ import {
   getQuickSellValueGbp,
 } from '../../lib/shopEngine'
 import type { ShopInventoryItem, ShopSaveState } from '../../types/shop'
+import { normalizeLegacyGradingText } from '../../lib/shopStorage'
 import { PokemonCardView } from '../PokemonCardView'
 import { AceSlabView } from './AceSlabView'
 
@@ -279,7 +280,7 @@ export function ShopSellTab({
             {shopState.transactions.map((tx) => (
               <div key={tx.id} className="shop-ledger-row tabular-nums">
                 <span className="ledger-day">Day {tx.day}</span>
-                <span className="ledger-desc">{tx.description}</span>
+                <span className="ledger-desc">{normalizeLegacyGradingText(tx.description)}</span>
                 <strong className={tx.amountGbp >= 0 ? 'roi-pos-text' : 'roi-neg-text'}>
                   {tx.amountGbp >= 0 ? '+' : ''}
                   {formatGbp(tx.amountGbp)}

@@ -45,6 +45,7 @@ import { ListItemModal } from './ListItemModal'
 import { MorningReportModal } from './MorningReportModal'
 import { GradeRevealModal } from './GradeRevealModal'
 import { ShopConfirmModal, type PendingShopConfirm } from './ShopConfirmModal'
+import { normalizeLegacyGradingText } from '../../lib/shopStorage'
 
 interface ShopShellProps {
   shopState: ShopSaveState
@@ -189,7 +190,7 @@ export function ShopShell({
     setPendingConfirm({
       title: 'Confirm Trade Counter Purchase',
       subtitle: `${itemName} · ${listing.setName}`,
-      badgeText: listing.tag,
+      badgeText: normalizeLegacyGradingText(listing.tag),
       tone: 'buy',
       previewImageUrl: listing.card?.imageUrl || listing.packArtUrl,
       cashDeltaGbp: -listing.askingPriceGbp,

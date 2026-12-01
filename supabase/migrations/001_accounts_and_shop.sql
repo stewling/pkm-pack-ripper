@@ -1,4 +1,4 @@
--- Stewling Pack Ripper: User Accounts, Cloud Binder & Card Shop / ACE Grading Simulator
+-- Stewling Pack Ripper: User Accounts, Cloud Binder & Card Shop / Stewling Grading Simulator
 -- Run this migration once in your Supabase Dashboard -> SQL Editor
 
 create extension if not exists pgcrypto;
@@ -29,7 +29,7 @@ create table if not exists public.free_rip_stats (
   updated_at timestamptz not null default now()
 );
 
--- 3. Card Shop & ACE Grading Simulator Save State (isolated from Free Rip; excludes Stewling Packs)
+-- 3. Card Shop & Stewling Grading Simulator Save State (isolated from Free Rip; excludes Stewling Packs)
 create table if not exists public.shop_saves (
   user_id uuid primary key references auth.users (id) on delete cascade,
   save_json jsonb not null,

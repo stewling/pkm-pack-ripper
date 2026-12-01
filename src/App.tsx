@@ -244,7 +244,7 @@ export const App: React.FC = () => {
   const [inspectedCard, setInspectedCard] = useState<PackCard | null>(null)
   const [showScrollTop, setShowScrollTop] = useState(false)
 
-  // App Mode (Free Rip vs Card Shop & ACE Grading Simulator) + Supabase Account State
+  // App Mode (Free Rip vs Card Shop & Stewling Grading Simulator) + Supabase Account State
   const [appMode, setAppMode] = useState<AppMode>('free-rip')
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null)
   const [showAuthModal, setShowAuthModal] = useState(false)
