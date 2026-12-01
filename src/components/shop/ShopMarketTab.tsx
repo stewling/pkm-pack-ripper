@@ -278,8 +278,8 @@ export function ShopMarketTab({
                         </div>
                       )}
 
-                      {/* ETB (9 Packs) Row */}
-                      {alloc.etbsLeft > 0 && (
+                      {/* ETB (9 Packs) Row — only if set has a real official ETB box */}
+                      {alloc.etbsLeft > 0 && setOpt.etbArtUrl && (
                         <div className="alloc-format-row is-etb">
                           <div className="alloc-format-info tabular-nums">
                             <strong>ETB (9) · {formatGbp(etbCost)}</strong>
@@ -292,16 +292,26 @@ export function ShopMarketTab({
                               type="button"
                               className="btn-primary shop-sm-btn"
                               disabled={shopState.cashGbp < etbCost}
-                              onClick={() => onBuySealed(setOpt, 9, false)}
+                              onClick={() => onBuySealed(setOpt, 9, true)}
+                              title="Buy ETB and open immediately into 9 individual Booster Packs"
                             >
-                              Buy ETB
+                              <ShoppingBag size={12} /> Rip (9)
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-ghost shop-sm-btn"
+                              disabled={shopState.cashGbp < etbCost}
+                              onClick={() => onBuySealed(setOpt, 9, false)}
+                              title="Keep as a Sealed ETB in your Vault to resell, grade, or open later"
+                            >
+                              Keep Sealed
                             </button>
                           </div>
                         </div>
                       )}
 
-                      {/* Booster Box (36 Packs) Row */}
-                      {alloc.boxesLeft > 0 && (
+                      {/* Booster Box (36 Packs) Row — only if set has a real Booster Box */}
+                      {alloc.boxesLeft > 0 && setOpt.hasBoosterBox && (
                         <div className="alloc-format-row is-box">
                           <div className="alloc-format-info tabular-nums">
                             <strong>Booster Box (36) · {formatGbp(boxCost)}</strong>
@@ -315,9 +325,19 @@ export function ShopMarketTab({
                               type="button"
                               className="btn-primary shop-sm-btn"
                               disabled={shopState.cashGbp < boxCost}
-                              onClick={() => onBuySealed(setOpt, 36, false)}
+                              onClick={() => onBuySealed(setOpt, 36, true)}
+                              title="Buy Booster Box and break seal into 36 individual Booster Packs"
                             >
-                              Buy Box
+                              <ShoppingBag size={12} /> Rip (36)
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-ghost shop-sm-btn"
+                              disabled={shopState.cashGbp < boxCost}
+                              onClick={() => onBuySealed(setOpt, 36, false)}
+                              title="Keep as a Sealed Booster Box in your Vault to resell, grade, or open later"
+                            >
+                              Keep Sealed
                             </button>
                           </div>
                         </div>

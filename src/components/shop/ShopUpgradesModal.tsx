@@ -91,7 +91,7 @@ export function ShopUpgradesModal({
           </div>
 
           <div className="shop-reset-footer">
-            <span>Want a fresh £100 challenge? (Does not affect your Free Rip Binder)</span>
+            <span>Want a fresh £250 challenge? (Does not affect your Free Rip Binder)</span>
             <div className="shop-reset-footer-btns">
               <button
                 type="button"
@@ -99,7 +99,7 @@ export function ShopUpgradesModal({
                 onClick={() => {
                   if (
                     window.confirm(
-                      'Reset your Card Shop Simulator save back to Day 1 with £100.00? Your Free Rip Binder will NOT be affected.',
+                      'Reset your Card Shop Simulator save back to Day 1 with £250.00? Your Free Rip Binder will NOT be affected.',
                     )
                   ) {
                     onResetShop()
@@ -107,7 +107,7 @@ export function ShopUpgradesModal({
                   }
                 }}
               >
-                <RotateCcw size={14} /> Reset Shop to £100
+                <RotateCcw size={14} /> Reset Shop to £250
               </button>
               <button type="button" className="btn-ghost" onClick={onClose}>
                 Close

@@ -4,7 +4,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpCircle,
-  BookOpen,
+  BookMarked,
   Briefcase,
   CalendarClock,
   Coins,
@@ -86,6 +86,12 @@ import {
 } from './lib/ambientColor'
 import { AuthModal } from './components/AuthModal'
 import { ShopShell } from './components/shop/ShopShell'
+import { PersonalCollectionPage } from './components/PersonalCollectionPage'
+import {
+  loadPersonalCollection,
+  savePersonalCollection,
+  type PersonalCollectionState,
+} from './lib/personalBinder'
 import {
   clearCloudBinder,
   getCurrentAuthUser,
@@ -111,6 +117,7 @@ import {
   getShopNetWorthGbp,
   getShopRank,
   listItemInDisplayCase,
+  openSealedProductIntoPacks,
   purchaseShopUpgrade,
   quickSellItem,
   respondToBuyerOffer,
@@ -261,6 +268,9 @@ export const App: React.FC = () => {
     const local = loadLocalShopSave()
     return local || createInitialShopState([])
   })
+  const [personalCollection, setPersonalCollection] = useState<PersonalCollectionState>(() =>
+    loadPersonalCollection(),
+  )
   const [shopTab, setShopTab] = useState<ShopTab>('buy')
   const [counterLoading, setCounterLoading] = useState(false)
   const [shopToast, setShopToast] = useState<string | null>(null)
@@ -281,18 +291,71 @@ export const App: React.FC = () => {
     saveLocalShopSave(shopState)
   }, [shopState])
 
+  // Persist Personal Collection 10-page 3x3 Binder locally whenever it changes
+  useEffect(() => {
+    savePersonalCollection(personalCollection)
+  }, [personalCollection])
+
   // Populate initial daily distributor stock, deals & movers once official sets finish loading
+  // Also enforce real ETB box art & Booster Box availability on any existing cached allocation
   useEffect(() => {
     if (allSets.length === 0) return
+    const setMap = new Map(allSets.map((s) => [s.id, s]))
     setShopState((prev) => {
-      const hasStock = Array.isArray(prev.dailyDistributorStock) && prev.dailyDistributorStock.length > 0
-      if (hasStock && prev.dailyMovers.length > 0) return prev
-      const seeded = createInitialShopState(allSets)
+      const hasStock =
+        Array.isArray(prev.dailyDistributorStock) && prev.dailyDistributorStock.length > 0
+      if (!hasStock || prev.dailyMovers.length === 0) {
+        const seeded = createInitialShopState(allSets)
+        return {
+          ...prev,
+          dailyMovers: prev.dailyMovers.length > 0 ? prev.dailyMovers : seeded.dailyMovers,
+          dailyDeals: seeded.dailyDeals,
+          dailyDistributorStock: seeded.dailyDistributorStock,
+        }
+      }
+
+      let changed = false
+      const sanitizedStock = prev.dailyDistributorStock!.map((alloc) => {
+        const st = setMap.get(alloc.setId)
+        if (!st) return alloc
+        const nextEtbs = st.etbArtUrl ? alloc.etbsLeft : 0
+        const nextBoxes = st.hasBoosterBox ? alloc.boxesLeft : 0
+        const nextSingles =
+          nextEtbs === 0 && nextBoxes === 0 && alloc.singlePacksLeft === 0
+            ? 5
+            : alloc.singlePacksLeft
+        if (
+          nextEtbs !== alloc.etbsLeft ||
+          nextBoxes !== alloc.boxesLeft ||
+          nextSingles !== alloc.singlePacksLeft
+        ) {
+          changed = true
+          return {
+            ...alloc,
+            singlePacksLeft: nextSingles,
+            etbsLeft: nextEtbs,
+            boxesLeft: nextBoxes,
+          }
+        }
+        return alloc
+      })
+
+      const hydratedInventory = prev.inventory.map((it) => {
+        if (it.sealedFormat === 'etb' && !it.etbArtUrl) {
+          const st = setMap.get(it.setId)
+          if (st?.etbArtUrl) {
+            changed = true
+            return { ...it, etbArtUrl: st.etbArtUrl }
+          }
+        }
+        return it
+      })
+
+      if (!changed) return prev
       return {
         ...prev,
-        dailyMovers: prev.dailyMovers.length > 0 ? prev.dailyMovers : seeded.dailyMovers,
-        dailyDeals: seeded.dailyDeals,
-        dailyDistributorStock: seeded.dailyDistributorStock,
+        dailyDistributorStock: sanitizedStock,
+        inventory: hydratedInventory,
       }
     })
   }, [allSets])
@@ -811,6 +874,11 @@ export const App: React.FC = () => {
     (nextMode: AppMode) => {
       if (nextMode === appMode) return
       handleBackToSelector()
+      setChasePreviewSet(null)
+      setShowBinder(false)
+      setShowFormula(false)
+      setShowThemes(false)
+      setInspectedCard(null)
       setAppMode(nextMode)
     },
     [appMode, handleBackToSelector],
@@ -872,7 +940,8 @@ export const App: React.FC = () => {
   // Card Shop Simulator Handlers
   const handleShopBuySealed = useCallback(
     (setOpt: BoosterSetOption, qty: 1 | 9 | 36, ripImmediately = false) => {
-      const res = buySealedPacks(shopState, setOpt, qty)
+      const keepAsSealedBundle = (qty === 9 || qty === 36) && !ripImmediately
+      const res = buySealedPacks(shopState, setOpt, qty, keepAsSealedBundle)
       if (res.error) {
         showShopToast(res.error)
         return
@@ -885,11 +954,39 @@ export const App: React.FC = () => {
           return
         }
       }
+      if (ripImmediately && (qty === 9 || qty === 36)) {
+        setShopTab('vault')
+        showShopToast(
+          `Opened ${setOpt.name} ${qty === 36 ? 'Booster Box' : 'ETB'} — ${qty} Booster Packs added to your Vault!`,
+        )
+        return
+      }
+      if (keepAsSealedBundle) {
+        showShopToast(
+          `Stored Sealed ${setOpt.name} ${qty === 36 ? 'Booster Box (36)' : 'ETB (9)'} in your Vault!`,
+        )
+        return
+      }
       showShopToast(
         `Added ${qty}× ${setOpt.name} sealed ${qty === 1 ? 'pack' : 'packs'} to your Vault!`,
       )
     },
     [shopState, handleRipShopVaultPack, showShopToast],
+  )
+
+  const handleShopOpenSealedBundle = useCallback(
+    (itemId: string) => {
+      const res = openSealedProductIntoPacks(shopState, itemId)
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      showShopToast(
+        `Broke open ${res.setName} — ${res.packCount} Booster Packs added to your Vault!`,
+      )
+    },
+    [shopState, showShopToast],
   )
 
   const handleShopBuyCounter = useCallback(
@@ -1041,7 +1138,7 @@ export const App: React.FC = () => {
     clearLocalShopSave()
     setShopState(createInitialShopState(allSets))
     setShopTab('buy')
-    showShopToast('Card Shop Simulator reset to Day 1 with £100.00!')
+    showShopToast('Card Shop Simulator reset to Day 1 with £250.00!')
   }, [allSets, showShopToast])
 
   const handleScrollToTop = () => {
@@ -1119,6 +1216,16 @@ export const App: React.FC = () => {
             <Store size={14} />
             <span>Card Shop</span>
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={appMode === 'collection'}
+            className={`nav-mode-btn ${appMode === 'collection' ? 'active' : ''}`}
+            onClick={() => handleSwitchAppMode('collection')}
+          >
+            <BookMarked size={14} />
+            <span>Collection</span>
+          </button>
         </div>
 
         <div className="nav-controls">
@@ -1131,30 +1238,6 @@ export const App: React.FC = () => {
             <User size={15} />
             <span>{authUser ? authUser.username : 'Account'}</span>
           </button>
-
-          {appMode === 'free-rip' && (
-            <>
-              <button
-                type="button"
-                className="icon-btn formula-icon-btn"
-                onClick={() => setShowFormula(true)}
-                aria-label="Authentic Booster Pack Rules & Pack Trick"
-                title="Authentic Booster Pack Rules & Pack Trick"
-              >
-                !
-              </button>
-
-              <button
-                type="button"
-                className="nav-pill-btn binder-btn"
-                onClick={() => setShowBinder(true)}
-              >
-                <BookOpen size={15} />
-                <span>Binder</span>
-                {binder.length > 0 && <em className="nav-badge tabular-nums">{binder.length}</em>}
-              </button>
-            </>
-          )}
         </div>
       </header>
 
@@ -1392,6 +1475,15 @@ export const App: React.FC = () => {
                 </button>
               </div>
             </div>
+          ) : stage === 'selector' && appMode === 'collection' ? (
+            <PersonalCollectionPage
+              collection={personalCollection}
+              freeRipEntries={binder}
+              shopInventory={shopState.inventory}
+              onChangeCollection={setPersonalCollection}
+              onInspectCard={setInspectedCard}
+              onGoToFreeRip={() => handleSwitchAppMode('free-rip')}
+            />
           ) : stage === 'selector' && appMode === 'shop-sim' ? (
             <ShopShell
               shopState={shopState}
@@ -1410,6 +1502,7 @@ export const App: React.FC = () => {
               onBuyCounter={handleShopBuyCounter}
               onHaggleCounter={handleShopHaggleCounter}
               onRipSealedPack={handleRipShopVaultPack}
+              onOpenSealedBundle={handleShopOpenSealedBundle}
               onSubmitGrading={handleShopSubmitGrading}
               onRevealOrder={handleShopRevealOrder}
               onCrackSlab={handleShopCrackSlab}
@@ -1501,7 +1594,7 @@ export const App: React.FC = () => {
                   setShopTab('vault')
                   return
                 }
-                setShowBinder(true)
+                handleSwitchAppMode('collection')
               }}
             />
           ) : stage === 'batch-opening' && batchProgress ? (
@@ -1533,7 +1626,7 @@ export const App: React.FC = () => {
               }
               onChooseAnotherSet={handleBackToSelector}
               onInspectCard={setInspectedCard}
-              onOpenBinder={() => setShowBinder(true)}
+              onOpenBinder={() => handleSwitchAppMode('collection')}
             />
           ) : null}
         </main>
@@ -1628,6 +1721,7 @@ export const App: React.FC = () => {
       </div>
 
       {stage === 'selector' &&
+        appMode !== 'collection' &&
         !showBinder &&
         !showFormula &&
         !showThemes &&

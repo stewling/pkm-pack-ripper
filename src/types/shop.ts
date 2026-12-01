@@ -1,12 +1,13 @@
 import type { PackCard } from '../types'
 
-export type AppMode = 'free-rip' | 'shop-sim'
+export type AppMode = 'free-rip' | 'shop-sim' | 'collection'
 export type ShopTab = 'buy' | 'vault' | 'grading' | 'sell'
 
 export type CardCondition = 'NM' | 'LP' | 'MP'
 export type AceLabelStyle = 'standard' | 'ace_art'
 export type AceServiceTier = 'economy' | 'standard' | 'express'
 export type ShopItemType = 'raw_card' | 'graded_card' | 'sealed_pack' | 'graded_pack'
+export type SealedProductFormat = 'pack' | 'etb' | 'box'
 export type ShopItemStatus = 'inventory' | 'grading' | 'listed' | 'sold'
 
 export interface AceSubgrades {
@@ -33,9 +34,13 @@ export interface ShopInventoryItem {
   itemType: ShopItemType
   setId: string
   setName: string
-  /** Set pack cover art (for sealed/graded packs) */
+  /** Set pack cover art (for sealed/graded packs & booster boxes) */
   packArtUrl?: string
+  /** Real official Elite Trainer Box image (for sealed/graded ETBs) */
+  etbArtUrl?: string
   packFormatBadge?: string
+  /** Distinguishes single pack vs sealed ETB (9) vs sealed Booster Box (36) */
+  sealedFormat?: SealedProductFormat
   /** Card data (for raw_card and graded_card) */
   card?: PackCard
   condition: CardCondition

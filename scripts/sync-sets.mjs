@@ -623,6 +623,10 @@ async function main() {
         if (local) cachedCounts.packs += 1
       })
     }
+
+    if (fs.existsSync(path.join(ASSETS_CACHE_DIR, 'etbs', `${safeId}.webp`))) {
+      entry.etbArtUrl = `/assets-cache/etbs/${safeId}.webp`
+    }
   }
 
   await runPool(downloadTasks, 16)

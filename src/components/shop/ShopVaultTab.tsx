@@ -10,10 +10,12 @@ import type { PackCard } from '../../types'
 import type { ShopInventoryItem, ShopSaveState } from '../../types/shop'
 import { PokemonCardView } from '../PokemonCardView'
 import { AceSlabView } from './AceSlabView'
+import { SealedProductArtwork } from './SealedProductArtwork'
 
 interface ShopVaultTabProps {
   shopState: ShopSaveState
   onRipSealedPack: (item: ShopInventoryItem) => void
+  onOpenSealedBundle: (item: ShopInventoryItem) => void
   onSendToGrading: (itemId: string) => void
   onCrackSlab: (item: ShopInventoryItem) => void
   onOpenListModal: (item: ShopInventoryItem) => void
@@ -28,6 +30,7 @@ type VaultFilter = 'all' | 'sealed_pack' | 'raw_card' | 'graded_card' | 'graded_
 export function ShopVaultTab({
   shopState,
   onRipSealedPack,
+  onOpenSealedBundle,
   onSendToGrading,
   onCrackSlab,
   onOpenListModal,
@@ -88,7 +91,7 @@ export function ShopVaultTab({
             className={filter === 'sealed_pack' ? 'active' : ''}
             onClick={() => setFilter('sealed_pack')}
           >
-            Sealed Packs ({counts.sealed_pack})
+            Sealed ({counts.sealed_pack})
           </button>
           <button
             type="button"
@@ -163,7 +166,11 @@ export function ShopVaultTab({
                     {item.grade
                       ? `STW ${item.grade.score}${item.grade.labelStyle === 'ace_art' ? ' ART' : ''}`
                       : item.itemType === 'sealed_pack'
-                        ? 'SEALED'
+                        ? item.sealedFormat === 'box'
+                          ? 'SEALED BOX'
+                          : item.sealedFormat === 'etb'
+                            ? 'SEALED ETB'
+                            : 'SEALED'
                         : item.condition}
                   </span>
                   <span className={`shop-margin-pill tabular-nums ${diff >= 0 ? 'pos' : 'neg'}`}>
@@ -182,13 +189,20 @@ export function ShopVaultTab({
                       setName={item.setName}
                       card={item.card}
                       packArtUrl={item.packArtUrl}
+                      etbArtUrl={item.etbArtUrl}
+                      sealedFormat={item.sealedFormat}
                       size="sm"
                       onClick={item.card ? () => onInspectCard(item.card!) : undefined}
                     />
                   ) : item.itemType === 'sealed_pack' ? (
-                    <div className="shop-vault-pack-thumb">
-                      <img src={item.packArtUrl} alt={title} loading="lazy" />
-                    </div>
+                    <SealedProductArtwork
+                      format={item.sealedFormat || 'pack'}
+                      packArtUrl={item.packArtUrl}
+                      etbArtUrl={item.etbArtUrl}
+                      alt={title}
+                      size="md"
+                      showBadge={item.sealedFormat === 'etb' || item.sealedFormat === 'box'}
+                    />
                   ) : item.card ? (
                     <div
                       className="clear-toploader is-clickable"
@@ -217,15 +231,25 @@ export function ShopVaultTab({
                   </div>
 
                   <div className="shop-vault-actions">
-                    {item.itemType === 'sealed_pack' && (
-                      <button
-                        type="button"
-                        className="btn-primary shop-sm-btn"
-                        onClick={() => onRipSealedPack(item)}
-                      >
-                        <PackageOpen size={13} /> Rip Pack
-                      </button>
-                    )}
+                    {item.itemType === 'sealed_pack' &&
+                      (item.sealedFormat === 'etb' || item.sealedFormat === 'box' ? (
+                        <button
+                          type="button"
+                          className="btn-primary shop-sm-btn"
+                          onClick={() => onOpenSealedBundle(item)}
+                        >
+                          <PackageOpen size={13} />{' '}
+                          {item.sealedFormat === 'box' ? 'Open (36 Packs)' : 'Open (9 Packs)'}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn-primary shop-sm-btn"
+                          onClick={() => onRipSealedPack(item)}
+                        >
+                          <PackageOpen size={13} /> Rip Pack
+                        </button>
+                      ))}
 
                     {(item.itemType === 'raw_card' || item.itemType === 'sealed_pack') && (
                       <button

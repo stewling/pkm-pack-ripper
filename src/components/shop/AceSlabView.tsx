@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import { PokemonCardView } from '../PokemonCardView'
+import { SealedProductArtwork } from './SealedProductArtwork'
 import type { PackCard } from '../../types'
-import type { AceGradeInfo } from '../../types/shop'
+import type { AceGradeInfo, SealedProductFormat } from '../../types/shop'
 
 interface AceSlabViewProps {
   grade: AceGradeInfo
@@ -10,6 +11,8 @@ interface AceSlabViewProps {
   setName: string
   card?: PackCard
   packArtUrl?: string
+  etbArtUrl?: string
+  sealedFormat?: SealedProductFormat
   size?: 'sm' | 'md' | 'lg'
   interactive?: boolean
   onClick?: () => void
@@ -45,6 +48,8 @@ export function AceSlabView({
   setName,
   card,
   packArtUrl,
+  etbArtUrl,
+  sealedFormat,
   size = 'sm',
   interactive = false,
   onClick,
@@ -103,12 +108,20 @@ export function AceSlabView({
           />
         ) : (
           <div className="ace-slab-pack-frame">
-            {packArtUrl ? (
-              <img src={packArtUrl} alt={title} className="ace-slab-pack-img" loading="lazy" />
-            ) : (
-              <div className="ace-slab-pack-placeholder">{setName}</div>
-            )}
-            <span className="ace-slab-pack-seal-pill">SEALED PACK</span>
+            <SealedProductArtwork
+              format={sealedFormat || 'pack'}
+              packArtUrl={packArtUrl}
+              etbArtUrl={etbArtUrl}
+              alt={title}
+              size={size === 'lg' ? 'lg' : 'sm'}
+            />
+            <span className="ace-slab-pack-seal-pill">
+              {sealedFormat === 'box'
+                ? 'SEALED BOX (36)'
+                : sealedFormat === 'etb'
+                  ? 'SEALED ETB (9)'
+                  : 'SEALED PACK'}
+            </span>
           </div>
         )}
       </div>

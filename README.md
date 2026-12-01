@@ -1,6 +1,6 @@
 # Stewling Pokemon Card Booster Pack — Pack Ripper & Card Shop Simulator
 
-An interactive Pokémon TCG booster pack ripper & trading simulator featuring **two standalone modes** (`Free Rip` and `Card Shop`), **Supabase User Accounts & Cloud Sync** (with offline Guest Demo Mode), **tactile swipe-to-rip 3D foil packs**, **150 released English sets** (128 expansions + 22 Limited & Promo Mini-Packs) plus **dual signature Stewling packs** in Free Rip (**Stewling Booster Pack** & **Stewling Ultra God Pack**), a full **Card Shop & Stewling Grading Simulator** (starting with **£100**, In-Game Days, buying/selling raw singles, sealed packs, **Stewling Slabs** & colourful **Stewling Art Slabs** for both cards & sealed packs), **sequential 1-Pack / ETB (9) / Booster Box (36) ripping**, **Set Chase Preview & Chase Hunt Mode**, **100% locally cached high-res pack artwork/logos/chase cards**, authentic era- & set-specific collation (zero doubles), fast text-free **Pokémon Card Pack Tricks**, **Thumb Peel & Flick Behind** card reveals with **60fps 3D holo shaders** & **Collector Showcase Card Inspector**, **shareable Pull Card PNG export**, **live GBP (`£`) market pricing & session ROI tracker**, **Master Set Progress binder**, **weekly Sunday midnight auto-sync**, Web Audio sound effects, and **12 high-contrast themes**.
+An interactive Pokémon TCG booster pack ripper & trading simulator featuring **two standalone modes** (`Free Rip` and `Card Shop`), **Supabase User Accounts & Cloud Sync** (with offline Guest Demo Mode), **tactile swipe-to-rip 3D foil packs**, **150 released English sets** (128 expansions + 22 Limited & Promo Mini-Packs) plus **dual signature Stewling packs** in Free Rip (**Stewling Booster Pack** & **Stewling Ultra God Pack**), a full **Card Shop & Stewling Grading Simulator** (starting with **£250**, In-Game Days, buying/selling raw singles, sealed packs, **Stewling Slabs** & colourful **Stewling Art Slabs** for both cards & sealed packs), **sequential 1-Pack / ETB (9) / Booster Box (36) ripping**, **Set Chase Preview & Chase Hunt Mode**, **100% locally cached high-res pack artwork/logos/chase cards**, authentic era- & set-specific collation (zero doubles), fast text-free **Pokémon Card Pack Tricks**, **Thumb Peel & Flick Behind** card reveals with **60fps 3D holo shaders** & **Collector Showcase Card Inspector**, **shareable Pull Card PNG export**, **live GBP (`£`) market pricing & session ROI tracker**, **Master Set Progress binder**, **weekly Sunday midnight auto-sync**, Web Audio sound effects, and **12 high-contrast themes**.
 
 ![Booster Pack Selector](docs/screenshots/01-pack-selector.png)
 
@@ -70,7 +70,7 @@ An interactive Pokémon TCG booster pack ripper & trading simulator featuring **
 - **Zero-Friction Guest Demo Mode:** If `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are not configured yet (see `.env.example`), both Free Rip and Card Shop Simulator run immediately offline using browser storage.
 
 ### 9. Card Shop & Stewling Grading Simulator (Standalone Game Mode)
-- **Completely Isolated Economy (`£100.00` Start, In-Game Days, No Stewling Packs):** Switch anytime via the top-nav **`Free Rip | Card Shop`** toggle. Start at **Day 1** with **£100.00** across the **150 official Pokémon sets** (Dual Stewling Packs are Free Rip only). Click **`End Day →`** to advance days with a **Morning Shop Report** summarizing overnight sales, incoming buyer offers, completed Stewling Grading returns, and daily UK Market Movers.
+- **Completely Isolated Economy (`£250.00` Start, In-Game Days, No Stewling Packs):** Switch anytime via the top-nav **`Free Rip | Card Shop`** toggle. Start at **Day 1** with **£250.00** across the **150 official Pokémon sets** (Dual Stewling Packs are Free Rip only). Click **`End Day →`** to advance days with a **Morning Shop Report** summarizing overnight sales, incoming buyer offers, completed Stewling Grading returns, and daily UK Market Movers.
 - **Buy & Wholesale (`Sealed Distributor` + `Daily Singles & Slabs Counter`):**
   - Buy `1 Pack`, `ETB (9)`, or `Box (36)` at live Today GBP prices — plus **3 Daily Distributor Deals** discounted 12%–21% off market. Choose **`Buy & Rip`** or **`Keep Sealed`** in your Vault.
   - Browse a rotating **Daily Singles & Stewling Slabs Trade Counter** featuring underpriced **Binder Finds** (`NM`/`LP`/`MP`), pre-graded **Stewling Slabs**, **Stewling Art Slabs**, and **Graded Sealed Packs** — with one-shot **Haggling**!
@@ -163,7 +163,7 @@ An interactive Pokémon TCG booster pack ripper & trading simulator featuring **
 ### Collector Account & Supabase Cloud Sync Modal
 ![Account & Cloud Sync Modal](docs/screenshots/13-account-auth-modal.png)
 
-### Card Shop Simulator — £100 Start, Market Movers, Distributor Deals & 150 Official Sets
+### Card Shop Simulator — £250 Start, Market Movers, Distributor Deals & 150 Official Sets
 ![Card Shop Buy & Wholesale](docs/screenshots/14-card-shop-buy.png)
 
 ### Daily Singles & Stewling Slabs Trade Counter — Colourful Stewling Art Slabs, Standard Slabs & Graded Packs

@@ -51,6 +51,7 @@ interface ShopShellProps {
   onBuyCounter: (listingId: string) => void
   onHaggleCounter: (listingId: string) => void
   onRipSealedPack: (item: ShopInventoryItem) => void
+  onOpenSealedBundle: (itemId: string) => void
   onSubmitGrading: (
     itemId: string,
     tier: AceServiceTier,
@@ -89,6 +90,7 @@ export function ShopShell({
   onBuyCounter,
   onHaggleCounter,
   onRipSealedPack,
+  onOpenSealedBundle,
   onSubmitGrading,
   onRevealOrder,
   onCrackSlab,
@@ -148,12 +150,26 @@ export function ShopShell({
     const qtyLabel =
       qty === 36 ? 'Booster Box (36 Packs)' : qty === 9 ? 'ETB (9 Packs)' : '1 Booster Pack'
 
+    const isBundle = qty === 9 || qty === 36
     setPendingConfirm({
-      title: ripImmediately ? 'Confirm Buy & Rip' : 'Confirm Keep Sealed in Vault',
+      title: ripImmediately
+        ? isBundle
+          ? `Confirm Buy & Break ${qty === 36 ? 'Booster Box' : 'ETB'}`
+          : 'Confirm Buy & Rip'
+        : isBundle
+          ? `Confirm Keep Sealed ${qty === 36 ? 'Booster Box' : 'ETB'}`
+          : 'Confirm Keep Sealed in Vault',
       subtitle: `${setOpt.name} — ${qtyLabel}`,
-      badgeText: ripImmediately ? 'Open Immediately' : 'Store Sealed in Vault',
+      badgeText: ripImmediately
+        ? isBundle
+          ? `Unboxes into ${qty} Packs`
+          : 'Open Immediately'
+        : isBundle
+          ? `Sealed ${qty === 36 ? 'Box (36)' : 'ETB (9)'}`
+          : 'Store Sealed in Vault',
       tone: 'buy',
-      previewImageUrl: setOpt.officialPackArtUrl,
+      previewImageUrl: qty === 9 && setOpt.etbArtUrl ? setOpt.etbArtUrl : setOpt.officialPackArtUrl,
+      previewSealedFormat: qty === 36 ? 'box' : qty === 9 ? 'etb' : undefined,
       cashDeltaGbp: -totalCost,
       currentCashGbp: shopState.cashGbp,
       details: [
@@ -161,12 +177,18 @@ export function ShopShell({
         {
           label: 'Destination',
           value: ripImmediately
-            ? 'Rip now → Pulled cards go to Vault'
-            : 'Vault (Rip, Sell, or Stewling Grade later)',
+            ? isBundle
+              ? `Breaks seal → ${qty} individual Booster Packs in Vault`
+              : 'Rip now → Pulled cards go to Vault'
+            : isBundle
+              ? `1 Sealed ${qty === 36 ? 'Booster Box' : 'ETB'} in Vault (Sell, Grade, or Open later)`
+              : 'Vault (Rip, Sell, or Stewling Grade later)',
         },
       ],
       confirmLabel: ripImmediately
-        ? `Confirm & Rip (${formatGbp(totalCost)})`
+        ? isBundle
+          ? `Confirm & Open ${qty} Packs (${formatGbp(totalCost)})`
+          : `Confirm & Rip (${formatGbp(totalCost)})`
         : `Confirm Purchase (${formatGbp(totalCost)})`,
       onConfirm: () => onBuySealed(setOpt, qty, ripImmediately),
     })
@@ -215,6 +237,31 @@ export function ShopShell({
       ],
       confirmLabel: 'Confirm & Rip Pack',
       onConfirm: () => onRipSealedPack(item),
+    })
+  }
+
+  const requestOpenSealedBundle = (item: ShopInventoryItem) => {
+    const packCount = item.sealedFormat === 'box' ? 36 : 9
+    const label = item.sealedFormat === 'box' ? 'Booster Box' : 'ETB'
+    const estVal = getItemCurrentValueGbp(item, shopState)
+    setPendingConfirm({
+      title: `Confirm Break Sealed ${label}`,
+      subtitle: `${getItemDisplayName(item)} (from your Vault)`,
+      badgeText: `Breaks into ${packCount} Packs`,
+      tone: 'neutral',
+      previewImageUrl: (item.sealedFormat === 'etb' ? item.etbArtUrl : undefined) || item.packArtUrl,
+      previewSealedFormat: item.sealedFormat,
+      cashDeltaGbp: 0,
+      currentCashGbp: shopState.cashGbp,
+      details: [
+        { label: `Est. Sealed ${label} Value`, value: formatGbp(estVal) },
+        {
+          label: 'Outcome',
+          value: `Removes factory seal → adds ${packCount} individual Booster Packs to Vault`,
+        },
+      ],
+      confirmLabel: `Confirm Break Open (${packCount} Packs)`,
+      onConfirm: () => onOpenSealedBundle(item.id),
     })
   }
 
@@ -272,13 +319,24 @@ export function ShopShell({
       subtitle: `${getItemDisplayName(item)} · ${item.setName}`,
       badgeText: labelStyle === 'ace_art' ? 'Stewling Art Slab' : 'Stewling Slab',
       tone: 'grade',
-      previewImageUrl: item.card?.imageUrl || item.packArtUrl,
+      previewImageUrl:
+        (item.sealedFormat === 'etb' ? item.etbArtUrl : undefined) ||
+        item.card?.imageUrl ||
+        item.packArtUrl,
+      previewSealedFormat: item.sealedFormat,
       cashDeltaGbp: -feeGbp,
       currentCashGbp: shopState.cashGbp,
       details: [
         {
           label: 'Submission Type',
-          value: item.itemType === 'sealed_pack' ? 'Sealed Booster Pack Slab' : 'Card Slab',
+          value:
+            item.itemType === 'sealed_pack'
+              ? item.sealedFormat === 'box'
+                ? 'Sealed Booster Box Acrylic Slab'
+                : item.sealedFormat === 'etb'
+                  ? 'Sealed ETB Acrylic Slab'
+                  : 'Sealed Booster Pack Slab'
+              : 'Card Slab',
         },
         { label: 'Service Tier', value: `${tierCfg.label} (${tierCfg.days}d)` },
         { label: 'Expected Return', value: `Day ${readyDay}` },
@@ -298,7 +356,11 @@ export function ShopShell({
       subtitle: `${getItemDisplayName(item)}${item.grade ? ` (Stewling ${item.grade.score})` : ''}`,
       badgeText: 'Instant 72% Cash Buyback',
       tone: 'sell',
-      previewImageUrl: item.card?.imageUrl || item.packArtUrl,
+      previewImageUrl:
+        (item.sealedFormat === 'etb' ? item.etbArtUrl : undefined) ||
+        item.card?.imageUrl ||
+        item.packArtUrl,
+      previewSealedFormat: item.sealedFormat,
       cashDeltaGbp: payout,
       currentCashGbp: shopState.cashGbp,
       details: [
@@ -493,6 +555,7 @@ export function ShopShell({
         <ShopVaultTab
           shopState={shopState}
           onRipSealedPack={requestRipVaultPack}
+          onOpenSealedBundle={requestOpenSealedBundle}
           onSendToGrading={handleOpenGradeForItem}
           onCrackSlab={requestCrackSlab}
           onOpenListModal={(it) => setListingItem(it)}

@@ -7605,6 +7605,26 @@ body,
   border: 1px solid var(--border);
 }
 
+@media (min-width: 721px) {
+  .top-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .top-nav .nav-left {
+    justify-self: start;
+  }
+
+  .top-nav .nav-mode-switcher {
+    justify-self: center;
+  }
+
+  .top-nav .nav-controls {
+    justify-self: end;
+  }
+}
+
 .nav-mode-btn {
   display: inline-flex;
   align-items: center;
@@ -10411,5 +10431,969 @@ body:has(.series-popover-panel) .scroll-nav-fab {
     justify-content: center;
     padding: 6px 10px !important;
     font-size: 0.74rem !important;
+  }
+}
+
+
+/* ============================================================================
+ * SEALED ETB & BOOSTER BOX COLLECTOR STYLING IN VAULT & DISPLAY CASE
+ * ============================================================================ */
+.shop-vault-pack-thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-vault-pack-thumb.is-etb-product,
+.shop-vault-pack-thumb.is-box-product {
+  padding: 10px 14px 8px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(15, 23, 42, 0.45));
+  border: 1.5px solid rgba(96, 165, 250, 0.44);
+  box-shadow:
+    4px 4px 0 rgba(59, 130, 246, 0.18),
+    0 12px 24px rgba(0, 0, 0, 0.34);
+}
+
+.shop-vault-pack-thumb.is-box-product {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.48));
+  border-color: rgba(250, 204, 21, 0.56);
+  box-shadow:
+    5px 5px 0 rgba(245, 158, 11, 0.22),
+    0 14px 28px rgba(0, 0, 0, 0.38);
+}
+
+.sealed-bundle-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+}
+
+.shop-vault-pack-thumb.is-box-product .sealed-bundle-badge {
+  border-color: rgba(250, 204, 21, 0.62);
+  color: #fde68a;
+}
+
+.shop-vault-pack-thumb.is-etb-product .sealed-bundle-badge {
+  border-color: rgba(96, 165, 250, 0.62);
+  color: #bfdbfe;
+}
+
+
+/* ============================================================================
+ * REAL ETB BOX PHOTOS & STACKED BOOSTER PACK BOX VISUALS
+ * ============================================================================ */
+.alloc-format-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sealed-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sealed-single-pack-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+}
+
+.sealed-art-sm .sealed-single-pack-img {
+  height: 204px;
+}
+
+.sealed-art-md .sealed-single-pack-img {
+  height: 214px;
+}
+
+.sealed-art-lg .sealed-single-pack-img {
+  height: 312px;
+}
+
+/* Real Elite Trainer Box Artwork */
+.sealed-etb-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.44));
+}
+
+.sealed-art-xs .sealed-etb-img {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.sealed-art-sm .sealed-etb-img {
+  max-width: 158px;
+  height: 184px;
+}
+
+.sealed-art-md .sealed-etb-img {
+  max-width: 196px;
+  height: 196px;
+}
+
+.sealed-art-lg .sealed-etb-img {
+  max-width: 244px;
+  height: 280px;
+}
+
+/* 3D Stacked Booster Packs Visual (Booster Box 36 Packs) */
+.pack-stack-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.pack-stack-layer {
+  grid-area: 1 / 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.pack-stack-layer.layer-back2 {
+  transform: translate(12px, -9px) rotate(5deg) scale(0.94);
+  opacity: 0.72;
+  filter: brightness(0.74) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  z-index: 1;
+}
+
+.pack-stack-layer.layer-back1 {
+  transform: translate(6px, -4.5px) rotate(2.5deg) scale(0.97);
+  opacity: 0.88;
+  filter: brightness(0.88) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  z-index: 2;
+}
+
+.pack-stack-layer.layer-front {
+  transform: translate(-5px, 4px) rotate(-1.5deg);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.52));
+  z-index: 3;
+}
+
+.sealed-art-xs .pack-stack-visual {
+  width: 44px;
+  height: 46px;
+}
+
+.sealed-art-xs .pack-stack-layer {
+  height: 42px;
+  border-radius: 3px;
+}
+
+.sealed-art-xs .pack-stack-layer.layer-back2 {
+  transform: translate(6px, -3px) rotate(6deg) scale(0.92);
+}
+
+.sealed-art-xs .pack-stack-layer.layer-back1 {
+  transform: translate(3px, -1.5px) rotate(3deg) scale(0.96);
+}
+
+.sealed-art-xs .pack-stack-layer.layer-front {
+  transform: translate(-3px, 1.5px) rotate(-2deg);
+}
+
+.sealed-art-sm .pack-stack-visual {
+  padding: 10px 16px 6px 8px;
+}
+
+.sealed-art-sm .pack-stack-layer {
+  height: 184px;
+}
+
+.sealed-art-md .pack-stack-visual {
+  padding: 12px 18px 8px 10px;
+}
+
+.sealed-art-md .pack-stack-layer {
+  height: 192px;
+}
+
+.sealed-art-lg .pack-stack-visual {
+  padding: 14px 22px 10px 12px;
+}
+
+.sealed-art-lg .pack-stack-layer {
+  height: 280px;
+}
+
+.sealed-bundle-badge.is-etb {
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #bfdbfe;
+}
+
+.sealed-bundle-badge.is-box {
+  border-color: rgba(250, 204, 21, 0.65);
+  color: #fde68a;
+}
+
+.shop-confirm-thumb {
+  object-fit: contain;
+}
+
+.shop-confirm-sealed-wrap {
+  width: 78px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shop-confirm-sealed-wrap .sealed-art-etb .sealed-etb-img {
+  max-width: 76px;
+  height: 86px;
+}
+
+.shop-confirm-sealed-wrap .sealed-art-box .pack-stack-visual {
+  padding: 6px 10px 4px 4px;
+}
+
+.shop-confirm-sealed-wrap .sealed-art-box .pack-stack-layer {
+  height: 78px;
+  border-radius: 5px;
+}
+
+.shop-confirm-sealed-wrap .sealed-art-box .pack-stack-layer.layer-back2 {
+  transform: translate(10px, -6px) rotate(6deg) scale(0.92);
+}
+
+.shop-confirm-sealed-wrap .sealed-art-box .pack-stack-layer.layer-back1 {
+  transform: translate(5px, -3px) rotate(3deg) scale(0.96);
+}
+
+.shop-confirm-sealed-wrap .sealed-art-box .pack-stack-layer.layer-front {
+  transform: translate(-4px, 3px) rotate(-2deg);
+}
+
+
+/* ============================================================================
+ * PERSONAL COLLECTION 3x3 9-POCKET BINDER PAGE (UP TO 10 PAGES)
+ * ============================================================================ */
+.pcol-stage {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pcol-stage.is-screenshot-mode {
+  max-width: 780px;
+}
+
+.pcol-stage.is-screenshot-mode .pcol-binder-book {
+  max-width: min(640px, calc((100vh - 170px) * 0.74));
+  padding: 16px 18px 14px;
+  gap: 10px;
+}
+
+.pcol-stage.is-screenshot-mode .pcol-pocket-sheet {
+  padding: 12px;
+}
+
+.pcol-stage.is-screenshot-mode .pcol-grid-3x3 {
+  gap: 10px;
+}
+
+.pcol-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+
+.pcol-toolbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 210px;
+}
+
+.pcol-title-edit-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.pcol-title-input {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 8px;
+  outline: none;
+  min-width: 180px;
+}
+
+.pcol-title-input:hover,
+.pcol-title-input:focus {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pcol-summary-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pcol-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pcol-cover-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.pcol-swatch-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pcol-swatch-btn.active {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.7);
+}
+
+.pcol-screenshot-exit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--bg-panel);
+  border: 1px dashed rgba(96, 165, 250, 0.55);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.pcol-screenshot-exit-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.pcol-move-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(59, 130, 246, 0.14));
+  border: 1px solid rgba(250, 204, 21, 0.52);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.pcol-move-banner svg {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.pcol-move-banner span {
+  flex: 1;
+}
+
+/* 10-Page Strip */
+.pcol-pages-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcol-page-arrow {
+  flex-shrink: 0;
+}
+
+.pcol-pages-pills {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pcol-page-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.pcol-page-pill strong {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.pcol-page-pill span {
+  font-size: 0.64rem;
+  opacity: 0.72;
+}
+
+.pcol-page-pill span.has-cards {
+  color: #34d399;
+  opacity: 1;
+  font-weight: 700;
+}
+
+.pcol-page-pill.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(99, 102, 241, 0.22));
+  border-color: rgba(96, 165, 250, 0.75);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+}
+
+.pcol-page-pill.is-drop-target {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.2);
+  transform: scale(1.06);
+}
+
+/* Luxury Stitched Leather 9-Pocket Binder Book */
+.pcol-binder-book {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #161d2f, #0c111e);
+  border: 2px solid #334155;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  color: #f8fafc;
+}
+
+.pcol-binder-book::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 19px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.pcol-binder-book.cover-royal {
+  background: linear-gradient(155deg, #13254b, #0b152b);
+  border-color: #3b82f6;
+}
+
+.pcol-binder-book.cover-crimson {
+  background: linear-gradient(155deg, #3a121b, #1e0a10);
+  border-color: #ef4444;
+}
+
+.pcol-binder-book.cover-emerald {
+  background: linear-gradient(155deg, #0d3225, #071b14);
+  border-color: #10b981;
+}
+
+.pcol-binder-book.cover-gold {
+  background: linear-gradient(155deg, #33240d, #1b1307);
+  border-color: #f59e0b;
+}
+
+.pcol-binder-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 2px 8px 0 46px;
+}
+
+.pcol-binder-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pcol-binder-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.pcol-binder-static-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.pcol-page-static-sub {
+  font-size: 0.86rem;
+  color: rgba(226, 232, 240, 0.78);
+  font-weight: 600;
+}
+
+.pcol-page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pcol-page-title-input {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9px;
+  outline: none;
+  min-width: 190px;
+}
+
+.pcol-page-title-input:focus {
+  border-color: rgba(96, 165, 250, 0.75);
+}
+
+.pcol-page-num-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.pcol-binder-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcol-page-value-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #6ee7b7;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.pcol-clear-page-btn {
+  width: 32px;
+  height: 32px;
+  color: #fca5a5;
+}
+
+/* Spine + 9-Pocket Sheet Layout */
+.pcol-binder-spread {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.pcol-binder-spine {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 48px 0;
+  position: relative;
+}
+
+.pcol-ring-unit {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  z-index: 4;
+}
+
+.pcol-ring-metal {
+  display: block;
+  width: 42px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 50%, #334155 100%);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.55);
+  transform: translateX(4px);
+}
+
+.pcol-ring-hole {
+  position: absolute;
+  right: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #020617;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pcol-pocket-sheet {
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #0b0f18, #060911);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.72),
+    0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+.pcol-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Individual Clear Side-Loading Pocket */
+.pcol-pocket {
+  position: relative;
+  aspect-ratio: 0.72;
+  border-radius: 12px;
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.pcol-pocket.is-empty {
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.pcol-pocket.is-empty:hover {
+  border-color: rgba(96, 165, 250, 0.7);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.pcol-pocket.is-filled {
+  cursor: grab;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.pcol-pocket.is-filled:active {
+  cursor: grabbing;
+}
+
+.pcol-pocket.is-moving-source {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+}
+
+.pcol-pocket.is-move-dest {
+  cursor: pointer;
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+.pcol-pocket.is-move-dest:hover,
+.pcol-pocket.is-drag-over {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.35);
+  transform: scale(1.015);
+}
+
+.pcol-pocket-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    128deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.02) 26%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.06) 72%,
+    transparent 86%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pcol-pocket-card-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pcol-pocket-card-wrap .pkm-card-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+.pcol-pocket-actions {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 6;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pcol-pocket:hover .pcol-pocket-actions,
+.pcol-pocket:focus-within .pcol-pocket-actions,
+.pcol-pocket.is-moving-source .pcol-pocket-actions {
+  opacity: 1;
+}
+
+.pcol-slot-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pcol-slot-btn:hover,
+.pcol-slot-btn.active {
+  background: #2563eb;
+  border-color: #93c5fd;
+}
+
+.pcol-slot-btn.is-remove:hover {
+  background: #dc2626;
+  border-color: #fca5a5;
+}
+
+.pcol-empty-pocket-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(148, 163, 184, 0.68);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pcol-binder-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: 0.74rem;
+  color: rgba(203, 213, 225, 0.65);
+}
+
+/* Add Card Picker Modal */
+.pcol-picker-modal {
+  max-width: 820px;
+}
+
+.pcol-picker-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pcol-picker-search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.pcol-picker-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px 22px;
+}
+
+.pcol-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.pcol-picker-card-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.pcol-picker-card-btn:hover {
+  border-color: rgba(96, 165, 250, 0.72);
+  transform: translateY(-2px);
+}
+
+.pcol-picker-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pcol-picker-card-meta strong {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcol-picker-card-meta span {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile Responsive 3x3 Binder (keeps authentic 3x3 layout even on phones!) */
+@media (max-width: 720px) {
+  .pcol-pages-pills {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .pcol-binder-book {
+    padding: 14px 10px 12px;
+    border-radius: 18px;
+  }
+
+  .pcol-binder-book::before {
+    inset: 6px;
+    border-radius: 13px;
+  }
+
+  .pcol-binder-header {
+    padding: 0 4px;
+  }
+
+  .pcol-binder-spread {
+    grid-template-columns: 18px 1fr;
+    gap: 4px;
+  }
+
+  .pcol-ring-unit {
+    width: 22px;
+  }
+
+  .pcol-ring-metal {
+    width: 22px;
+    height: 8px;
+    transform: translateX(2px);
+  }
+
+  .pcol-ring-hole {
+    width: 7px;
+    height: 7px;
+    right: -4px;
+  }
+
+  .pcol-pocket-sheet {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .pcol-grid-3x3 {
+    gap: 6px;
+  }
+
+  .pcol-pocket {
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .pcol-pocket-actions {
+    opacity: 1;
+    top: 3px;
+    right: 3px;
+    gap: 2px;
+  }
+
+  .pcol-slot-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .pcol-empty-pocket-cta {
+    font-size: 0.62rem;
+    gap: 2px;
+  }
+
+  .pcol-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

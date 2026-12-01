@@ -23,7 +23,7 @@ import type {
   ShopUpgradesState,
 } from '../types/shop'
 
-export const STARTING_CASH_GBP = 100
+export const STARTING_CASH_GBP = 250
 export const QUICK_SELL_RATE = 0.72
 export const SHIFT_INCOME_GBP = 25
 export const ACE_ART_LABEL_FEE_GBP = 3
@@ -232,9 +232,22 @@ export function getSetMarketMultiplier(state: ShopSaveState, setId: string): num
   return mover ? 1 + mover.deltaPct : 1
 }
 
+export function getSealedFormatPackCount(format?: 'pack' | 'etb' | 'box'): 1 | 9 | 36 {
+  if (format === 'box') return 36
+  if (format === 'etb') return 9
+  return 1
+}
+
+export function getSealedFormatLabel(format?: 'pack' | 'etb' | 'box'): string {
+  if (format === 'box') return 'Booster Box (36)'
+  if (format === 'etb') return 'ETB (9 Packs)'
+  return 'Booster Pack'
+}
+
 export function getItemDisplayName(item: ShopInventoryItem): string {
-  if (item.itemType === 'sealed_pack') return `${item.setName} Booster Pack`
-  if (item.itemType === 'graded_pack') return `${item.setName} Booster Pack`
+  if (item.itemType === 'sealed_pack' || item.itemType === 'graded_pack') {
+    return `${item.setName} ${getSealedFormatLabel(item.sealedFormat)}`
+  }
   return item.card?.name || `${item.setName} Card`
 }
 
@@ -448,29 +461,32 @@ export function generateDailyDistributorStock(
     addFrom(official, totalSets - picked.length, 'Warehouse Find', false)
   }
 
-  // Decide which sets get Booster Boxes (scarce: ~18-22% of stocked sets, i.e. 1-3 sets)
-  const modernIndices = picked.map((p, idx) => (p.isModern ? idx : -1)).filter((i) => i >= 0)
-  const allIndices = picked.map((_, idx) => idx)
-  const boxEligible =
-    modernIndices.length >= 2
-      ? [...modernIndices, ...allIndices.filter((i) => !modernIndices.includes(i)).slice(0, 1)]
-      : allIndices
+  // Decide which sets get Booster Boxes (scarce: ONLY sets with a real Booster Box release!)
+  const boxEligible = picked
+    .map((p, idx) => (p.set.hasBoosterBox ? idx : -1))
+    .filter((i) => i >= 0)
+  const modernBoxEligible = boxEligible.filter((i) => picked[i].isModern)
+  const boxCandidatePool =
+    modernBoxEligible.length >= 2
+      ? [...modernBoxEligible, ...boxEligible.filter((i) => !modernBoxEligible.includes(i)).slice(0, 1)]
+      : boxEligible
   const boxTarget = Math.min(
-    boxEligible.length,
+    boxCandidatePool.length,
     Math.max(1, Math.round(picked.length * (0.16 + Math.random() * 0.08))),
   )
-  const boxIndexSet = new Set(pickRandomDistinct(boxEligible, boxTarget))
+  const boxIndexSet = new Set(pickRandomDistinct(boxCandidatePool, boxTarget))
 
-  // Decide which sets get ETBs (moderate: ~40-50% of stocked sets, mostly modern & SwSh/SM reprints)
+  // Decide which sets get ETBs (moderate: ONLY sets with a real cached ETB box photo!)
   const etbEligible = picked
-    .map((p, idx) => (p.isModern || p.tag === 'Reprint Wave' ? idx : -1))
+    .map((p, idx) => (p.set.etbArtUrl ? idx : -1))
     .filter((i) => i >= 0)
   const etbCount = Math.min(
     etbEligible.length,
-    Math.max(3, Math.round(picked.length * (0.4 + Math.random() * 0.12))),
+    Math.max(2, Math.round(picked.length * (0.4 + Math.random() * 0.12))),
   )
   const etbIndexSet = new Set(pickRandomDistinct(etbEligible, etbCount))
 
+  const allIndices = picked.map((_, idx) => idx)
   // Decide which sets get a wholesale deal discount (~25% of stocked sets, 2-4 sets)
   const dealCount = Math.min(picked.length, Math.max(2, Math.round(picked.length * 0.25)))
   const dealIndexSet = new Set(pickRandomDistinct(allIndices, dealCount))
@@ -803,9 +819,25 @@ export function buySealedPacks(
   state: ShopSaveState,
   setOption: BoosterSetOption,
   qty: 1 | 9 | 36,
+  keepAsSealedBundle = false,
 ): { nextState: ShopSaveState; createdIds: string[]; error?: string } {
   if (setOption.id === 'stewling' || setOption.id === 'stewling-god') {
     return { nextState: state, createdIds: [], error: 'Stewling Packs are Free Rip only.' }
+  }
+
+  if (qty === 9 && !setOption.etbArtUrl) {
+    return {
+      nextState: state,
+      createdIds: [],
+      error: `${setOption.name} did not have an official Elite Trainer Box release.`,
+    }
+  }
+  if (qty === 36 && !setOption.hasBoosterBox) {
+    return {
+      nextState: state,
+      createdIds: [],
+      error: `${setOption.name} did not have an official 36-pack Booster Box release.`,
+    }
   }
 
   // Enforce daily distributor format stock limits
@@ -842,25 +874,48 @@ export function buySealedPacks(
     }
   }
 
-  const perPackPaid = roundGbp(totalCost / qty)
   const newItems: ShopInventoryItem[] = []
   const createdIds: string[] = []
-  for (let i = 0; i < qty; i++) {
-    const id = uid('pack')
+
+  if (keepAsSealedBundle && (qty === 9 || qty === 36)) {
+    const sealedFormat = qty === 36 ? ('box' as const) : ('etb' as const)
+    const id = uid(sealedFormat)
     createdIds.push(id)
     newItems.push({
       id,
       itemType: 'sealed_pack',
+      sealedFormat,
       setId: setOption.id,
       setName: setOption.name,
       packArtUrl: setOption.officialPackArtUrl,
+      etbArtUrl: sealedFormat === 'etb' ? setOption.etbArtUrl : undefined,
       condition: 'NM',
-      purchasePriceGbp: perPackPaid,
-      baseMarketGbp: baseTodayGbp,
+      purchasePriceGbp: totalCost,
+      baseMarketGbp: roundGbp(baseTodayGbp * qty * bundleMult),
       acquiredDay: state.day,
       acquiredVia: 'bought_sealed',
       status: 'inventory',
     })
+  } else {
+    const perPackPaid = roundGbp(totalCost / qty)
+    for (let i = 0; i < qty; i++) {
+      const id = uid('pack')
+      createdIds.push(id)
+      newItems.push({
+        id,
+        itemType: 'sealed_pack',
+        sealedFormat: 'pack',
+        setId: setOption.id,
+        setName: setOption.name,
+        packArtUrl: setOption.officialPackArtUrl,
+        condition: 'NM',
+        purchasePriceGbp: perPackPaid,
+        baseMarketGbp: baseTodayGbp,
+        acquiredDay: state.day,
+        acquiredVia: 'bought_sealed',
+        status: 'inventory',
+      })
+    }
   }
 
   const nextDistributorStock = state.dailyDistributorStock?.map((s) => {
@@ -876,7 +931,16 @@ export function buySealedPacks(
   const nextDeals = state.dailyDeals.map((d) =>
     d.setId === setOption.id ? { ...d, stockLeft: Math.max(0, d.stockLeft - qty) } : d,
   )
-  const label = qty === 36 ? 'Booster Box (36)' : qty === 9 ? 'ETB (9 Packs)' : 'Booster Pack'
+  const label =
+    qty === 36
+      ? keepAsSealedBundle
+        ? 'Sealed Booster Box (36)'
+        : 'Booster Box (36 Packs Opened)'
+      : qty === 9
+        ? keepAsSealedBundle
+          ? 'Sealed ETB (9)'
+          : 'ETB (9 Packs Opened)'
+        : 'Booster Pack'
 
   return {
     createdIds,
@@ -893,6 +957,70 @@ export function buySealedPacks(
         type: 'buy_pack',
         description: `Bought ${setOption.name} ${label}`,
         amountGbp: -totalCost,
+      }),
+      lastUpdatedAt: Date.now(),
+    },
+  }
+}
+
+export function openSealedProductIntoPacks(
+  state: ShopSaveState,
+  inventoryItemId: string,
+): { nextState: ShopSaveState; packCount: number; setName: string; error?: string } {
+  const item = state.inventory.find(
+    (i) =>
+      i.id === inventoryItemId &&
+      i.status === 'inventory' &&
+      i.itemType === 'sealed_pack' &&
+      (i.sealedFormat === 'etb' || i.sealedFormat === 'box'),
+  )
+  if (!item) {
+    return {
+      nextState: state,
+      packCount: 0,
+      setName: '',
+      error: 'Only sealed ETBs or Booster Boxes in your Vault can be opened into packs.',
+    }
+  }
+
+  const packCount = getSealedFormatPackCount(item.sealedFormat)
+  const perPackPaid = roundGbp(item.purchasePriceGbp / packCount)
+  const bundleMult = item.sealedFormat === 'box' ? 0.94 : 0.97
+  const perPackBaseMarket = roundGbp(item.baseMarketGbp / (packCount * bundleMult))
+
+  const loosePacks: ShopInventoryItem[] = []
+  for (let i = 0; i < packCount; i++) {
+    loosePacks.push({
+      id: uid('pack'),
+      itemType: 'sealed_pack',
+      sealedFormat: 'pack',
+      setId: item.setId,
+      setName: item.setName,
+      packArtUrl: item.packArtUrl,
+      condition: 'NM',
+      purchasePriceGbp: perPackPaid,
+      baseMarketGbp: Math.max(0.4, perPackBaseMarket),
+      acquiredDay: state.day,
+      acquiredVia: 'bought_sealed',
+      status: 'inventory',
+    })
+  }
+
+  const formatText = item.sealedFormat === 'box' ? 'Booster Box' : 'ETB'
+  return {
+    packCount,
+    setName: item.setName,
+    nextState: {
+      ...state,
+      inventory: [
+        ...loosePacks,
+        ...state.inventory.filter((i) => i.id !== item.id),
+      ],
+      transactions: appendTx(state.transactions, {
+        day: state.day,
+        type: 'buy_pack',
+        description: `Broke open sealed ${item.setName} ${formatText} → ${packCount} Booster Packs`,
+        amountGbp: 0,
       }),
       lastUpdatedAt: Date.now(),
     },
@@ -1075,7 +1203,11 @@ export function submitItemToAceGrading(
     itemType: item.itemType,
     itemName: getItemDisplayName(item),
     setName: item.setName,
-    previewImageUrl: item.card?.imageUrl || item.packArtUrl || '',
+    previewImageUrl:
+      (item.sealedFormat === 'etb' ? item.etbArtUrl : undefined) ||
+      item.card?.imageUrl ||
+      item.packArtUrl ||
+      '',
     tier,
     labelStyle,
     feeGbp,

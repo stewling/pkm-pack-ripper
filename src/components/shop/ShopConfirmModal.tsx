@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Award, Coins, PackageOpen, ShoppingBag, Tag, X } from 'lucide-react'
 import { formatGbp } from '../../lib/currency'
 import { roundGbp } from '../../lib/shopEngine'
+import type { SealedProductFormat } from '../../types/shop'
+import { SealedProductArtwork } from './SealedProductArtwork'
 
 export interface PendingShopConfirm {
   title: string
@@ -9,6 +11,7 @@ export interface PendingShopConfirm {
   badgeText?: string
   tone: 'buy' | 'sell' | 'grade' | 'neutral'
   previewImageUrl?: string
+  previewSealedFormat?: SealedProductFormat
   /** Negative for costs (buying/grading/upgrades), positive for sales, 0 for Vault actions */
   cashDeltaGbp: number
   currentCashGbp: number
@@ -68,13 +71,24 @@ export function ShopConfirmModal({ confirm, onCancel }: ShopConfirmModalProps) {
         <div className="shop-confirm-body">
           {(confirm.previewImageUrl || (confirm.details && confirm.details.length > 0)) && (
             <div className="shop-confirm-item-row">
-              {confirm.previewImageUrl && (
-                <img
-                  src={confirm.previewImageUrl}
-                  alt={confirm.title}
-                  className="shop-confirm-thumb"
-                />
-              )}
+              {confirm.previewImageUrl &&
+                (confirm.previewSealedFormat === 'box' || confirm.previewSealedFormat === 'etb' ? (
+                  <div className="shop-confirm-sealed-wrap">
+                    <SealedProductArtwork
+                      format={confirm.previewSealedFormat}
+                      packArtUrl={confirm.previewImageUrl}
+                      etbArtUrl={confirm.previewImageUrl}
+                      alt={confirm.title}
+                      size="sm"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={confirm.previewImageUrl}
+                    alt={confirm.title}
+                    className="shop-confirm-thumb"
+                  />
+                ))}
               <div className="shop-confirm-meta">
                 {confirm.badgeText && (
                   <span className="shop-confirm-badge">

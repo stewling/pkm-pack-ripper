@@ -20,6 +20,7 @@ import type { ShopInventoryItem, ShopSaveState } from '../../types/shop'
 import { normalizeLegacyGradingText } from '../../lib/shopStorage'
 import { PokemonCardView } from '../PokemonCardView'
 import { AceSlabView } from './AceSlabView'
+import { SealedProductArtwork } from './SealedProductArtwork'
 
 interface ShopSellTabProps {
   shopState: ShopSaveState
@@ -126,12 +127,19 @@ export function ShopSellTab({
                           setName={item.setName}
                           card={item.card}
                           packArtUrl={item.packArtUrl}
+                          etbArtUrl={item.etbArtUrl}
+                          sealedFormat={item.sealedFormat}
                           size="sm"
                         />
                       ) : item.itemType === 'sealed_pack' ? (
-                        <div className="shop-vault-pack-thumb">
-                          <img src={item.packArtUrl} alt={title} loading="lazy" />
-                        </div>
+                        <SealedProductArtwork
+                          format={item.sealedFormat || 'pack'}
+                          packArtUrl={item.packArtUrl}
+                          etbArtUrl={item.etbArtUrl}
+                          alt={title}
+                          size="md"
+                          showBadge={item.sealedFormat === 'etb' || item.sealedFormat === 'box'}
+                        />
                       ) : item.card ? (
                         <div className="clear-toploader">
                           <div className="clear-toploader-slot" aria-hidden="true" />

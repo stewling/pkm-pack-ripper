@@ -131,7 +131,9 @@
       "chaseCardUrl": "/assets-cache/chase/me06.webp",
       "realPackFrontUrl": "/assets-cache/packs/me06.jpg",
       "logoUrl": "/assets-cache/logos/me06.webp",
-      "symbolUrl": "/assets-cache/symbols/me06.webp"
+      "symbolUrl": "/assets-cache/symbols/me06.webp",
+      "etbArtUrl": "/assets-cache/etbs/me06.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "30th",
@@ -143,7 +145,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/696613_in_600x600.jpg",
       "chaseCardUrl": "/assets-cache/chase/30th.webp",
       "realPackFrontUrl": "/assets-cache/packs/30th.jpg",
-      "logoUrl": "/assets-cache/logos/30th.webp"
+      "logoUrl": "/assets-cache/logos/30th.webp",
+      "etbArtUrl": "/assets-cache/etbs/30th.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "me05",
@@ -155,7 +159,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692944_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/me05.webp",
       "chaseCardUrl": "/assets-cache/chase/me05.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me05.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me05.jpg",
+      "etbArtUrl": "/assets-cache/etbs/me05.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "me04",
@@ -168,7 +174,9 @@
       "logoUrl": "/assets-cache/logos/me04.webp",
       "symbolUrl": "/assets-cache/symbols/me04.webp",
       "chaseCardUrl": "/assets-cache/chase/me04.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me04.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me04.jpg",
+      "etbArtUrl": "/assets-cache/etbs/me04.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "me03",
@@ -180,7 +188,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/672398_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/me03.webp",
       "chaseCardUrl": "/assets-cache/chase/me03.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me03.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me03.jpg",
+      "etbArtUrl": "/assets-cache/etbs/me03.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "me02.5",
@@ -193,7 +203,9 @@
       "logoUrl": "/assets-cache/logos/me02.5.webp",
       "symbolUrl": "/assets-cache/symbols/me02.5.webp",
       "chaseCardUrl": "/assets-cache/chase/me02.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me02.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me02.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/me02.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "me02",
@@ -205,7 +217,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/654144_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/me02.webp",
       "chaseCardUrl": "/assets-cache/chase/me02.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me02.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me02.jpg",
+      "etbArtUrl": "/assets-cache/etbs/me02.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "me01",
@@ -218,7 +232,9 @@
       "logoUrl": "/assets-cache/logos/me01.webp",
       "symbolUrl": "/assets-cache/symbols/me01.webp",
       "chaseCardUrl": "/assets-cache/chase/me01.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me01.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me01.jpg",
+      "etbArtUrl": "/assets-cache/etbs/me01.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv10.5w",
@@ -231,7 +247,9 @@
       "logoUrl": "/assets-cache/logos/sv10.5w.webp",
       "symbolUrl": "/assets-cache/symbols/sv10.5w.webp",
       "chaseCardUrl": "/assets-cache/chase/sv10.5w.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv10.5w.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv10.5w.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv10.5w.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sv10.5b",
@@ -244,7 +262,9 @@
       "logoUrl": "/assets-cache/logos/sv10.5b.webp",
       "symbolUrl": "/assets-cache/symbols/sv10.5b.webp",
       "chaseCardUrl": "/assets-cache/chase/sv10.5b.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv10.5b.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv10.5b.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv10.5b.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sv10",
@@ -257,7 +277,9 @@
       "logoUrl": "/assets-cache/logos/sv10.webp",
       "symbolUrl": "/assets-cache/symbols/sv10.webp",
       "chaseCardUrl": "/assets-cache/chase/sv10.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv10.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv10.jpg",
+      "hasBoosterBox": true,
+      "etbArtUrl": "/assets-cache/etbs/sv10.webp"
     },
     {
       "id": "sv09",
@@ -269,7 +291,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/610935_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/sv09.webp",
       "chaseCardUrl": "/assets-cache/chase/sv09.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv09.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv09.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv09.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv08.5",
@@ -281,7 +305,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593294_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/sv08.5.webp",
       "chaseCardUrl": "/assets-cache/chase/sv08.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv08.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv08.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv08.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sv08",
@@ -293,7 +319,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/565604_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/sv08.webp",
       "chaseCardUrl": "/assets-cache/chase/sv08.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv08.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv08.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv08.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv07",
@@ -305,7 +333,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/557331_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/sv07.webp",
       "chaseCardUrl": "/assets-cache/chase/sv07.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv07.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv07.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv07.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv06.5",
@@ -318,7 +348,9 @@
       "logoUrl": "/assets-cache/logos/sv06.5.webp",
       "symbolUrl": "/assets-cache/symbols/sv06.5.webp",
       "chaseCardUrl": "/assets-cache/chase/sv06.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv06.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv06.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv06.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sv06",
@@ -331,7 +363,9 @@
       "logoUrl": "/assets-cache/logos/sv06.webp",
       "symbolUrl": "/assets-cache/symbols/sv06.webp",
       "chaseCardUrl": "/assets-cache/chase/sv06.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv06.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv06.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv06.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv05",
@@ -344,7 +378,9 @@
       "symbolUrl": "/assets-cache/symbols/sv05.webp",
       "chaseCardUrl": "/assets-cache/chase/sv05.webp",
       "realPackFrontUrl": "/assets-cache/packs/sv05.jpg",
-      "logoUrl": "/assets-cache/logos/sv05.webp"
+      "logoUrl": "/assets-cache/logos/sv05.webp",
+      "etbArtUrl": "/assets-cache/etbs/sv05.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv04.5",
@@ -356,7 +392,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/528038_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/sv04.5.webp",
       "chaseCardUrl": "/assets-cache/chase/sv04.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv04.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv04.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv04.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sv04",
@@ -369,7 +407,9 @@
       "logoUrl": "/assets-cache/logos/sv04.webp",
       "symbolUrl": "/assets-cache/symbols/sv04.webp",
       "chaseCardUrl": "/assets-cache/chase/sv04.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv04.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv04.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv04.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv03.5",
@@ -382,7 +422,9 @@
       "logoUrl": "/assets-cache/logos/sv03.5.webp",
       "symbolUrl": "/assets-cache/symbols/sv03.5.webp",
       "chaseCardUrl": "/assets-cache/chase/sv03.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv03.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv03.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv03.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sv03",
@@ -395,7 +437,9 @@
       "logoUrl": "/assets-cache/logos/sv03.webp",
       "symbolUrl": "/assets-cache/symbols/sv03.webp",
       "chaseCardUrl": "/assets-cache/chase/sv03.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv03.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv03.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv03.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv02",
@@ -408,7 +452,9 @@
       "logoUrl": "/assets-cache/logos/sv02.webp",
       "symbolUrl": "/assets-cache/symbols/sv02.webp",
       "chaseCardUrl": "/assets-cache/chase/sv02.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv02.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv02.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv02.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sv01",
@@ -421,7 +467,9 @@
       "logoUrl": "/assets-cache/logos/sv01.webp",
       "symbolUrl": "/assets-cache/symbols/sv01.webp",
       "chaseCardUrl": "/assets-cache/chase/sv01.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv01.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv01.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sv01.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh12.5",
@@ -434,7 +482,9 @@
       "logoUrl": "/assets-cache/logos/swsh12.5.webp",
       "symbolUrl": "/assets-cache/symbols/swsh12.5.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh12.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh12.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh12.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh12.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "swsh12",
@@ -447,7 +497,9 @@
       "logoUrl": "/assets-cache/logos/swsh12.webp",
       "symbolUrl": "/assets-cache/symbols/swsh12.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh12.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh12.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh12.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh12.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh11",
@@ -459,7 +511,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/277325_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/swsh11.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh11.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh11.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh11.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh11.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh10.5",
@@ -472,7 +526,9 @@
       "logoUrl": "/assets-cache/logos/swsh10.5.webp",
       "symbolUrl": "/assets-cache/symbols/swsh10.5.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh10.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh10.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh10.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh10.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "swsh10",
@@ -485,7 +541,9 @@
       "logoUrl": "/assets-cache/logos/swsh10.webp",
       "symbolUrl": "/assets-cache/symbols/swsh10.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh10.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh10.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh10.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh10.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh9",
@@ -498,7 +556,9 @@
       "logoUrl": "/assets-cache/logos/swsh9.webp",
       "symbolUrl": "/assets-cache/symbols/swsh9.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh9.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh9.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh9.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh9.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh8",
@@ -511,7 +571,9 @@
       "logoUrl": "/assets-cache/logos/swsh8.webp",
       "symbolUrl": "/assets-cache/symbols/swsh8.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh8.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh8.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh8.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh8.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "cel25",
@@ -524,7 +586,9 @@
       "logoUrl": "/assets-cache/logos/cel25.webp",
       "symbolUrl": "/assets-cache/symbols/cel25.webp",
       "chaseCardUrl": "/assets-cache/chase/cel25.webp",
-      "realPackFrontUrl": "/assets-cache/packs/cel25.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/cel25.jpg",
+      "etbArtUrl": "/assets-cache/etbs/cel25.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "swsh7",
@@ -537,7 +601,9 @@
       "logoUrl": "/assets-cache/logos/swsh7.webp",
       "symbolUrl": "/assets-cache/symbols/swsh7.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh7.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh7.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh7.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh7.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh6",
@@ -550,7 +616,9 @@
       "logoUrl": "/assets-cache/logos/swsh6.webp",
       "symbolUrl": "/assets-cache/symbols/swsh6.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh6.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh6.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh6.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh6.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh5",
@@ -563,7 +631,9 @@
       "logoUrl": "/assets-cache/logos/swsh5.webp",
       "symbolUrl": "/assets-cache/symbols/swsh5.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "swsh4.5",
@@ -576,7 +646,9 @@
       "logoUrl": "/assets-cache/logos/swsh4.5.webp",
       "symbolUrl": "/assets-cache/symbols/swsh4.5.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh4.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh4.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh4.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh4.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "swsh4",
@@ -588,7 +660,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/221312_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/swsh4.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh4.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh4.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh3.5",
@@ -601,7 +675,9 @@
       "logoUrl": "/assets-cache/logos/swsh3.5.webp",
       "symbolUrl": "/assets-cache/symbols/swsh3.5.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh3.5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh3.5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh3.5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh3.5.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "swsh3",
@@ -614,7 +690,9 @@
       "logoUrl": "/assets-cache/logos/swsh3.webp",
       "symbolUrl": "/assets-cache/symbols/swsh3.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh3.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh3.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh2",
@@ -627,7 +705,9 @@
       "logoUrl": "/assets-cache/logos/swsh2.webp",
       "symbolUrl": "/assets-cache/symbols/swsh2.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh2.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh2.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "swsh1",
@@ -640,7 +720,9 @@
       "logoUrl": "/assets-cache/logos/swsh1.webp",
       "symbolUrl": "/assets-cache/symbols/swsh1.webp",
       "chaseCardUrl": "/assets-cache/chase/swsh1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/swsh1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/swsh1.jpg",
+      "etbArtUrl": "/assets-cache/etbs/swsh1.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm12",
@@ -653,7 +735,9 @@
       "logoUrl": "/assets-cache/logos/sm12.webp",
       "symbolUrl": "/assets-cache/symbols/sm12.webp",
       "chaseCardUrl": "/assets-cache/chase/sm12.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm12.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm12.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm12.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm115",
@@ -666,7 +750,9 @@
       "logoUrl": "/assets-cache/logos/sm115.webp",
       "symbolUrl": "/assets-cache/symbols/sm115.webp",
       "chaseCardUrl": "/assets-cache/chase/sm115.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm115.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm115.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm115.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "sm11",
@@ -678,7 +764,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/191883_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/sm11.webp",
       "chaseCardUrl": "/assets-cache/chase/sm11.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm11.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm11.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm11.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm10",
@@ -691,7 +779,9 @@
       "logoUrl": "/assets-cache/logos/sm10.webp",
       "symbolUrl": "/assets-cache/symbols/sm10.webp",
       "chaseCardUrl": "/assets-cache/chase/sm10.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm10.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm10.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm10.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "det1",
@@ -704,7 +794,8 @@
       "logoUrl": "/assets-cache/logos/det1.webp",
       "symbolUrl": "/assets-cache/symbols/det1.webp",
       "chaseCardUrl": "/assets-cache/chase/det1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/det1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/det1.jpg",
+      "hasBoosterBox": false
     },
     {
       "id": "sm9",
@@ -717,7 +808,9 @@
       "logoUrl": "/assets-cache/logos/sm9.webp",
       "symbolUrl": "/assets-cache/symbols/sm9.webp",
       "chaseCardUrl": "/assets-cache/chase/sm9.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm9.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm9.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm9.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm8",
@@ -730,7 +823,9 @@
       "logoUrl": "/assets-cache/logos/sm8.webp",
       "symbolUrl": "/assets-cache/symbols/sm8.webp",
       "chaseCardUrl": "/assets-cache/chase/sm8.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm8.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm8.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm8.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm7",
@@ -743,7 +838,9 @@
       "logoUrl": "/assets-cache/logos/sm7.webp",
       "symbolUrl": "/assets-cache/symbols/sm7.webp",
       "chaseCardUrl": "/assets-cache/chase/sm7.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm7.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm7.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm7.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm6",
@@ -756,7 +853,9 @@
       "logoUrl": "/assets-cache/logos/sm6.webp",
       "symbolUrl": "/assets-cache/symbols/sm6.webp",
       "chaseCardUrl": "/assets-cache/chase/sm6.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm6.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm6.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm6.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm5",
@@ -769,7 +868,9 @@
       "logoUrl": "/assets-cache/logos/sm5.webp",
       "symbolUrl": "/assets-cache/symbols/sm5.webp",
       "chaseCardUrl": "/assets-cache/chase/sm5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm5.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm4",
@@ -782,7 +883,9 @@
       "logoUrl": "/assets-cache/logos/sm4.webp",
       "symbolUrl": "/assets-cache/symbols/sm4.webp",
       "chaseCardUrl": "/assets-cache/chase/sm4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm4.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm4.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm3",
@@ -795,7 +898,9 @@
       "logoUrl": "/assets-cache/logos/sm3.webp",
       "symbolUrl": "/assets-cache/symbols/sm3.webp",
       "chaseCardUrl": "/assets-cache/chase/sm3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm3.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm3.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm2",
@@ -808,7 +913,9 @@
       "logoUrl": "/assets-cache/logos/sm2.webp",
       "symbolUrl": "/assets-cache/symbols/sm2.webp",
       "chaseCardUrl": "/assets-cache/chase/sm2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm2.jpg",
+      "etbArtUrl": "/assets-cache/etbs/sm2.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "sm1",
@@ -821,7 +928,9 @@
       "logoUrl": "/assets-cache/logos/sm1.webp",
       "symbolUrl": "/assets-cache/symbols/sm1.webp",
       "chaseCardUrl": "/assets-cache/chase/sm1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sm1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sm1.jpg",
+      "hasBoosterBox": true,
+      "etbArtUrl": "/assets-cache/etbs/sm1.webp"
     },
     {
       "id": "xy12",
@@ -834,7 +943,9 @@
       "logoUrl": "/assets-cache/logos/xy12.webp",
       "symbolUrl": "/assets-cache/symbols/xy12.webp",
       "chaseCardUrl": "/assets-cache/chase/xy12.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy12.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy12.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy12.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "xy11",
@@ -847,7 +958,9 @@
       "logoUrl": "/assets-cache/logos/xy11.webp",
       "symbolUrl": "/assets-cache/symbols/xy11.webp",
       "chaseCardUrl": "/assets-cache/chase/xy11.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy11.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy11.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy11.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy10",
@@ -860,7 +973,9 @@
       "logoUrl": "/assets-cache/logos/xy10.webp",
       "symbolUrl": "/assets-cache/symbols/xy10.webp",
       "chaseCardUrl": "/assets-cache/chase/xy10.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy10.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy10.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy10.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "g1",
@@ -872,7 +987,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/187238_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/g1.webp",
       "chaseCardUrl": "/assets-cache/chase/g1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/g1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/g1.jpg",
+      "etbArtUrl": "/assets-cache/etbs/g1.webp",
+      "hasBoosterBox": false
     },
     {
       "id": "xy9",
@@ -885,7 +1002,9 @@
       "logoUrl": "/assets-cache/logos/xy9.webp",
       "symbolUrl": "/assets-cache/symbols/xy9.webp",
       "chaseCardUrl": "/assets-cache/chase/xy9.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy9.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy9.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy9.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy8",
@@ -897,7 +1016,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/107666_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/xy8.webp",
       "chaseCardUrl": "/assets-cache/chase/xy8.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy8.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy8.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy8.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy7",
@@ -910,7 +1031,9 @@
       "logoUrl": "/assets-cache/logos/xy7.webp",
       "symbolUrl": "/assets-cache/symbols/xy7.webp",
       "chaseCardUrl": "/assets-cache/chase/xy7.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy7.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy7.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy7.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy6",
@@ -923,7 +1046,9 @@
       "logoUrl": "/assets-cache/logos/xy6.webp",
       "symbolUrl": "/assets-cache/symbols/xy6.webp",
       "chaseCardUrl": "/assets-cache/chase/xy6.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy6.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy6.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy6.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "dc1",
@@ -936,7 +1061,8 @@
       "logoUrl": "/assets-cache/logos/dc1.webp",
       "symbolUrl": "/assets-cache/symbols/dc1.webp",
       "chaseCardUrl": "/assets-cache/chase/dc1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dc1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dc1.jpg",
+      "hasBoosterBox": false
     },
     {
       "id": "xy5",
@@ -949,7 +1075,9 @@
       "logoUrl": "/assets-cache/logos/xy5.webp",
       "symbolUrl": "/assets-cache/symbols/xy5.webp",
       "chaseCardUrl": "/assets-cache/chase/xy5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy5.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy5.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy4",
@@ -962,7 +1090,9 @@
       "logoUrl": "/assets-cache/logos/xy4.webp",
       "symbolUrl": "/assets-cache/symbols/xy4.webp",
       "chaseCardUrl": "/assets-cache/chase/xy4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy4.jpg",
+      "etbArtUrl": "/assets-cache/etbs/xy4.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy3",
@@ -975,7 +1105,9 @@
       "symbolUrl": "/assets-cache/symbols/xy3.webp",
       "chaseCardUrl": "/assets-cache/chase/xy3.webp",
       "realPackFrontUrl": "/assets-cache/packs/xy3.jpg",
-      "logoUrl": "/assets-cache/logos/xy3.webp"
+      "logoUrl": "/assets-cache/logos/xy3.webp",
+      "etbArtUrl": "/assets-cache/etbs/xy3.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "xy2",
@@ -988,7 +1120,8 @@
       "logoUrl": "/assets-cache/logos/xy2.webp",
       "symbolUrl": "/assets-cache/symbols/xy2.webp",
       "chaseCardUrl": "/assets-cache/chase/xy2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "xy1",
@@ -1000,7 +1133,9 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/91602_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/xy1.webp",
       "chaseCardUrl": "/assets-cache/chase/xy1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy1.jpg",
+      "hasBoosterBox": true,
+      "etbArtUrl": "/assets-cache/etbs/xy1.webp"
     },
     {
       "id": "bw11",
@@ -1013,7 +1148,8 @@
       "logoUrl": "/assets-cache/logos/bw11.webp",
       "symbolUrl": "/assets-cache/symbols/bw11.webp",
       "chaseCardUrl": "/assets-cache/chase/bw11.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw11.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw11.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw10",
@@ -1026,7 +1162,8 @@
       "logoUrl": "/assets-cache/logos/bw10.webp",
       "symbolUrl": "/assets-cache/symbols/bw10.webp",
       "chaseCardUrl": "/assets-cache/chase/bw10.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw10.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw10.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw9",
@@ -1038,7 +1175,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98517_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/bw9.webp",
       "chaseCardUrl": "/assets-cache/chase/bw9.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw9.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw9.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw8",
@@ -1051,7 +1189,8 @@
       "logoUrl": "/assets-cache/logos/bw8.webp",
       "symbolUrl": "/assets-cache/symbols/bw8.webp",
       "chaseCardUrl": "/assets-cache/chase/bw8.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw8.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw8.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw7",
@@ -1064,7 +1203,8 @@
       "logoUrl": "/assets-cache/logos/bw7.webp",
       "symbolUrl": "/assets-cache/symbols/bw7.webp",
       "chaseCardUrl": "/assets-cache/chase/bw7.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw7.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw7.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dv1",
@@ -1077,7 +1217,8 @@
       "logoUrl": "/assets-cache/logos/dv1.webp",
       "symbolUrl": "/assets-cache/symbols/dv1.webp",
       "chaseCardUrl": "/assets-cache/chase/dv1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dv1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dv1.jpg",
+      "hasBoosterBox": false
     },
     {
       "id": "bw6",
@@ -1090,7 +1231,8 @@
       "logoUrl": "/assets-cache/logos/bw6.webp",
       "symbolUrl": "/assets-cache/symbols/bw6.webp",
       "chaseCardUrl": "/assets-cache/chase/bw6.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw6.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw6.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw5",
@@ -1102,7 +1244,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98521_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/bw5.webp",
       "chaseCardUrl": "/assets-cache/chase/bw5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw5.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw4",
@@ -1115,7 +1258,8 @@
       "logoUrl": "/assets-cache/logos/bw4.webp",
       "symbolUrl": "/assets-cache/symbols/bw4.webp",
       "chaseCardUrl": "/assets-cache/chase/bw4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw3",
@@ -1128,7 +1272,8 @@
       "logoUrl": "/assets-cache/logos/bw3.webp",
       "symbolUrl": "/assets-cache/symbols/bw3.webp",
       "chaseCardUrl": "/assets-cache/chase/bw3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw3.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw2",
@@ -1140,7 +1285,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98549_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/bw2.webp",
       "chaseCardUrl": "/assets-cache/chase/bw2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "bw1",
@@ -1153,7 +1299,8 @@
       "logoUrl": "/assets-cache/logos/bw1.webp",
       "symbolUrl": "/assets-cache/symbols/bw1.webp",
       "chaseCardUrl": "/assets-cache/chase/bw1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/bw1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/bw1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "col1",
@@ -1166,7 +1313,8 @@
       "logoUrl": "/assets-cache/logos/col1.webp",
       "symbolUrl": "/assets-cache/symbols/col1.webp",
       "chaseCardUrl": "/assets-cache/chase/col1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/col1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/col1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "hgss4",
@@ -1179,7 +1327,8 @@
       "logoUrl": "/assets-cache/logos/hgss4.webp",
       "symbolUrl": "/assets-cache/symbols/hgss4.webp",
       "chaseCardUrl": "/assets-cache/chase/hgss4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/hgss4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/hgss4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "hgss3",
@@ -1192,7 +1341,8 @@
       "symbolUrl": "/assets-cache/symbols/hgss3.webp",
       "chaseCardUrl": "/assets-cache/chase/hgss3.webp",
       "realPackFrontUrl": "/assets-cache/packs/hgss3.jpg",
-      "logoUrl": "/assets-cache/logos/hgss3.webp"
+      "logoUrl": "/assets-cache/logos/hgss3.webp",
+      "hasBoosterBox": true
     },
     {
       "id": "hgss2",
@@ -1205,7 +1355,8 @@
       "logoUrl": "/assets-cache/logos/hgss2.webp",
       "symbolUrl": "/assets-cache/symbols/hgss2.webp",
       "chaseCardUrl": "/assets-cache/chase/hgss2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/hgss2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/hgss2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "hgss1",
@@ -1218,7 +1369,8 @@
       "logoUrl": "/assets-cache/logos/hgss1.webp",
       "symbolUrl": "/assets-cache/symbols/hgss1.webp",
       "chaseCardUrl": "/assets-cache/chase/hgss1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/hgss1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/hgss1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "pl4",
@@ -1230,7 +1382,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98594_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/pl4.webp",
       "chaseCardUrl": "/assets-cache/chase/pl4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/pl4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/pl4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "pl3",
@@ -1243,7 +1396,8 @@
       "logoUrl": "/assets-cache/logos/pl3.webp",
       "symbolUrl": "/assets-cache/symbols/pl3.webp",
       "chaseCardUrl": "/assets-cache/chase/pl3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/pl3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/pl3.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "pl2",
@@ -1255,7 +1409,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98542_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/pl2.webp",
       "chaseCardUrl": "/assets-cache/chase/pl2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/pl2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/pl2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "pl1",
@@ -1267,7 +1422,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98591_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/pl1.webp",
       "chaseCardUrl": "/assets-cache/chase/pl1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/pl1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/pl1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp7",
@@ -1280,7 +1436,8 @@
       "logoUrl": "/assets-cache/logos/dp7.webp",
       "symbolUrl": "/assets-cache/symbols/dp7.webp",
       "chaseCardUrl": "/assets-cache/chase/dp7.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp7.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp7.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp6",
@@ -1292,7 +1449,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98537_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/dp6.webp",
       "chaseCardUrl": "/assets-cache/chase/dp6.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp6.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp6.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp5",
@@ -1305,7 +1463,8 @@
       "logoUrl": "/assets-cache/logos/dp5.webp",
       "symbolUrl": "/assets-cache/symbols/dp5.webp",
       "chaseCardUrl": "/assets-cache/chase/dp5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp5.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp4",
@@ -1318,7 +1477,8 @@
       "logoUrl": "/assets-cache/logos/dp4.webp",
       "symbolUrl": "/assets-cache/symbols/dp4.webp",
       "chaseCardUrl": "/assets-cache/chase/dp4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp3",
@@ -1331,7 +1491,8 @@
       "logoUrl": "/assets-cache/logos/dp3.webp",
       "symbolUrl": "/assets-cache/symbols/dp3.webp",
       "chaseCardUrl": "/assets-cache/chase/dp3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp3.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp2",
@@ -1343,7 +1504,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98561_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/dp2.webp",
       "chaseCardUrl": "/assets-cache/chase/dp2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "dp1",
@@ -1356,7 +1518,8 @@
       "logoUrl": "/assets-cache/logos/dp1.webp",
       "symbolUrl": "/assets-cache/symbols/dp1.webp",
       "chaseCardUrl": "/assets-cache/chase/dp1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/dp1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/dp1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex16",
@@ -1369,7 +1532,8 @@
       "logoUrl": "/assets-cache/logos/ex16.webp",
       "symbolUrl": "/assets-cache/symbols/ex16.webp",
       "chaseCardUrl": "/assets-cache/chase/ex16.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex16.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex16.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex15",
@@ -1382,7 +1546,8 @@
       "logoUrl": "/assets-cache/logos/ex15.webp",
       "symbolUrl": "/assets-cache/symbols/ex15.webp",
       "chaseCardUrl": "/assets-cache/chase/ex15.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex15.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex15.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex14",
@@ -1395,7 +1560,8 @@
       "logoUrl": "/assets-cache/logos/ex14.webp",
       "symbolUrl": "/assets-cache/symbols/ex14.webp",
       "chaseCardUrl": "/assets-cache/chase/ex14.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex14.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex14.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex13",
@@ -1408,7 +1574,8 @@
       "logoUrl": "/assets-cache/logos/ex13.webp",
       "symbolUrl": "/assets-cache/symbols/ex13.webp",
       "chaseCardUrl": "/assets-cache/chase/ex13.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex13.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex13.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex12",
@@ -1421,7 +1588,8 @@
       "logoUrl": "/assets-cache/logos/ex12.webp",
       "symbolUrl": "/assets-cache/symbols/ex12.webp",
       "chaseCardUrl": "/assets-cache/chase/ex12.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex12.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex12.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex11",
@@ -1434,7 +1602,8 @@
       "logoUrl": "/assets-cache/logos/ex11.webp",
       "symbolUrl": "/assets-cache/symbols/ex11.webp",
       "chaseCardUrl": "/assets-cache/chase/ex11.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex11.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex11.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex10",
@@ -1447,7 +1616,8 @@
       "logoUrl": "/assets-cache/logos/ex10.webp",
       "symbolUrl": "/assets-cache/symbols/ex10.webp",
       "chaseCardUrl": "/assets-cache/chase/ex10.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex10.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex10.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex9",
@@ -1460,7 +1630,8 @@
       "logoUrl": "/assets-cache/logos/ex9.webp",
       "symbolUrl": "/assets-cache/symbols/ex9.webp",
       "chaseCardUrl": "/assets-cache/chase/ex9.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex9.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex9.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex8",
@@ -1473,7 +1644,8 @@
       "logoUrl": "/assets-cache/logos/ex8.webp",
       "symbolUrl": "/assets-cache/symbols/ex8.webp",
       "chaseCardUrl": "/assets-cache/chase/ex8.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex8.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex8.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex7",
@@ -1486,7 +1658,8 @@
       "logoUrl": "/assets-cache/logos/ex7.webp",
       "symbolUrl": "/assets-cache/symbols/ex7.webp",
       "chaseCardUrl": "/assets-cache/chase/ex7.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex7.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex7.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex6",
@@ -1499,7 +1672,8 @@
       "logoUrl": "/assets-cache/logos/ex6.webp",
       "symbolUrl": "/assets-cache/symbols/ex6.webp",
       "chaseCardUrl": "/assets-cache/chase/ex6.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex6.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex6.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex5",
@@ -1512,7 +1686,8 @@
       "logoUrl": "/assets-cache/logos/ex5.webp",
       "symbolUrl": "/assets-cache/symbols/ex5.webp",
       "chaseCardUrl": "/assets-cache/chase/ex5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex5.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex4",
@@ -1525,7 +1700,8 @@
       "logoUrl": "/assets-cache/logos/ex4.webp",
       "symbolUrl": "/assets-cache/symbols/ex4.webp",
       "chaseCardUrl": "/assets-cache/chase/ex4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex3",
@@ -1538,7 +1714,8 @@
       "logoUrl": "/assets-cache/logos/ex3.webp",
       "symbolUrl": "/assets-cache/symbols/ex3.webp",
       "chaseCardUrl": "/assets-cache/chase/ex3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex3.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex2",
@@ -1551,7 +1728,8 @@
       "logoUrl": "/assets-cache/logos/ex2.webp",
       "symbolUrl": "/assets-cache/symbols/ex2.webp",
       "chaseCardUrl": "/assets-cache/chase/ex2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ex1",
@@ -1564,7 +1742,8 @@
       "logoUrl": "/assets-cache/logos/ex1.webp",
       "symbolUrl": "/assets-cache/symbols/ex1.webp",
       "chaseCardUrl": "/assets-cache/chase/ex1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ex1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ex1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "ecard3",
@@ -1577,7 +1756,8 @@
       "logoUrl": "/assets-cache/logos/ecard3.webp",
       "symbolUrl": "/assets-cache/symbols/ecard3.webp",
       "chaseCardUrl": "/assets-cache/chase/ecard3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ecard3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ecard3.jpg",
+      "hasBoosterBox": false
     },
     {
       "id": "ecard2",
@@ -1590,7 +1770,8 @@
       "logoUrl": "/assets-cache/logos/ecard2.webp",
       "symbolUrl": "/assets-cache/symbols/ecard2.webp",
       "chaseCardUrl": "/assets-cache/chase/ecard2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ecard2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ecard2.jpg",
+      "hasBoosterBox": false
     },
     {
       "id": "ecard1",
@@ -1603,7 +1784,8 @@
       "logoUrl": "/assets-cache/logos/ecard1.webp",
       "symbolUrl": "/assets-cache/symbols/ecard1.webp",
       "chaseCardUrl": "/assets-cache/chase/ecard1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/ecard1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/ecard1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "lc",
@@ -1616,7 +1798,8 @@
       "logoUrl": "/assets-cache/logos/lc.webp",
       "symbolUrl": "/assets-cache/symbols/lc.webp",
       "chaseCardUrl": "/assets-cache/chase/lc.webp",
-      "realPackFrontUrl": "/assets-cache/packs/lc.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/lc.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "neo4",
@@ -1629,7 +1812,8 @@
       "logoUrl": "/assets-cache/logos/neo4.webp",
       "symbolUrl": "/assets-cache/symbols/neo4.webp",
       "chaseCardUrl": "/assets-cache/chase/neo4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/neo4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/neo4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "neo3",
@@ -1642,7 +1826,8 @@
       "logoUrl": "/assets-cache/logos/neo3.webp",
       "symbolUrl": "/assets-cache/symbols/neo3.webp",
       "chaseCardUrl": "/assets-cache/chase/neo3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/neo3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/neo3.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "neo2",
@@ -1655,7 +1840,8 @@
       "logoUrl": "/assets-cache/logos/neo2.webp",
       "symbolUrl": "/assets-cache/symbols/neo2.webp",
       "chaseCardUrl": "/assets-cache/chase/neo2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/neo2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/neo2.jpg",
+      "hasBoosterBox": false
     },
     {
       "id": "neo1",
@@ -1668,7 +1854,8 @@
       "logoUrl": "/assets-cache/logos/neo1.webp",
       "symbolUrl": "/assets-cache/symbols/neo1.webp",
       "chaseCardUrl": "/assets-cache/chase/neo1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/neo1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/neo1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "gym2",
@@ -1681,7 +1868,8 @@
       "logoUrl": "/assets-cache/logos/gym2.webp",
       "symbolUrl": "/assets-cache/symbols/gym2.webp",
       "chaseCardUrl": "/assets-cache/chase/gym2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/gym2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/gym2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "gym1",
@@ -1694,7 +1882,8 @@
       "logoUrl": "/assets-cache/logos/gym1.webp",
       "symbolUrl": "/assets-cache/symbols/gym1.webp",
       "chaseCardUrl": "/assets-cache/chase/gym1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/gym1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/gym1.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "base5",
@@ -1706,7 +1895,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138135_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/base5.webp",
       "chaseCardUrl": "/assets-cache/chase/base5.webp",
-      "realPackFrontUrl": "/assets-cache/packs/base5.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/base5.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "base4",
@@ -1719,7 +1909,8 @@
       "logoUrl": "/assets-cache/logos/base4.webp",
       "symbolUrl": "/assets-cache/symbols/base4.webp",
       "chaseCardUrl": "/assets-cache/chase/base4.webp",
-      "realPackFrontUrl": "/assets-cache/packs/base4.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/base4.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "base3",
@@ -1732,7 +1923,8 @@
       "logoUrl": "/assets-cache/logos/base3.webp",
       "symbolUrl": "/assets-cache/symbols/base3.webp",
       "chaseCardUrl": "/assets-cache/chase/base3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/base3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/base3.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "base2",
@@ -1744,7 +1936,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138129_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/base2.webp",
       "chaseCardUrl": "/assets-cache/chase/base2.webp",
-      "realPackFrontUrl": "/assets-cache/packs/base2.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/base2.jpg",
+      "hasBoosterBox": true
     },
     {
       "id": "base1",
@@ -1756,7 +1949,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/138130_in_600x600.jpg",
       "logoUrl": "/assets-cache/logos/base1.webp",
       "chaseCardUrl": "/assets-cache/chase/base1.webp",
-      "realPackFrontUrl": "/assets-cache/packs/base1.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/base1.jpg",
+      "hasBoosterBox": true
     }
   ]
 }

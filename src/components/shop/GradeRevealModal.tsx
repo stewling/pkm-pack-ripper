@@ -86,6 +86,8 @@ export function GradeRevealModal({
                 setName={item.setName}
                 card={item.card}
                 packArtUrl={item.packArtUrl}
+                etbArtUrl={item.etbArtUrl}
+                sealedFormat={item.sealedFormat}
                 size="lg"
                 interactive
               />

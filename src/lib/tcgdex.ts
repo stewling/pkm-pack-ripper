@@ -134,6 +134,8 @@ interface CatalogSyncFile {
     symbolUrl?: string
     chaseCardUrl?: string
     realPackFrontUrl?: string
+    etbArtUrl?: string
+    hasBoosterBox?: boolean
   }>
 }
 
@@ -474,7 +476,14 @@ export async function ensureAllBoosterSets(
     const serverNewIds = new Set<string>(serverSync?.newlyAddedSetIds ?? [])
     const serverSetAssets = new Map<
       string,
-      { logoUrl?: string; symbolUrl?: string; chaseCardUrl?: string; realPackFrontUrl?: string }
+      {
+        logoUrl?: string
+        symbolUrl?: string
+        chaseCardUrl?: string
+        realPackFrontUrl?: string
+        etbArtUrl?: string
+        hasBoosterBox?: boolean
+      }
     >()
     for (const s of serverSync?.sets ?? []) {
       if (s.id) {
@@ -483,6 +492,8 @@ export async function ensureAllBoosterSets(
           symbolUrl: s.symbolUrl,
           chaseCardUrl: s.chaseCardUrl,
           realPackFrontUrl: s.realPackFrontUrl,
+          etbArtUrl: s.etbArtUrl,
+          hasBoosterBox: s.hasBoosterBox,
         })
       }
     }
@@ -528,6 +539,8 @@ export async function ensureAllBoosterSets(
           logoUrl: cachedAssets ? cachedAssets.logoUrl : (s.logo ? `${s.logo}.webp` : undefined),
           symbolUrl: cachedAssets ? cachedAssets.symbolUrl : (s.symbol ? `${s.symbol}.webp` : undefined),
           officialPackArtUrl: cachedAssets?.realPackFrontUrl ?? OFFICIAL_SET_PACK_ART[s.id],
+          etbArtUrl: cachedAssets?.etbArtUrl,
+          hasBoosterBox: Boolean(cachedAssets?.hasBoosterBox),
           featuredCardImageUrl,
           defaultTrickMode: seriesMeta.defaultTrickMode,
           accentPrimary: seriesMeta.accentPrimary,

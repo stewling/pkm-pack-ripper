@@ -74,7 +74,10 @@ export function ShopGradingTab({
 
   useEffect(() => {
     let active = true
-    const url = selectedItem?.packArtUrl || selectedItem?.card?.imageUrl
+    const url =
+      (selectedItem?.sealedFormat === 'etb' ? selectedItem.etbArtUrl : undefined) ||
+      selectedItem?.packArtUrl ||
+      selectedItem?.card?.imageUrl
     if (!url) return
     void extractPackArtworkAmbient(url).then((palette) => {
       if (!active || !palette) return
@@ -186,14 +189,25 @@ export function ShopGradingTab({
                       onClick={() => setSelectedId(item.id)}
                     >
                       <img
-                        src={item.card?.lowImageUrl || item.card?.imageUrl || item.packArtUrl}
+                        src={
+                          (item.sealedFormat === 'etb' ? item.etbArtUrl : undefined) ||
+                          item.card?.lowImageUrl ||
+                          item.card?.imageUrl ||
+                          item.packArtUrl
+                        }
                         alt={getItemDisplayName(item)}
                       />
                       <div className="ace-eligible-info">
                         <strong>{getItemDisplayName(item)}</strong>
                         <span>
                           {item.setName} ·{' '}
-                          {item.itemType === 'sealed_pack' ? 'Sealed Pack' : item.condition}
+                          {item.itemType === 'sealed_pack'
+                            ? item.sealedFormat === 'box'
+                              ? 'Sealed Box (36)'
+                              : item.sealedFormat === 'etb'
+                                ? 'Sealed ETB (9)'
+                                : 'Sealed Pack'
+                            : item.condition}
                         </span>
                       </div>
                       <strong className="tabular-nums">{formatGbp(val)}</strong>

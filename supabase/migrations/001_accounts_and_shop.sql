@@ -33,8 +33,8 @@ create table if not exists public.free_rip_stats (
 create table if not exists public.shop_saves (
   user_id uuid primary key references auth.users (id) on delete cascade,
   save_json jsonb not null,
-  cash_gbp numeric(12, 2) not null default 100.00,
-  net_worth_gbp numeric(12, 2) not null default 100.00,
+  cash_gbp numeric(12, 2) not null default 250.00,
+  net_worth_gbp numeric(12, 2) not null default 250.00,
   day_number integer not null default 1 check (day_number >= 1),
   shop_level integer not null default 1 check (shop_level >= 1),
   packs_ripped integer not null default 0,

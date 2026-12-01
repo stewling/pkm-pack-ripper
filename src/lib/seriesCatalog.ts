@@ -32,6 +32,10 @@ export interface BoosterSetOption {
   symbolUrl?: string
   /** Official booster pack scan if available */
   officialPackArtUrl?: string
+  /** Locally cached official Elite Trainer Box photo (only set for sets that actually released an ETB) */
+  etbArtUrl?: string
+  /** True only for sets that actually released a 36-pack Booster Box */
+  hasBoosterBox?: boolean
   /** Signature high-res card artwork from this set for dynamic foil pack cover */
   featuredCardImageUrl?: string
   defaultTrickMode: PackTrickMode
