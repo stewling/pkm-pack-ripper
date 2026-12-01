@@ -60,9 +60,9 @@ export function GradeRevealModal({
           <div className="modal-title-row">
             <Award size={20} />
             <div>
-              <h2>ACE Grading Return</h2>
+              <h2>Stewling Grading Return</h2>
               <p>
-                {grade.labelStyle === 'ace_art' ? 'ACE Art Label Encapsulation' : 'ACE Standard Slab'} ·{' '}
+                {grade.labelStyle === 'ace_art' ? 'Stewling Art Slab Encapsulation' : 'Stewling Slab'} ·{' '}
                 {grade.certNumber}
               </p>
             </div>
@@ -90,7 +90,7 @@ export function GradeRevealModal({
             ) : (
               <div className="grade-blind-box">
                 <Sparkles size={34} />
-                <strong>Inspecting ACE Subgrades...</strong>
+                <strong>Inspecting Stewling Subgrades...</strong>
                 <span>{title}</span>
               </div>
             )}
@@ -119,13 +119,13 @@ export function GradeRevealModal({
             {step >= 5 && (
               <>
                 <div className={`final-grade-callout ${grade.score >= 10 ? 'is-gem10' : ''}`}>
-                  <span className="final-grade-badge tabular-nums">ACE {grade.score}</span>
+                  <span className="final-grade-badge tabular-nums">STEWLING {grade.score}</span>
                   <div>
                     <strong>{getAceGradeLabelText(grade.score)}</strong>
                     <span>
                       {grade.labelStyle === 'ace_art'
-                        ? 'Custom ACE Art Label (+Resale Bonus!)'
-                        : 'ACE Standard Metallic Label'}
+                        ? 'Colourful Stewling Art Slab (+Resale Bonus!)'
+                        : 'Stewling Metallic Collector Slab'}
                     </span>
                   </div>
                 </div>

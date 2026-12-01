@@ -37,21 +37,21 @@ export interface AceTierConfig {
 export const ACE_TIERS: AceTierConfig[] = [
   {
     id: 'economy',
-    label: 'ACE Standard Turnaround',
+    label: 'Stewling Standard',
     days: 4,
     baseFeeGbp: 12,
     tagline: 'Best margin for £15–£60 hits',
   },
   {
     id: 'standard',
-    label: 'ACE Plus',
+    label: 'Stewling Plus',
     days: 2,
     baseFeeGbp: 20,
     tagline: 'Balanced 2-day turnaround',
   },
   {
     id: 'express',
-    label: 'ACE Ultra Express',
+    label: 'Stewling Ultra Express',
     days: 1,
     baseFeeGbp: 35,
     tagline: 'Next-morning slab delivery',
@@ -71,18 +71,18 @@ export const SHOP_UPGRADE_CONFIGS: ShopUpgradeConfig[] = [
   {
     key: 'displayCaseLevel',
     name: 'Display Case Expansion',
-    description: 'List more raw cards, sealed packs & ACE slabs simultaneously.',
+    description: 'List more raw cards, sealed packs & Stewling slabs simultaneously.',
     maxLevel: 3,
     costs: [65, 160, 340],
     levelLabels: ['6 Slots', '12 Slots', '18 Slots', '24 Slots'],
   },
   {
     key: 'aceTradeLevel',
-    name: 'ACE Grading Trade Account',
-    description: 'Discounted ACE submission fees — Lv.2 unlocks FREE ACE Art Labels!',
+    name: 'Stewling Grading Trade Account',
+    description: 'Discounted Stewling Grading fees — Lv.2 unlocks FREE Stewling Art Slabs!',
     maxLevel: 2,
     costs: [95, 240],
-    levelLabels: ['Standard Fees', '-15% ACE Fees', '-25% + Free Art Labels'],
+    levelLabels: ['Standard Fees', '-15% Grading Fees', '-25% + Free Art Slabs'],
   },
   {
     key: 'wholesaleLevel',
@@ -364,9 +364,9 @@ export function rollAceGrade(
     score = clampGrade(Math.min(Math.round(avg), minSub + 1))
   }
 
-  const certNum = `ACE-${Math.floor(100000 + Math.random() * 899999)}`
+  const certNum = `STW-${Math.floor(100000 + Math.random() * 899999)}`
   return {
-    company: 'ACE',
+    company: 'STEWLING',
     score,
     labelStyle,
     subgrades,
@@ -509,7 +509,7 @@ export async function generateDailyCounterListings(
     })
   })
 
-  // 2) Up to 2 Pre-Graded ACE Card Slabs (1 Standard, 1 ACE Art Label!)
+  // 2) Up to 2 Pre-Graded Stewling Card Slabs (1 Standard, 1 Stewling Art Slab!)
   const slabPool = shuffled
     .filter((c) => !rawPool.some((r) => r.card.id === c.card.id))
     .slice(0, 2)
@@ -518,7 +518,7 @@ export async function generateDailyCounterListings(
     const labelStyle: AceLabelStyle = idx === 0 ? 'ace_art' : 'standard'
     const score = idx === 0 ? (Math.random() < 0.55 ? 10 : 9) : Math.random() < 0.5 ? 9 : 8
     const grade: AceGradeInfo = {
-      company: 'ACE',
+      company: 'STEWLING',
       score,
       labelStyle,
       subgrades: {
@@ -527,7 +527,7 @@ export async function generateDailyCounterListings(
         edges: Math.max(7, score - (Math.random() < 0.35 ? 1 : 0)),
         surface: score,
       },
-      certNumber: `ACE-${Math.floor(100000 + Math.random() * 899999)}`,
+      certNumber: `STW-${Math.floor(100000 + Math.random() * 899999)}`,
       gradedDay: Math.max(1, day - 2),
       artAccentPrimary: entry.setOpt.accentPrimary,
       artAccentSecondary: entry.setOpt.accentSecondary,
@@ -547,14 +547,14 @@ export async function generateDailyCounterListings(
       grade,
       marketValueGbp: trueMarket,
       askingPriceGbp: roundGbp(Math.max(8, trueMarket * priceFactor)),
-      tag: labelStyle === 'ace_art' ? `ACE ${score} Art Label` : `ACE ${score} Slab`,
+      tag: labelStyle === 'ace_art' ? `Stewling ${score} Art Slab` : `Stewling ${score} Slab`,
       sellerName: NPC_SELLER_NAMES[(day + idx + 4) % NPC_SELLER_NAMES.length],
       haggled: false,
       sold: false,
     })
   })
 
-  // 3) 1 Pre-Graded ACE Sealed Booster Pack Slab!
+  // 3) 1 Pre-Graded Stewling Sealed Booster Pack Slab!
   const packSlabCandidates = official.filter((s) => getPackPricingGbp(s.id, s.seriesId).todayPriceGbp <= 24)
   const packOpt = pickRandomDistinct(packSlabCandidates.length > 0 ? packSlabCandidates : official, 1)[0]
   if (packOpt) {
@@ -562,11 +562,11 @@ export async function generateDailyCounterListings(
     const score = Math.random() < 0.5 ? 10 : 9
     const labelStyle: AceLabelStyle = Math.random() < 0.6 ? 'ace_art' : 'standard'
     const grade: AceGradeInfo = {
-      company: 'ACE',
+      company: 'STEWLING',
       score,
       labelStyle,
       subgrades: { centering: score, corners: score, edges: score, surface: score },
-      certNumber: `ACE-${Math.floor(100000 + Math.random() * 899999)}`,
+      certNumber: `STW-${Math.floor(100000 + Math.random() * 899999)}`,
       gradedDay: Math.max(1, day - 3),
       artAccentPrimary: packOpt.accentPrimary,
       artAccentSecondary: packOpt.accentSecondary,
@@ -585,7 +585,7 @@ export async function generateDailyCounterListings(
       grade,
       marketValueGbp: trueMarket,
       askingPriceGbp: roundGbp(Math.max(8, trueMarket * (0.86 + Math.random() * 0.14))),
-      tag: `ACE ${score} Graded Pack`,
+      tag: labelStyle === 'ace_art' ? `Stewling ${score} Art Pack` : `Stewling ${score} Graded Pack`,
       sellerName: NPC_SELLER_NAMES[(day + 6) % NPC_SELLER_NAMES.length],
       haggled: false,
       sold: false,
@@ -868,7 +868,7 @@ export function submitItemToAceGrading(
   if (state.cashGbp < feeGbp) {
     return {
       nextState: state,
-      error: `ACE Grading fee is £${feeGbp.toFixed(2)} (you have £${state.cashGbp.toFixed(2)}).`,
+      error: `Stewling Grading fee is £${feeGbp.toFixed(2)} (you have £${state.cashGbp.toFixed(2)}).`,
     }
   }
 
@@ -918,7 +918,7 @@ export function submitItemToAceGrading(
       transactions: appendTx(state.transactions, {
         day: state.day,
         type: 'grading_fee',
-        description: `ACE Grading (${labelStyle === 'ace_art' ? 'Art Label' : 'Standard'}) — ${getItemDisplayName(item)}`,
+        description: `Stewling Grading (${labelStyle === 'ace_art' ? 'Art Slab' : 'Standard Slab'}) — ${getItemDisplayName(item)}`,
         amountGbp: -feeGbp,
       }),
       lastUpdatedAt: Date.now(),
@@ -988,7 +988,7 @@ export function quickSellItem(state: ShopSaveState, inventoryItemId: string): Sh
     transactions: appendTx(state.transactions, {
       day: state.day,
       type: 'sell_quick',
-      description: `Quick-sold ${getItemDisplayName(item)}${item.grade ? ` (ACE ${item.grade.score})` : ''}`,
+      description: `Quick-sold ${getItemDisplayName(item)}${item.grade ? ` (Stewling ${item.grade.score})` : ''}`,
       amountGbp: salePrice,
     }),
     lastUpdatedAt: Date.now(),
@@ -1247,7 +1247,7 @@ export function advanceShopDay(
       totalRev = roundGbp(totalRev + soldPrice)
       xp += 18
       outrightSales.push({
-        itemName: `${getItemDisplayName(item)}${item.grade ? ` (ACE ${item.grade.score})` : ''}`,
+        itemName: `${getItemDisplayName(item)}${item.grade ? ` (Stewling ${item.grade.score})` : ''}`,
         soldPriceGbp: soldPrice,
         profitGbp: roundGbp(soldPrice - item.purchasePriceGbp),
         buyerName,

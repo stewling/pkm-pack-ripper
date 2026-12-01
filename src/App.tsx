@@ -924,7 +924,7 @@ export const App: React.FC = () => {
         return
       }
       setShopState(res.nextState)
-      showShopToast('Submitted to ACE Grading Lab! Advance days via End Day for your slab return.')
+      showShopToast('Submitted to Stewling Grading! Advance days via End Day for your slab return.')
     },
     [shopState, showShopToast],
   )
@@ -1537,7 +1537,13 @@ export const App: React.FC = () => {
         </footer>
       </div>
 
-      {!showBinder && !showFormula && !showThemes && !inspectedCard && !chasePreviewSet && (
+      {stage === 'selector' &&
+        !showBinder &&
+        !showFormula &&
+        !showThemes &&
+        !showAuthModal &&
+        !inspectedCard &&
+        !chasePreviewSet && (
         <div
           className={`scroll-nav-fab ${showScrollTop ? 'scrolled' : ''}`}
           role="group"

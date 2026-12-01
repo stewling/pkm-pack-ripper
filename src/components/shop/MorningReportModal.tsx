@@ -19,7 +19,7 @@ export function MorningReportModal({ report, onClose, onJumpToTab }: MorningRepo
             </div>
             <div>
               <h2>Good Morning — Day {report.toDay}</h2>
-              <p>Overnight sales, ACE Grading deliveries &amp; fresh UK market trends</p>
+              <p>Overnight sales, Stewling Grading deliveries &amp; fresh UK market trends</p>
             </div>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close morning report">
@@ -43,7 +43,7 @@ export function MorningReportModal({ report, onClose, onJumpToTab }: MorningRepo
             </div>
             <div className="morning-kpi-card">
               <Award size={16} />
-              <span>ACE Grades Ready</span>
+              <span>Stewling Grades Ready</span>
               <strong>{report.gradesReadyCount}</strong>
             </div>
           </div>
@@ -98,7 +98,7 @@ export function MorningReportModal({ report, onClose, onJumpToTab }: MorningRepo
                   onClose()
                 }}
               >
-                <Award size={15} /> Open ACE Grading Returns ({report.gradesReadyCount})
+                <Award size={15} /> Open Stewling Grading Returns ({report.gradesReadyCount})
               </button>
             )}
             {report.newOffersCount > 0 && (

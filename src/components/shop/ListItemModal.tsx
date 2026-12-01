@@ -44,7 +44,7 @@ export function ListItemModal({
               <h2>List in Display Case</h2>
               <p>
                 {getItemDisplayName(item)}
-                {item.grade ? ` (ACE ${item.grade.score})` : ''}
+                {item.grade ? ` (Stewling ${item.grade.score})` : ''}
               </p>
             </div>
           </div>
@@ -89,6 +89,24 @@ export function ListItemModal({
               <strong className={netProfit >= 0 ? 'roi-pos-text' : 'roi-neg-text'}>
                 {netProfit >= 0 ? '+' : ''}
                 {formatGbp(netProfit)}
+              </strong>
+            </div>
+          </div>
+
+          <div className="shop-confirm-ledger tabular-nums">
+            <div className="confirm-ledger-row">
+              <span>Current Balance</span>
+              <strong>{formatGbp(shopState.cashGbp)}</strong>
+            </div>
+            <div className="confirm-ledger-row">
+              <span>Listing Fee</span>
+              <strong>{formatGbp(0)}</strong>
+            </div>
+            <div className="confirm-ledger-divider" />
+            <div className="confirm-ledger-row is-total">
+              <span>Est. Balance If Sold</span>
+              <strong className="roi-pos-text">
+                {formatGbp(roundGbp(shopState.cashGbp + askPrice))}
               </strong>
             </div>
           </div>

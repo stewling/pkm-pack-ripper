@@ -17,13 +17,13 @@ export interface AceSubgrades {
 }
 
 export interface AceGradeInfo {
-  company: 'ACE'
+  company: 'STEWLING' | 'ACE'
   score: number // 1-10
   labelStyle: AceLabelStyle
   subgrades: AceSubgrades
   certNumber: string
   gradedDay: number
-  /** Extracted gradient colors for ACE Art Label */
+  /** Extracted gradient colors for Stewling Art Slab */
   artAccentPrimary?: string
   artAccentSecondary?: string
 }

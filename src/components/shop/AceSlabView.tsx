@@ -24,6 +24,16 @@ export function getAceGradeLabelText(score: number): string {
   return 'GRADED'
 }
 
+/** Picks a vibrant third prismatic highlight color harmonizing with the card/pack art */
+function pickThirdArtAccent(seedStr: string): string {
+  const palette = ['#22d3ee', '#facc15', '#f472b6', '#34d399', '#fb923c', '#a78bfa']
+  let hash = 0
+  for (let i = 0; i < seedStr.length; i++) {
+    hash = (hash * 31 + seedStr.charCodeAt(i)) | 0
+  }
+  return palette[Math.abs(hash) % palette.length]
+}
+
 export function AceSlabView({
   grade,
   itemType,
@@ -39,10 +49,12 @@ export function AceSlabView({
   const isGem10 = grade.score >= 10
   const c1 = grade.artAccentPrimary || '#6366f1'
   const c2 = grade.artAccentSecondary || '#ec4899'
+  const c3 = pickThirdArtAccent(`${title}-${setName}-${grade.certNumber}`)
 
   const slabStyle = {
     '--slab-art-1': c1,
     '--slab-art-2': c2,
+    '--slab-art-3': c3,
   } as CSSProperties
 
   return (
@@ -52,16 +64,15 @@ export function AceSlabView({
       onClick={onClick}
     >
       <div className="ace-slab-label">
-        <div className="ace-slab-label-left">
-          <span className="ace-brand-mark">ACE</span>
-          {isArt && <span className="ace-art-tag">ART</span>}
-        </div>
         <div className="ace-slab-label-mid">
+          <span className="ace-brand-micro">
+            STEWLING · {grade.certNumber}
+          </span>
           <strong className="ace-slab-title" title={title}>
             {title}
           </strong>
-          <span className="ace-slab-sub">
-            {setName} · {grade.certNumber}
+          <span className="ace-slab-sub" title={setName}>
+            {setName}
           </span>
         </div>
         <div className={`ace-slab-score-box ${isGem10 ? 'gem10' : ''}`}>

@@ -1,6 +1,6 @@
-# Stewling Pokemon Card Booster Pack — Pack Ripper Simulator
+# Stewling Pokemon Card Booster Pack — Pack Ripper & Card Shop Simulator
 
-An interactive Pokémon TCG booster pack ripper simulator featuring **tactile swipe-to-rip 3D foil packs**, **150 released English sets** (128 expansions + 22 Limited & Promo Mini-Packs) plus **dual signature Stewling packs** (**Stewling Booster Pack** & **Stewling God Pack — Ultra God Pack**), **sequential 1-Pack / ETB (9) / Booster Box (36) ripping**, **Set Chase Preview & Chase Hunt Mode**, **100% locally cached high-res pack artwork/logos/chase cards**, authentic era- & set-specific collation (zero doubles), fast text-free **Pokémon Card Pack Tricks**, **Thumb Peel & Flick Behind** card reveals with **Pokémon-accurate 3D holo shaders** & **Collector Showcase Card Inspector**, **shareable Pull Card PNG export**, **live GBP (`£`) market pricing & session ROI tracker**, **Master Set Progress binder**, **weekly Sunday midnight auto-sync**, Web Audio sound effects, and **12 high-contrast themes**.
+An interactive Pokémon TCG booster pack ripper & trading simulator featuring **two standalone modes** (`Free Rip` and `Card Shop`), **Supabase User Accounts & Cloud Sync** (with offline Guest Demo Mode), **tactile swipe-to-rip 3D foil packs**, **150 released English sets** (128 expansions + 22 Limited & Promo Mini-Packs) plus **dual signature Stewling packs** in Free Rip (**Stewling Booster Pack** & **Stewling Ultra God Pack**), a full **Card Shop & Stewling Grading Simulator** (starting with **£100**, In-Game Days, buying/selling raw singles, sealed packs, **Stewling Slabs** & colourful **Stewling Art Slabs** for both cards & sealed packs), **sequential 1-Pack / ETB (9) / Booster Box (36) ripping**, **Set Chase Preview & Chase Hunt Mode**, **100% locally cached high-res pack artwork/logos/chase cards**, authentic era- & set-specific collation (zero doubles), fast text-free **Pokémon Card Pack Tricks**, **Thumb Peel & Flick Behind** card reveals with **60fps 3D holo shaders** & **Collector Showcase Card Inspector**, **shareable Pull Card PNG export**, **live GBP (`£`) market pricing & session ROI tracker**, **Master Set Progress binder**, **weekly Sunday midnight auto-sync**, Web Audio sound effects, and **12 high-contrast themes**.
 
 ![Booster Pack Selector](docs/screenshots/01-pack-selector.png)
 
@@ -65,7 +65,24 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 - **My Cards & Set Progress Tabs:** Filter pulls by `All`, `Holo+ Hits`, or `IR / UR / Chase`, sort by `Highest Value`, `Rarity Tier`, or `Most Recent`, or switch to **`Set Progress`** to track Master Set completion percentages and jump straight back into ripping any set.
 - **Live Session ROI Footer:** Displays packs opened, **`Today`** sealed cost, **`RRP`** release cost, **`Pulled`** GBP value, and a live green/red **`+/-£ (+X%)`** ROI badge alongside **`Vibecoded with Google Antigravity`**, Theme Selector, Sound toggle, and Weekly Auto-Sync status bar.
 
-### 8. Weekly Sunday Midnight Auto-Sync (`0 0 * * 0`) & 12 High-Contrast Themes
+### 8. Supabase User Accounts & Multi-Device Cloud Sync (+ Guest Demo Mode)
+- **Account Registration, Login & Cloud Sync:** Powered by **Supabase Auth + Postgres** with Row-Level Security (`supabase/migrations/001_accounts_and_shop.sql`) — sign up or sign in to automatically sync your **Free Rip Binder**, total packs ripped, and **Card Shop Simulator** save across devices, with automatic local-to-cloud merge on first login.
+- **Zero-Friction Guest Demo Mode:** If `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are not configured yet (see `.env.example`), both Free Rip and Card Shop Simulator run immediately offline using browser storage.
+
+### 9. Card Shop & Stewling Grading Simulator (Standalone Game Mode)
+- **Completely Isolated Economy (`£100.00` Start, In-Game Days, No Stewling Packs):** Switch anytime via the top-nav **`Free Rip | Card Shop`** toggle. Start at **Day 1** with **£100.00** across the **150 official Pokémon sets** (Dual Stewling Packs are Free Rip only). Click **`End Day →`** to advance days with a **Morning Shop Report** summarizing overnight sales, incoming buyer offers, completed Stewling Grading returns, and daily UK Market Movers.
+- **Buy & Wholesale (`Sealed Distributor` + `Daily Singles & Slabs Counter`):**
+  - Buy `1 Pack`, `ETB (9)`, or `Box (36)` at live Today GBP prices — plus **3 Daily Distributor Deals** discounted 12%–21% off market. Choose **`Buy & Rip`** or **`Keep Sealed`** in your Vault.
+  - Browse a rotating **Daily Singles & Stewling Slabs Trade Counter** featuring underpriced **Binder Finds** (`NM`/`LP`/`MP`), pre-graded **Stewling Slabs**, **Stewling Art Slabs**, and **Graded Sealed Packs** — with one-shot **Haggling**!
+- **My Vault & Integrated 3D Pack Ripping:** Rip any owned sealed pack right through the full 3D Swipe-to-Rip → Pack Trick → Thumb Peel flow (depositing pulls straight into your Shop Vault), bulk quick-sell low-value singles (`≤£1`), list items, or send them to grading.
+- **Stewling Grading — Stewling Slabs & Colourful Stewling Art Slabs (Cards & Sealed Packs):**
+  - Grade **both raw singles AND sealed booster packs** across 3 turnaround tiers (`Stewling Standard` 4d, `Stewling Plus` 2d, `Stewling Ultra Express` 1d).
+  - Choose between the classic dark metallic **Stewling Slab** or the vibrant **Stewling Art Slab** (`+£3.00`), featuring a 3-stop art-matched gradient header, **3px colourful gradient slab border** & outer aura, prominent Card Name / Set / Grade typography, 4 subgrades (`CTR / CRN / EDG / SRF`), and a blind Grade Reveal ceremony with confetti on **Stewling 10 Gem Mint** hits!
+- **Display Case, NPC Offers, Upgrades & Confirmation Dialogs:**
+  - Every buying, selling, Vault, Keep Sealed, ripping, grading, offer, unlist, and upgrade action displays a **Confirmation Modal** showing **Current Balance**, **Total Cost / Sale Payout**, and **Remaining / New Balance** before committing.
+  - Sell instantly at **72% Quick-Sell** or list in your **Display Case** with a live asking-price slider (`80%–135%` market) + daily sale chance indicator, negotiate overnight **NPC Buyer Offers**, track cash flow in the **P&L Ledger**, unlock 4 **Shop Upgrades** (`Display Case Expansion`, `Stewling Grading Trade Account`, `Wholesale Distributor License`, `VIP Collector Lounge`), and use the **Weekend Trade Show Shift (`+£25`)** safeguard if cash ever runs low.
+
+### 10. Weekly Sunday Midnight Auto-Sync (`0 0 * * 0`) & 12 High-Contrast Themes
 - **Automatic Weekly Set & Sealed Price Sync:** Runs every **Sunday at 00:00** in-app, inside Docker (`crond` running `scripts/sync-sets.mjs`), and via `.github/workflows/weekly-set-sync.yml` while preserving locally cached logos and upgraded pack scans.
 - **12 Display & Pokémon Colour Themes:** *Midnight Dark*, *Daylight Light* (audited for crisp pill/chip/modal contrast), *Pure OLED*, *Dracula*, *Pikachu Electric*, *Charizard Flame*, *Umbreon Moonlight*, *Gengar Shadow*, *Bulbasaur Forest*, *Squirtle Wave*, *Mewtwo Psychic*, and *Rayquaza Emerald* (saved per browser in `stewling_theme`).
 - **Production Docker Container (Port 6733):** Multi-stage `node:22-alpine` → `nginx:1.27-alpine` build with gzip compression, `/health` check, SPA routing, 30-day `/assets-cache/` caching, and BusyBox `crond`.
@@ -143,13 +160,34 @@ An interactive Pokémon TCG booster pack ripper simulator featuring **tactile sw
 ### Dracula Theme
 ![Dracula Theme](docs/screenshots/12-theme-dracula.png)
 
+### Collector Account & Supabase Cloud Sync Modal
+![Account & Cloud Sync Modal](docs/screenshots/13-account-auth-modal.png)
+
+### Card Shop Simulator — £100 Start, Market Movers, Distributor Deals & 150 Official Sets
+![Card Shop Buy & Wholesale](docs/screenshots/14-card-shop-buy.png)
+
+### Daily Singles & Stewling Slabs Trade Counter — Colourful Stewling Art Slabs, Standard Slabs & Graded Packs
+![Daily Singles & Stewling Slabs Counter](docs/screenshots/15-card-shop-counter-slabs.png)
+
+### Action Confirmation Dialog — Cost & Remaining Balance Breakdown
+![Card Shop Confirmation Dialog](docs/screenshots/16-card-shop-confirm.png)
+
+### Stewling Grading — Submit Cards & Sealed Booster Packs (Stewling Slab vs Stewling Art Slab)
+![Stewling Grading Submission Lab](docs/screenshots/17-stewling-grading-lab.png)
+
+### Stewling Grading Return — Colourful Stewling Art Slab Reveal & Subgrades
+![Stewling Art Slab Reveal](docs/screenshots/18-stewling-slab-reveal.png)
+
+### Display Case, Buyer Offers & P&L Ledger
+![Card Shop Display Case](docs/screenshots/19-card-shop-display-case.png)
+
 ---
 
 ## Mobile Screenshots
 
-Responsive mobile layout featuring side-by-side Dual Stewling Packs (`ULTRA GOD PACK`), `1 Pack / ETB (9) / Box (36)` mode selector, `Surprise Me`, a clean 3×2 Era tab bar, touch swipe-to-rip 3D foil packs, gyroscope 3D holo card inspection with pinned close controls, Set Chase preview, ETB progress banner, and Pull Binder.
+Responsive mobile layout featuring the `Free Rip | Card Shop` switcher, `Account` sync, side-by-side Dual Stewling Packs (`ULTRA GOD PACK`), `1 Pack / ETB (9) / Box (36)` mode selector, `Surprise Me`, 3×2 Era tabs, touch swipe-to-rip 3D foil packs, gyroscope 3D holo card inspection with pinned close controls, Set Chase preview, ETB progress banner, Pull Binder, and the full **Card Shop & Stewling Grading Simulator**.
 
-| Dual Stewling Packs & 3×2 Era Tabs | Expansion Shelf & Footer Price Strips | Ultra God Pack Swipe-to-Rip |
+| Dual Stewling Packs & Mode Switcher | Expansion Shelf & Footer Price Strips | Ultra God Pack Swipe-to-Rip |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/m01-mobile-pack-selector.png" width="260" alt="Mobile Pack Selector" /> | <img src="docs/screenshots/m02-mobile-expansion-shelf.png" width="260" alt="Mobile Expansion Shelf" /> | <img src="docs/screenshots/m03-mobile-god-pack-rip.png" width="260" alt="Mobile Ultra God Pack Rip" /> |
 
@@ -161,14 +199,19 @@ Responsive mobile layout featuring side-by-side Dual Stewling Packs (`ULTRA GOD 
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/m06-mobile-binder.png" width="260" alt="Mobile Pull Binder" /> | <img src="docs/screenshots/m08-mobile-chase-modal.png" width="260" alt="Mobile Set Chase Modal" /> | <img src="docs/screenshots/m09-mobile-etb-progress.png" width="260" alt="Mobile ETB Progress Strip" /> |
 
+| Mobile Card Shop & Deals | Mobile Stewling Art Slab Reveal | Mobile Shop Upgrades Modal |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/m10-mobile-card-shop.png" width="260" alt="Mobile Card Shop" /> | <img src="docs/screenshots/m11-mobile-stewling-slab-reveal.png" width="260" alt="Mobile Stewling Art Slab Reveal" /> | <img src="docs/screenshots/m12-mobile-shop-upgrades.png" width="260" alt="Mobile Shop Upgrades Modal" /> |
+
 ---
 
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite 6, Lucide Icons, `canvas-confetti`, pure HTML5 `<canvas>` Pull Card PNG generator & live ambient color extractor
+- **Accounts & Cloud Sync:** Optional [Supabase](https://supabase.com/) (`@supabase/supabase-js` Auth + Postgres with Row-Level Security via `supabase/migrations/001_accounts_and_shop.sql`) with automatic offline Guest Demo Mode fallback
 - **Card Data, Pricing & Local Assets:** Live [TCGdex API](https://tcgdex.dev/) with staggered preload queue & multi-CDN retry fallback, live FX conversion to GBP (`£`) via [ExchangeRate-API](https://open.er-api.com/), and 100% locally cached upgraded pack fronts, official logos, set symbols, top chase cards & promo sets via [TCGCSV](https://tcgcsv.com/)
 - **Audio:** Zero-dependency synthesized Web Audio API sound engine
-- **Persistence:** Chunked browser cookies (`document.cookie`) + `localStorage` mirror backup for binders & set progress, plus `sessionStorage` for the live session ROI tracker
+- **Persistence:** Supabase Cloud Postgres (when signed in) + chunked browser cookies & `localStorage` mirror backup for Free Rip binders and Card Shop saves, plus `sessionStorage` for the live session ROI tracker
 - **Deployment:** Multi-stage Docker + Nginx + BusyBox `crond` on port `6733`
 
 ---
@@ -177,6 +220,8 @@ Responsive mobile layout featuring side-by-side Dual Stewling Packs (`ULTRA GOD 
 
 ```bash
 npm install
+# Optional: enable Supabase accounts & cloud sync
+cp .env.example .env.local
 npm run dev
 ```
 

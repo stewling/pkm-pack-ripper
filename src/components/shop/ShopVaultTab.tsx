@@ -100,14 +100,14 @@ export function ShopVaultTab({
             className={filter === 'graded_card' ? 'active' : ''}
             onClick={() => setFilter('graded_card')}
           >
-            ACE Cards ({counts.graded_card})
+            Stewling Cards ({counts.graded_card})
           </button>
           <button
             type="button"
             className={filter === 'graded_pack' ? 'active' : ''}
             onClick={() => setFilter('graded_pack')}
           >
-            ACE Packs ({counts.graded_pack})
+            Stewling Packs ({counts.graded_pack})
           </button>
         </div>
 
@@ -139,7 +139,7 @@ export function ShopVaultTab({
           <Sparkles size={28} />
           <h3>Your Shop Vault is Empty</h3>
           <p>
-            Buy sealed booster packs, discounted singles, or pre-graded ACE slabs from{' '}
+            Buy sealed booster packs, discounted singles, or pre-graded Stewling slabs from{' '}
             <strong>Buy &amp; Wholesale</strong> to start building your inventory!
           </p>
           <button type="button" className="btn-primary" onClick={onGoToBuy}>
@@ -159,7 +159,7 @@ export function ShopVaultTab({
                 <div className="shop-counter-badges">
                   <span className="shop-cond-pill">
                     {item.grade
-                      ? `ACE ${item.grade.score}${item.grade.labelStyle === 'ace_art' ? ' ART' : ''}`
+                      ? `STW ${item.grade.score}${item.grade.labelStyle === 'ace_art' ? ' ART' : ''}`
                       : item.itemType === 'sealed_pack'
                         ? 'SEALED'
                         : item.condition}
@@ -226,7 +226,7 @@ export function ShopVaultTab({
                         type="button"
                         className="btn-ghost shop-sm-btn"
                         onClick={() => onSendToGrading(item.id)}
-                        title="Submit to ACE Grading Lab"
+                        title="Submit to Stewling Grading"
                       >
                         <Award size={13} /> Grade
                       </button>

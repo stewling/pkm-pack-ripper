@@ -198,7 +198,7 @@ export function AuthModal({
                   <strong>Guest Demo Mode Active (Local Browser Save)</strong>
                   <p>
                     All features — including <strong>Free Rip</strong> and the full{' '}
-                    <strong>Card Shop &amp; ACE Grading Simulator</strong> — work immediately and
+                    <strong>Card Shop &amp; Stewling Grading Simulator</strong> — work immediately and
                     save automatically in your browser.
                   </p>
                 </div>

@@ -88,7 +88,7 @@ export function ShopSellTab({
               <Store size={28} />
               <h3>Your Display Case is Empty</h3>
               <p>
-                List raw singles, sealed booster packs, or ACE Grading slabs from your Vault to sell
+                List raw singles, sealed booster packs, or Stewling Grading slabs from your Vault to sell
                 above market value or attract NPC buyer offers on End Day!
               </p>
               <button type="button" className="btn-primary" onClick={onGoToVault}>
@@ -111,7 +111,7 @@ export function ShopSellTab({
                     <div className="shop-counter-badges">
                       <span className="shop-tag-pill is-deal">LISTED · {salePct}%/day</span>
                       <span className="shop-cond-pill">
-                        {item.grade ? `ACE ${item.grade.score}` : item.condition}
+                        {item.grade ? `STW ${item.grade.score}` : item.condition}
                       </span>
                     </div>
 
@@ -215,7 +215,7 @@ export function ShopSellTab({
                       </div>
                       <p className="shop-offer-item">
                         On <strong>{getItemDisplayName(item)}</strong>
-                        {item.grade ? ` (ACE ${item.grade.score})` : ''} — &ldquo;{offer.message}&rdquo;
+                        {item.grade ? ` (Stewling ${item.grade.score})` : ''} — &ldquo;{offer.message}&rdquo;
                       </p>
                       <div className="shop-offer-nums tabular-nums">
                         <span>
@@ -268,7 +268,7 @@ export function ShopSellTab({
               <strong>{shopState.packsRipped}</strong>
             </div>
             <div>
-              <span>ACE Graded (Cards / Packs)</span>
+              <span>Stewling Graded (Cards / Packs)</span>
               <strong>
                 {shopState.cardsGraded} / {shopState.packsGraded}
               </strong>

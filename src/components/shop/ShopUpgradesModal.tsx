@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ArrowUpCircle, CheckCircle2, RotateCcw, Store, X } from 'lucide-react'
 import { formatGbp } from '../../lib/currency'
 import { getShopRank, SHOP_UPGRADE_CONFIGS } from '../../lib/shopEngine'
@@ -17,6 +18,14 @@ export function ShopUpgradesModal({
   onClose,
 }: ShopUpgradesModalProps) {
   const rank = getShopRank(shopState.shopXp)
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onClose])
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -83,22 +92,27 @@ export function ShopUpgradesModal({
 
           <div className="shop-reset-footer">
             <span>Want a fresh £100 challenge? (Does not affect your Free Rip Binder)</span>
-            <button
-              type="button"
-              className="btn-danger-ghost"
-              onClick={() => {
-                if (
-                  window.confirm(
-                    'Reset your Card Shop Simulator save back to Day 1 with £100.00? Your Free Rip Binder will NOT be affected.',
-                  )
-                ) {
-                  onResetShop()
-                  onClose()
-                }
-              }}
-            >
-              <RotateCcw size={14} /> Reset Shop to £100
-            </button>
+            <div className="shop-reset-footer-btns">
+              <button
+                type="button"
+                className="btn-danger-ghost"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      'Reset your Card Shop Simulator save back to Day 1 with £100.00? Your Free Rip Binder will NOT be affected.',
+                    )
+                  ) {
+                    onResetShop()
+                    onClose()
+                  }
+                }}
+              >
+                <RotateCcw size={14} /> Reset Shop to £100
+              </button>
+              <button type="button" className="btn-ghost" onClick={onClose}>
+                Close
+              </button>
+            </div>
           </div>
         </div>
       </div>

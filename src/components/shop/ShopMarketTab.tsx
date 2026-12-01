@@ -249,7 +249,7 @@ export function ShopMarketTab({
                           className="btn-ghost shop-sm-btn"
                           disabled={!canAfford}
                           onClick={() => onBuySealed(setOpt, 1, false)}
-                          title="Store sealed in your Vault to resell or send to ACE Grading"
+                          title="Store sealed in your Vault to resell or send to Stewling Grading"
                         >
                           Vault
                         </button>
@@ -264,14 +264,14 @@ export function ShopMarketTab({
       ) : (
         <div className="shop-counter-section">
           <div className="shop-section-heading">
-            <h3>Local Singles &amp; ACE Slabs Trade Counter — Day {shopState.day}</h3>
-            <span>Spot underpriced Binder Finds, flip ACE Slabs, or haggle before buying!</span>
+            <h3>Local Singles &amp; Stewling Slabs Trade Counter — Day {shopState.day}</h3>
+            <span>Spot underpriced Binder Finds, flip Stewling Slabs, or haggle before buying!</span>
           </div>
 
           {counterLoading && shopState.dailyCounter.length === 0 ? (
             <div className="sets-loading-box">
               <RefreshCw size={18} className="spin-icon" />
-              <span>Setting out today&apos;s UK trade counter singles &amp; ACE slabs...</span>
+              <span>Setting out today&apos;s UK trade counter singles &amp; Stewling slabs...</span>
             </div>
           ) : (
             <div className="shop-counter-grid">
@@ -295,7 +295,7 @@ export function ShopMarketTab({
                         {listing.tag}
                       </span>
                       <span className="shop-cond-pill">
-                        {listing.grade ? `ACE ${listing.grade.score}` : listing.condition}
+                        {listing.grade ? `STW ${listing.grade.score}` : listing.condition}
                       </span>
                     </div>
 

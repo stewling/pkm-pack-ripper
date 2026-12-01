@@ -112,14 +112,14 @@ export function ShopGradingTab({
 
   return (
     <div className="shop-tab-pane">
-      {/* Ready to Reveal ACE Returns */}
+      {/* Ready to Reveal Stewling Grading Returns */}
       {readyOrders.length > 0 && (
         <section className="ace-ready-section">
           <div className="shop-section-heading">
             <h3>
-              <CheckCircle2 size={16} /> Ready to Reveal — ACE Slabs Delivered ({readyOrders.length})
+              <CheckCircle2 size={16} /> Ready to Reveal — Stewling Slabs Delivered ({readyOrders.length})
             </h3>
-            <span>Crack open your ACE Grading returns to see your subgrades &amp; final scores!</span>
+            <span>Crack open your Stewling Grading returns to see your subgrades &amp; final scores!</span>
           </div>
           <div className="ace-orders-grid">
             {readyOrders.map((order) => (
@@ -130,7 +130,7 @@ export function ShopGradingTab({
                   <strong>{order.itemName}</strong>
                   <span>
                     {order.setName} ·{' '}
-                    {order.labelStyle === 'ace_art' ? 'ACE Art Label' : 'ACE Standard Label'}
+                    {order.labelStyle === 'ace_art' ? 'Stewling Art Slab' : 'Stewling Slab'}
                   </span>
                 </div>
                 <button
@@ -150,11 +150,11 @@ export function ShopGradingTab({
       <section className="ace-submit-panel">
         <div className="shop-section-heading">
           <h3>
-            <Award size={16} /> ACE Grading Lab (UK) — Submit Cards &amp; Sealed Booster Packs
+            <Award size={16} /> Stewling Grading — Submit Cards &amp; Sealed Booster Packs
           </h3>
           <span>
-            Grade raw singles or mint sealed packs into ACE Slabs. ACE Art Labels color-match the
-            artwork for extra collector value!
+            Grade raw singles or mint sealed packs into Stewling Slabs or colourful Stewling Art
+            Slabs with art-matched glowing borders!
           </span>
         </div>
 
@@ -164,7 +164,7 @@ export function ShopGradingTab({
             <h3>No Ungraded Cards or Sealed Packs in Vault</h3>
             <p>
               Buy sealed packs, rip cards, or pick up NM singles from the Trade Counter to send to
-              ACE Grading.
+              Stewling Grading.
             </p>
           </div>
         ) : (
@@ -205,16 +205,16 @@ export function ShopGradingTab({
 
             {/* Right: Tier, Label Style & ROI Preview */}
             <div className="ace-config-col">
-              <span className="ace-col-label">2. Choose ACE Label Style</span>
+              <span className="ace-col-label">2. Choose Stewling Slab Style</span>
               <div className="ace-label-grid">
                 <button
                   type="button"
                   className={`ace-choice-card ${labelStyle === 'standard' ? 'active' : ''}`}
                   onClick={() => setLabelStyle('standard')}
                 >
-                  <div className="ace-label-swatch is-std">ACE · STANDARD</div>
-                  <strong>ACE Standard Label</strong>
-                  <span>Included · Classic UK metallic slab</span>
+                  <div className="ace-label-swatch is-std">STEWLING · SLAB</div>
+                  <strong>Stewling Slab</strong>
+                  <span>Included · Classic dark metallic slab</span>
                 </button>
 
                 <button
@@ -225,19 +225,19 @@ export function ShopGradingTab({
                   <div
                     className="ace-label-swatch is-art"
                     style={{
-                      background: `linear-gradient(125deg, ${artColors.primary}, ${artColors.secondary})`,
+                      background: `linear-gradient(125deg, ${artColors.primary}, ${artColors.secondary}, #22d3ee)`,
                     }}
                   >
-                    ACE · ART LABEL
+                    STEWLING · ART SLAB
                   </div>
                   <strong>
-                    ACE Art Label (
+                    Stewling Art Slab (
                     {shopState.upgrades.aceTradeLevel >= 2
                       ? 'FREE!'
                       : `+${formatGbp(ACE_ART_LABEL_FEE_GBP)}`}
                     )
                   </strong>
-                  <span>Art-matched header · +8%–12% value on 9/10s</span>
+                  <span>Vibrant art-matched header &amp; colourful border · +8%–12% on 9/10s</span>
                 </button>
               </div>
 
@@ -271,11 +271,11 @@ export function ShopGradingTab({
                     <strong>{formatGbp(rawVal)}</strong>
                   </div>
                   <div>
-                    <span>Est. ACE 9 Value</span>
+                    <span>Est. Stewling 9</span>
                     <strong>{formatGbp(estAce9)}</strong>
                   </div>
                   <div>
-                    <span>Est. ACE 10 Value</span>
+                    <span>Est. Stewling 10</span>
                     <strong className="roi-pos-text">{formatGbp(estAce10)}</strong>
                   </div>
                 </div>
@@ -298,7 +298,7 @@ export function ShopGradingTab({
               >
                 <Award size={16} />
                 <span>
-                  Submit to ACE Grading — {formatGbp(feeGbp)}
+                  Submit to Stewling Grading — {formatGbp(feeGbp)}
                 </span>
               </button>
             </div>
@@ -311,7 +311,7 @@ export function ShopGradingTab({
         <section className="ace-progress-section">
           <div className="shop-section-heading">
             <h3>
-              <Clock size={15} /> Currently at ACE Grading Lab ({inProgressOrders.length})
+              <Clock size={15} /> Currently at Stewling Grading ({inProgressOrders.length})
             </h3>
             <span>End Day to advance turnaround timers</span>
           </div>
@@ -324,7 +324,8 @@ export function ShopGradingTab({
                   <div className="ace-order-meta">
                     <strong>{order.itemName}</strong>
                     <span>
-                      {order.setName} · {order.labelStyle === 'ace_art' ? 'ACE Art Label' : 'Standard'}
+                      {order.setName} ·{' '}
+                      {order.labelStyle === 'ace_art' ? 'Stewling Art Slab' : 'Stewling Slab'}
                     </span>
                     <span className="ace-eta-text">
                       Returns Day {order.readyDay} ({daysLeft} {daysLeft === 1 ? 'day' : 'days'} left)
