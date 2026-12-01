@@ -122,10 +122,12 @@ export function eurToUsd(eur: number): number {
 }
 
 export function formatGbp(amountGbp: number): string {
-  return `£${amountGbp.toLocaleString('en-GB', {
+  const neg = amountGbp < 0
+  const formatted = Math.abs(amountGbp).toLocaleString('en-GB', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  })}`
+  })
+  return `${neg ? '-' : ''}£${formatted}`
 }
 
 export function formatUsdAsGbp(amountUsd: number): string {

@@ -11,6 +11,8 @@ import {
   Palette,
   RefreshCw,
   Sparkles,
+  Store,
+  User,
   Volume2,
   VolumeX,
   X,
@@ -77,6 +79,50 @@ import {
   getPackFallbackAmbient,
   type AmbientPalette,
 } from './lib/ambientColor'
+import { AuthModal } from './components/AuthModal'
+import { ShopShell } from './components/shop/ShopShell'
+import {
+  clearCloudBinder,
+  getCurrentAuthUser,
+  isSupabaseConfigured,
+  loadCloudBinder,
+  loadCloudShopSave,
+  mergeBinderEntries,
+  saveCloudShopSave,
+  subscribeToAuthChanges,
+  syncBinderCardsToCloud,
+} from './lib/supabase'
+import {
+  advanceShopDay,
+  attemptHaggleCounterListing,
+  bulkQuickSellLowValue,
+  buyCounterListing,
+  buySealedPacks,
+  createInitialShopState,
+  depositRippedPackCards,
+  generateDailyCounterListings,
+  getShopNetWorthGbp,
+  listItemInDisplayCase,
+  purchaseShopUpgrade,
+  quickSellItem,
+  respondToBuyerOffer,
+  revealCompletedAceOrder,
+  submitItemToAceGrading,
+  unlistItemFromDisplayCase,
+  workTradeShowShift,
+} from './lib/shopEngine'
+import { clearLocalShopSave, loadLocalShopSave, saveLocalShopSave } from './lib/shopStorage'
+import type {
+  AceLabelStyle,
+  AceServiceTier,
+  AppMode,
+  AuthUserSummary,
+  MorningReport,
+  ShopInventoryItem,
+  ShopSaveState,
+  ShopTab,
+  ShopUpgradesState,
+} from './types/shop'
 
 type Stage =
   | 'selector'
@@ -196,6 +242,167 @@ export const App: React.FC = () => {
   const [themeId, setThemeId] = useState<ThemeId>(() => loadThemeFromCookie())
   const [inspectedCard, setInspectedCard] = useState<PackCard | null>(null)
   const [showScrollTop, setShowScrollTop] = useState(false)
+
+  // App Mode (Free Rip vs Card Shop & ACE Grading Simulator) + Supabase Account State
+  const [appMode, setAppMode] = useState<AppMode>('free-rip')
+  const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null)
+  const [showAuthModal, setShowAuthModal] = useState(false)
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle')
+
+  const [shopState, setShopState] = useState<ShopSaveState>(() => {
+    const local = loadLocalShopSave()
+    return local || createInitialShopState([])
+  })
+  const [shopTab, setShopTab] = useState<ShopTab>('buy')
+  const [counterLoading, setCounterLoading] = useState(false)
+  const [shopToast, setShopToast] = useState<string | null>(null)
+  const [morningReport, setMorningReport] = useState<MorningReport | null>(null)
+  const [revealedSlabItem, setRevealedSlabItem] = useState<ShopInventoryItem | null>(null)
+  const [activeShopRipPackId, setActiveShopRipPackId] = useState<string | null>(null)
+  const toastTimerRef = useRef<number | null>(null)
+
+  const showShopToast = useCallback((msg: string) => {
+    setShopToast(msg)
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = window.setTimeout(() => setShopToast(null), 3800)
+  }, [])
+
+  // Persist Shop Save locally whenever it changes
+  useEffect(() => {
+    saveLocalShopSave(shopState)
+  }, [shopState])
+
+  // Populate initial daily deals & movers once the 150 official sets finish loading
+  useEffect(() => {
+    if (allSets.length === 0) return
+    setShopState((prev) => {
+      if (prev.dailyDeals.length > 0 && prev.dailyMovers.length > 0) return prev
+      const seeded = createInitialShopState(allSets)
+      return {
+        ...prev,
+        dailyMovers: seeded.dailyMovers,
+        dailyDeals: seeded.dailyDeals,
+      }
+    })
+  }, [allSets])
+
+  // Generate fresh Daily Singles & Slabs Counter when viewing Shop Mode on a new day
+  useEffect(() => {
+    if (appMode !== 'shop-sim' || allSets.length === 0) return
+    if (shopState.dailyCounterGeneratedForDay === shopState.day && shopState.dailyCounter.length > 0) {
+      return
+    }
+    let cancelled = false
+    setCounterLoading(true)
+    void generateDailyCounterListings(
+      allSets,
+      shopState.day,
+      shopState.dailyMovers,
+      shopState.cashGbp,
+    )
+      .then((listings) => {
+        if (cancelled) return
+        setShopState((prev) => {
+          if (prev.day !== shopState.day) return prev
+          return {
+            ...prev,
+            dailyCounter: listings,
+            dailyCounterGeneratedForDay: prev.day,
+          }
+        })
+      })
+      .finally(() => {
+        if (!cancelled) setCounterLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [
+    appMode,
+    allSets,
+    shopState.day,
+    shopState.dailyCounterGeneratedForDay,
+    shopState.dailyCounter.length,
+    shopState.dailyMovers,
+    shopState.cashGbp,
+  ])
+
+  // Supabase Auth Hydration & Cloud Merge
+  const syncAllToCloud = useCallback(
+    async (userId: string, curBinder: SavedBinderEntry[], curPacks: number, curShop: ShopSaveState) => {
+      if (!isSupabaseConfigured) return
+      setCloudSyncStatus('syncing')
+      const [okBinder, okShop] = await Promise.all([
+        syncBinderCardsToCloud(userId, curBinder, curPacks),
+        saveCloudShopSave(userId, curShop, getShopNetWorthGbp(curShop)),
+      ])
+      setCloudSyncStatus(okBinder && okShop ? 'synced' : 'error')
+    },
+    [],
+  )
+
+  const hydrateFromCloud = useCallback(
+    async (user: AuthUserSummary) => {
+      setCloudSyncStatus('syncing')
+      try {
+        const [cloudBinder, cloudShop] = await Promise.all([
+          loadCloudBinder(user.id),
+          loadCloudShopSave(user.id),
+        ])
+
+        let mergedBinder = binder
+        let mergedPacks = packsRipped
+        if (cloudBinder) {
+          mergedBinder = mergeBinderEntries(binder, cloudBinder.entries)
+          mergedPacks = Math.max(packsRipped, cloudBinder.packsOpened)
+          setBinder(mergedBinder)
+          setPacksRipped(mergedPacks)
+          saveBinderToCookies(mergedBinder)
+          savePacksRippedToCookie(mergedPacks)
+        }
+
+        let resolvedShop = shopState
+        if (cloudShop && cloudShop.lastUpdatedAt >= shopState.lastUpdatedAt) {
+          resolvedShop = cloudShop
+          setShopState(cloudShop)
+          saveLocalShopSave(cloudShop)
+        }
+
+        await syncAllToCloud(user.id, mergedBinder, mergedPacks, resolvedShop)
+      } catch {
+        setCloudSyncStatus('error')
+      }
+    },
+    [binder, packsRipped, shopState, syncAllToCloud],
+  )
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return
+    let active = true
+    void getCurrentAuthUser().then((u) => {
+      if (!active || !u) return
+      setAuthUser(u)
+      void hydrateFromCloud(u)
+    })
+    const unsub = subscribeToAuthChanges((u) => {
+      if (!active) return
+      setAuthUser(u)
+    })
+    return () => {
+      active = false
+      unsub()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Debounced cloud auto-sync when signed in and binder/shop updates
+  useEffect(() => {
+    if (!authUser || !isSupabaseConfigured) return
+    const timer = window.setTimeout(() => {
+      void syncAllToCloud(authUser.id, binder, packsRipped, shopState)
+    }, 1800)
+    return () => window.clearTimeout(timer)
+  }, [authUser, binder, packsRipped, shopState, syncAllToCloud])
 
   const requestSeqRef = useRef(0)
   const knownSetIdsRef = useRef<Set<string>>(new Set())
@@ -584,12 +791,45 @@ export const App: React.FC = () => {
     setPack(null)
     setBatchProgress(null)
     setActiveBoxSession(null)
+    setActiveShopRipPackId(null)
     setStage('selector')
     scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
+  const handleSwitchAppMode = useCallback(
+    (nextMode: AppMode) => {
+      if (nextMode === appMode) return
+      handleBackToSelector()
+      setAppMode(nextMode)
+    },
+    [appMode, handleBackToSelector],
+  )
+
+  const handleRipShopVaultPack = useCallback(
+    (item: ShopInventoryItem) => {
+      const setOpt = allSets.find((s) => s.id === item.setId)
+      if (!setOpt) {
+        showShopToast('Set catalog is still loading — please try again in a moment.')
+        return
+      }
+      setActiveShopRipPackId(item.id)
+      setActiveBoxSession(null)
+      setSelectedSet(setOpt)
+      setTrickMode(setOpt.defaultTrickMode)
+      scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'instant' })
+      void prepareFreshPack(setOpt, setOpt.defaultTrickMode)
+    },
+    [allSets, prepareFreshPack, showShopToast],
+  )
+
   const handleRipComplete = useCallback(() => {
     if (!pack) return
+    if (activeShopRipPackId) {
+      const consumedId = activeShopRipPackId
+      setShopState((prev) => depositRippedPackCards(prev, consumedId, pack))
+      setStage(pack.trickMoveCount > 0 ? 'pack-trick' : 'revealing')
+      return
+    }
     recordPacksToBinderAndStats([pack])
     setActiveBoxSession((prev) => {
       if (!prev) return null
@@ -597,7 +837,7 @@ export const App: React.FC = () => {
       return { ...prev, openedPacks: [...prev.openedPacks, pack] }
     })
     setStage(pack.trickMoveCount > 0 ? 'pack-trick' : 'revealing')
-  }, [pack, recordPacksToBinderAndStats])
+  }, [pack, activeShopRipPackId, recordPacksToBinderAndStats])
 
   const handleTrickComplete = useCallback(() => {
     setStage('revealing')
@@ -613,7 +853,168 @@ export const App: React.FC = () => {
     setBinder([])
     setPacksRipped(0)
     clearBinderCookies()
+    if (authUser) {
+      void clearCloudBinder(authUser.id)
+    }
   }
+
+  // Card Shop Simulator Handlers
+  const handleShopBuySealed = useCallback(
+    (setOpt: BoosterSetOption, qty: 1 | 9 | 36, ripImmediately = false) => {
+      const res = buySealedPacks(shopState, setOpt, qty)
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      if (ripImmediately && qty === 1 && res.createdIds[0]) {
+        const boughtPack = res.nextState.inventory.find((i) => i.id === res.createdIds[0])
+        if (boughtPack) {
+          handleRipShopVaultPack(boughtPack)
+          return
+        }
+      }
+      showShopToast(
+        `Added ${qty}× ${setOpt.name} sealed ${qty === 1 ? 'pack' : 'packs'} to your Vault!`,
+      )
+    },
+    [shopState, handleRipShopVaultPack, showShopToast],
+  )
+
+  const handleShopBuyCounter = useCallback(
+    (listingId: string) => {
+      const res = buyCounterListing(shopState, listingId)
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      showShopToast('Purchased from Trade Counter! Added to your Vault.')
+    },
+    [shopState, showShopToast],
+  )
+
+  const handleShopHaggleCounter = useCallback(
+    (listingId: string) => {
+      const res = attemptHaggleCounterListing(shopState, listingId)
+      setShopState(res.nextState)
+      showShopToast(res.message)
+    },
+    [shopState, showShopToast],
+  )
+
+  const handleShopSubmitGrading = useCallback(
+    (
+      itemId: string,
+      tier: AceServiceTier,
+      labelStyle: AceLabelStyle,
+      artPrimary?: string,
+      artSecondary?: string,
+    ) => {
+      const res = submitItemToAceGrading(
+        shopState,
+        itemId,
+        tier,
+        labelStyle,
+        artPrimary,
+        artSecondary,
+      )
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      showShopToast('Submitted to ACE Grading Lab! Advance days via End Day for your slab return.')
+    },
+    [shopState, showShopToast],
+  )
+
+  const handleShopRevealOrder = useCallback(
+    (orderId: string) => {
+      const res = revealCompletedAceOrder(shopState, orderId)
+      if (!res.revealedItem) return
+      setShopState(res.nextState)
+      setRevealedSlabItem(res.revealedItem)
+    },
+    [shopState],
+  )
+
+  const handleShopQuickSell = useCallback(
+    (itemId: string) => {
+      setShopState((prev) => quickSellItem(prev, itemId))
+      showShopToast('Sold instantly at the buyback desk!')
+    },
+    [showShopToast],
+  )
+
+  const handleShopBulkQuickSell = useCallback(() => {
+    const res = bulkQuickSellLowValue(shopState, 1.0)
+    if (res.soldCount === 0) return
+    setShopState(res.nextState)
+    showShopToast(`Bulk quick-sold ${res.soldCount} low-value cards for ${formatGbp(res.totalGbp)}!`)
+  }, [shopState, showShopToast])
+
+  const handleShopListItem = useCallback(
+    (itemId: string, askingPriceGbp: number) => {
+      const res = listItemInDisplayCase(shopState, itemId, askingPriceGbp)
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      showShopToast(`Listed in Display Case for ${formatGbp(askingPriceGbp)}!`)
+    },
+    [shopState, showShopToast],
+  )
+
+  const handleShopUnlistItem = useCallback(
+    (itemId: string) => {
+      setShopState((prev) => unlistItemFromDisplayCase(prev, itemId))
+      showShopToast('Moved item back to your Vault.')
+    },
+    [showShopToast],
+  )
+
+  const handleShopRespondOffer = useCallback(
+    (offerId: string, action: 'accept' | 'decline') => {
+      setShopState((prev) => respondToBuyerOffer(prev, offerId, action))
+      showShopToast(action === 'accept' ? 'Offer accepted! Cash deposited.' : 'Offer declined.')
+    },
+    [showShopToast],
+  )
+
+  const handleShopBuyUpgrade = useCallback(
+    (key: keyof ShopUpgradesState) => {
+      const res = purchaseShopUpgrade(shopState, key)
+      if (res.error) {
+        showShopToast(res.error)
+        return
+      }
+      setShopState(res.nextState)
+      showShopToast('Shop Upgrade unlocked!')
+    },
+    [shopState, showShopToast],
+  )
+
+  const handleShopEndDay = useCallback(() => {
+    const { nextState, report } = advanceShopDay(shopState, allSets)
+    setShopState(nextState)
+    setMorningReport(report)
+  }, [shopState, allSets])
+
+  const handleShopWorkShift = useCallback(() => {
+    const { nextState, report } = workTradeShowShift(shopState, allSets)
+    setShopState(nextState)
+    setMorningReport(report)
+    showShopToast('Earned +£25.00 working a Weekend Trade Show shift!')
+  }, [shopState, allSets, showShopToast])
+
+  const handleShopReset = useCallback(() => {
+    clearLocalShopSave()
+    setShopState(createInitialShopState(allSets))
+    setShopTab('buy')
+    showShopToast('Card Shop Simulator reset to Day 1 with £100.00!')
+  }, [allSets, showShopToast])
 
   const handleScrollToTop = () => {
     scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
@@ -661,31 +1062,68 @@ export const App: React.FC = () => {
               onClick={handleBackToSelector}
             >
               <LayoutGrid size={15} />
-              <span>Rip New Pack</span>
+              <span>{activeShopRipPackId ? 'Back to Card Shop' : 'Rip New Pack'}</span>
             </button>
           )}
+        </div>
+
+        <div className="nav-mode-switcher" role="tablist" aria-label="Application Mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={appMode === 'free-rip'}
+            className={`nav-mode-btn ${appMode === 'free-rip' ? 'active' : ''}`}
+            onClick={() => handleSwitchAppMode('free-rip')}
+          >
+            <Sparkles size={14} />
+            <span>Free Rip</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={appMode === 'shop-sim'}
+            className={`nav-mode-btn ${appMode === 'shop-sim' ? 'active' : ''}`}
+            onClick={() => handleSwitchAppMode('shop-sim')}
+          >
+            <Store size={14} />
+            <span>Card Shop</span>
+          </button>
         </div>
 
         <div className="nav-controls">
           <button
             type="button"
-            className="icon-btn formula-icon-btn"
-            onClick={() => setShowFormula(true)}
-            aria-label="Authentic Booster Pack Rules & Pack Trick"
-            title="Authentic Booster Pack Rules & Pack Trick"
+            className={`nav-pill-btn auth-nav-btn ${authUser ? 'is-signed-in' : ''}`}
+            onClick={() => setShowAuthModal(true)}
+            title={authUser ? `Signed in as ${authUser.username}` : 'Account & Cloud Sync'}
           >
-            !
+            <User size={15} />
+            <span>{authUser ? authUser.username : 'Account'}</span>
           </button>
 
-          <button
-            type="button"
-            className="nav-pill-btn binder-btn"
-            onClick={() => setShowBinder(true)}
-          >
-            <BookOpen size={15} />
-            <span>Binder</span>
-            {binder.length > 0 && <em className="nav-badge tabular-nums">{binder.length}</em>}
-          </button>
+          {appMode === 'free-rip' && (
+            <>
+              <button
+                type="button"
+                className="icon-btn formula-icon-btn"
+                onClick={() => setShowFormula(true)}
+                aria-label="Authentic Booster Pack Rules & Pack Trick"
+                title="Authentic Booster Pack Rules & Pack Trick"
+              >
+                !
+              </button>
+
+              <button
+                type="button"
+                className="nav-pill-btn binder-btn"
+                onClick={() => setShowBinder(true)}
+              >
+                <BookOpen size={15} />
+                <span>Binder</span>
+                {binder.length > 0 && <em className="nav-badge tabular-nums">{binder.length}</em>}
+              </button>
+            </>
+          )}
         </div>
       </header>
 
@@ -867,6 +1305,35 @@ export const App: React.FC = () => {
                 </button>
               </div>
             </div>
+          ) : stage === 'selector' && appMode === 'shop-sim' ? (
+            <ShopShell
+              shopState={shopState}
+              allSets={allSets}
+              activeTab={shopTab}
+              counterLoading={counterLoading}
+              toastMessage={shopToast}
+              morningReport={morningReport}
+              revealedSlabItem={revealedSlabItem}
+              onChangeTab={setShopTab}
+              onEndDay={handleShopEndDay}
+              onWorkShift={handleShopWorkShift}
+              onBuySealed={handleShopBuySealed}
+              onBuyCounter={handleShopBuyCounter}
+              onHaggleCounter={handleShopHaggleCounter}
+              onRipSealedPack={handleRipShopVaultPack}
+              onSubmitGrading={handleShopSubmitGrading}
+              onRevealOrder={handleShopRevealOrder}
+              onQuickSell={handleShopQuickSell}
+              onBulkQuickSellJunk={handleShopBulkQuickSell}
+              onListItem={handleShopListItem}
+              onUnlistItem={handleShopUnlistItem}
+              onRespondOffer={handleShopRespondOffer}
+              onBuyUpgrade={handleShopBuyUpgrade}
+              onResetShop={handleShopReset}
+              onInspectCard={setInspectedCard}
+              onCloseMorningReport={() => setMorningReport(null)}
+              onCloseGradeReveal={() => setRevealedSlabItem(null)}
+            />
           ) : stage === 'selector' ? (
             <PackSelector
               sets={allSets}
@@ -910,13 +1377,42 @@ export const App: React.FC = () => {
                     }
                   : null
               }
-              onRipAnother={() => void prepareFreshPack(selectedSet, trickMode)}
+              onRipAnother={() => {
+                if (activeShopRipPackId) {
+                  const nextOwnedPack = shopState.inventory.find(
+                    (i) => i.status === 'inventory' && i.itemType === 'sealed_pack' && i.setId === selectedSet.id,
+                  )
+                  if (nextOwnedPack) {
+                    handleRipShopVaultPack(nextOwnedPack)
+                  } else {
+                    handleBackToSelector()
+                    setShopTab('vault')
+                    showShopToast('All pulled cards added to your Shop Vault!')
+                  }
+                  return
+                }
+                void prepareFreshPack(selectedSet, trickMode)
+              }}
               onFinishBoxSummary={
                 activeBoxSession ? () => finalizeBoxSession(activeBoxSession) : undefined
               }
-              onChooseAnotherSet={handleBackToSelector}
+              onChooseAnotherSet={() => {
+                if (activeShopRipPackId) {
+                  handleBackToSelector()
+                  setShopTab('vault')
+                  return
+                }
+                handleBackToSelector()
+              }}
               onInspectCard={setInspectedCard}
-              onOpenBinder={() => setShowBinder(true)}
+              onOpenBinder={() => {
+                if (activeShopRipPackId) {
+                  handleBackToSelector()
+                  setShopTab('vault')
+                  return
+                }
+                setShowBinder(true)
+              }}
             />
           ) : stage === 'batch-opening' && batchProgress ? (
             <div className="batch-loading-stage">
@@ -1115,6 +1611,30 @@ export const App: React.FC = () => {
 
       {inspectedCard && (
         <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
+      )}
+
+      {showAuthModal && (
+        <AuthModal
+          user={authUser}
+          localBinderCount={binder.length}
+          localPacksCount={packsRipped}
+          shopDay={shopState.day}
+          shopCashGbp={shopState.cashGbp}
+          syncStatus={cloudSyncStatus}
+          onClose={() => setShowAuthModal(false)}
+          onAuthenticated={(u) => {
+            setAuthUser(u)
+            void hydrateFromCloud(u)
+          }}
+          onSignedOut={() => {
+            setAuthUser(null)
+            setCloudSyncStatus('idle')
+          }}
+          onForceSyncNow={async () => {
+            if (!authUser) return
+            await syncAllToCloud(authUser.id, binder, packsRipped, shopState)
+          }}
+        />
       )}
     </div>
   )
