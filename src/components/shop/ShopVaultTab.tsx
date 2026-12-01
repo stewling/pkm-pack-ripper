@@ -190,11 +190,15 @@ export function ShopVaultTab({
                       <img src={item.packArtUrl} alt={title} loading="lazy" />
                     </div>
                   ) : item.card ? (
-                    <PokemonCardView
-                      card={item.card}
-                      size="sm"
+                    <div
+                      className="clear-toploader is-clickable"
                       onClick={() => onInspectCard(item.card!)}
-                    />
+                    >
+                      <div className="clear-toploader-slot" aria-hidden="true" />
+                      <div className="clear-toploader-inner">
+                        <PokemonCardView card={item.card} size="sm" />
+                      </div>
+                    </div>
                   ) : null}
                 </div>
 

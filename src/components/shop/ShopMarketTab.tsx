@@ -383,7 +383,12 @@ export function ShopMarketTab({
                           size="sm"
                         />
                       ) : listing.card ? (
-                        <PokemonCardView card={listing.card} size="sm" />
+                        <div className="clear-toploader">
+                          <div className="clear-toploader-slot" aria-hidden="true" />
+                          <div className="clear-toploader-inner">
+                            <PokemonCardView card={listing.card} size="sm" />
+                          </div>
+                        </div>
                       ) : null}
                     </div>
 

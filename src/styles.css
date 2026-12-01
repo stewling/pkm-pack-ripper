@@ -10110,3 +10110,112 @@ body:has(.series-popover-panel) .scroll-nav-fab {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================================
+ * CLEAR RIGID TOPLOADER FOR RAW SINGLES (MATCHES SLAB SCALE & SHOWCASE LOOK)
+ * ============================================================================ */
+.clear-toploader {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 188px;
+  padding: 12px 7px 8px;
+  border-radius: 10px 10px 13px 13px;
+  background: linear-gradient(
+    148deg,
+    rgba(224, 242, 254, 0.2) 0%,
+    rgba(186, 230, 253, 0.06) 42%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border: 1.5px solid rgba(203, 224, 255, 0.44);
+  border-top: 2px solid rgba(226, 240, 255, 0.62);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.36),
+    inset 2px 0 3px rgba(186, 230, 253, 0.2),
+    inset -2px 0 3px rgba(186, 230, 253, 0.2),
+    inset 0 -3px 5px rgba(15, 23, 42, 0.32),
+    0 12px 24px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.clear-toploader.is-clickable {
+  cursor: pointer;
+}
+
+.clear-toploader.is-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.44),
+    inset 2px 0 3px rgba(186, 230, 253, 0.25),
+    inset -2px 0 3px rgba(186, 230, 253, 0.25),
+    0 16px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Open top-edge rigid PVC slot lip */
+.clear-toploader-slot {
+  position: absolute;
+  top: 4px;
+  left: 9px;
+  right: 9px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.42);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+}
+
+/* Penny-sleeve inner pocket holding the card at matching slab scale */
+.clear-toploader-inner {
+  position: relative;
+  border-radius: 8px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+/* Subtle glossy crystal-plastic reflection across the toploader */
+.clear-toploader::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    124deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 24%,
+    transparent 42%,
+    rgba(224, 242, 254, 0.11) 66%,
+    transparent 82%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Ensure uniform showcase height across raw toploaders and Stewling slabs */
+.shop-counter-visual,
+.shop-vault-visual {
+  min-height: 296px;
+}
+
+:root[data-theme='light'] .clear-toploader {
+  background: linear-gradient(
+    148deg,
+    rgba(191, 219, 254, 0.42) 0%,
+    rgba(241, 245, 249, 0.55) 48%,
+    rgba(224, 242, 254, 0.46) 100%
+  );
+  border-color: rgba(100, 116, 139, 0.38);
+  border-top-color: rgba(148, 163, 184, 0.6);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.8),
+    inset 2px 0 3px rgba(147, 197, 253, 0.3),
+    inset -2px 0 3px rgba(147, 197, 253, 0.3),
+    0 10px 22px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme='light'] .clear-toploader-slot {
+  background: rgba(15, 23, 42, 0.16);
+}
