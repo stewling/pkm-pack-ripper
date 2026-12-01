@@ -15,6 +15,10 @@ interface AceSlabViewProps {
   onClick?: () => void
 }
 
+export function formatSlabSerial(certNumber: string): string {
+  return certNumber.replace(/^(ACE|STW)-/i, 'ST-')
+}
+
 export function getAceGradeLabelText(score: number): string {
   if (score >= 10) return 'GEM MINT'
   if (score === 9) return 'MINT'
@@ -66,7 +70,7 @@ export function AceSlabView({
       <div className="ace-slab-label">
         <div className="ace-slab-label-mid">
           <span className="ace-brand-micro">
-            STEWLING · {grade.certNumber}
+            STEWLING · {formatSlabSerial(grade.certNumber)}
           </span>
           <strong className="ace-slab-title" title={title}>
             {title}

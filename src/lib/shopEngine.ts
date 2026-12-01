@@ -364,7 +364,7 @@ export function rollAceGrade(
     score = clampGrade(Math.min(Math.round(avg), minSub + 1))
   }
 
-  const certNum = `STW-${Math.floor(100000 + Math.random() * 899999)}`
+  const certNum = `ST-${Math.floor(100000 + Math.random() * 899999)}`
   return {
     company: 'STEWLING',
     score,
@@ -527,7 +527,7 @@ export async function generateDailyCounterListings(
         edges: Math.max(7, score - (Math.random() < 0.35 ? 1 : 0)),
         surface: score,
       },
-      certNumber: `STW-${Math.floor(100000 + Math.random() * 899999)}`,
+      certNumber: `ST-${Math.floor(100000 + Math.random() * 899999)}`,
       gradedDay: Math.max(1, day - 2),
       artAccentPrimary: entry.setOpt.accentPrimary,
       artAccentSecondary: entry.setOpt.accentSecondary,
@@ -566,7 +566,7 @@ export async function generateDailyCounterListings(
       score,
       labelStyle,
       subgrades: { centering: score, corners: score, edges: score, surface: score },
-      certNumber: `STW-${Math.floor(100000 + Math.random() * 899999)}`,
+      certNumber: `ST-${Math.floor(100000 + Math.random() * 899999)}`,
       gradedDay: Math.max(1, day - 3),
       artAccentPrimary: packOpt.accentPrimary,
       artAccentSecondary: packOpt.accentSecondary,

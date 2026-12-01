@@ -5,7 +5,7 @@ import { formatGbp } from '../../lib/currency'
 import { getItemCurrentValueGbp, getItemDisplayName } from '../../lib/shopEngine'
 import { soundEngine } from '../../lib/sound'
 import type { ShopInventoryItem, ShopSaveState } from '../../types/shop'
-import { AceSlabView, getAceGradeLabelText } from './AceSlabView'
+import { AceSlabView, formatSlabSerial, getAceGradeLabelText } from './AceSlabView'
 
 interface GradeRevealModalProps {
   item: ShopInventoryItem
@@ -65,7 +65,7 @@ export function GradeRevealModal({
               <h2>Stewling Grading Return</h2>
               <p>
                 {grade.labelStyle === 'ace_art' ? 'Stewling Art Slab Encapsulation' : 'Stewling Slab'} ·{' '}
-                {grade.certNumber}
+                {formatSlabSerial(grade.certNumber)}
               </p>
             </div>
           </div>
