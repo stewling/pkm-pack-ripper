@@ -23,6 +23,7 @@ import {
 } from './seriesCatalog'
 import { getPackRuleProfile, isTrainerGallerySet } from './packRules'
 import { eurToUsd } from './currency'
+import { enqueueStaggeredPackPreload } from './cardImageLoader'
 
 const API_BASE = 'https://api.tcgdex.net/v2/en'
 
@@ -3341,11 +3342,7 @@ function buildClassicStandardSlots(pools: CardPools): {
 }
 
 function preloadImages(cards: PackCard[]) {
-  if (typeof window === 'undefined') return
-  for (const card of cards) {
-    const img = new Image()
-    img.src = card.imageUrl
-  }
+  enqueueStaggeredPackPreload(cards)
 }
 
 export async function generateStandardBoosterPack(
@@ -3558,4 +3555,124 @@ export async function generateStandardBoosterPack(
     packFormatBadge: ruleProfile.shortBadge,
     specialEventLabel,
   }
+}
+
+const setChaseCache = new Map<string, PackCard[]>()
+
+/**
+ * Fetches & ranks the top chase cards for a given set so users can preview chase hits
+ * or start a Chase Hunt before ripping packs.
+ */
+export async function getTopChaseCardsForSet(
+  setOption: BoosterSetOption,
+  limit = 10,
+): Promise<PackCard[]> {
+  const cached = setChaseCache.get(setOption.id)
+  if (cached) return cached.slice(0, limit)
+
+  const allPools = await ensureCardPools()
+  const ruleProfile = getPackRuleProfile(setOption.id, setOption.seriesId, 'modern')
+
+  let candidates: BriefCard[] = []
+  if (
+    ruleProfile.kind === 'firstpartner-illustration-3' ||
+    ruleProfile.kind === 'firstpartner-2021-3' ||
+    ruleProfile.kind === 'trick-or-trade-3' ||
+    ruleProfile.kind === 'mcdonalds-4' ||
+    ruleProfile.kind === 'general-mills-3'
+  ) {
+    candidates = await fetchPromoManifestCards(setOption.id, setOption.name)
+  } else if (ruleProfile.kind === '30th-celebration') {
+    const p30 = await ensure30thAnniversaryPools(allPools)
+    candidates = [
+      ...p30.classicCollection,
+      ...p30.rgbRares,
+      ...p30.futuristicRares,
+      ...p30.specialIllustrationRares,
+      ...p30.illustrationRares,
+      ...p30.doubleRares,
+    ]
+  } else if (setOption.id === 'stewling' || setOption.id === 'stewling-god') {
+    candidates = [...allPools.chaseRare.slice(0, 18), ...allPools.ultraRare.slice(0, 10)]
+  } else {
+    const pools = await buildSetScopedPools(allPools, setOption)
+    const ordered: BriefCard[] = [
+      ...pools.rawChaseRare,
+      ...pools.rawUltraRare,
+      ...pools.rawIllustrationRare,
+      ...pools.rawSpecialBonus,
+      ...pools.bonusSubsetCards,
+      ...pools.rawDoubleRare,
+      ...pools.rawHoloRare,
+      ...pools.rawRare,
+      ...pools.allInSet,
+    ]
+    const dedup = new Map<string, BriefCard>()
+    for (const c of ordered) {
+      if (!dedup.has(c.id)) dedup.set(c.id, c)
+    }
+    candidates = Array.from(dedup.values())
+  }
+
+  // Hydrate up to 18 top rarity candidates so we can rank accurately by live market price
+  const sample = candidates.slice(0, 18)
+  const details = await Promise.all(
+    sample.map(async (b) => {
+      if (b.directImageUrl) return null
+      try {
+        return await fetchJson<DetailedCardResponse>(`${API_BASE}/cards/${encodeURIComponent(b.id)}`)
+      } catch {
+        return null
+      }
+    }),
+  )
+
+  const hydrated: PackCard[] = sample.map((brief, idx) => {
+    const detail = details[idx]
+    const directImg = brief.directImageUrl
+    const baseImage = detail?.image || brief.image || ''
+    const rarity =
+      detail?.rarity && detail.rarity !== 'None'
+        ? detail.rarity
+        : 'Chase Rare'
+    const classified = classifyFinishAndTier(rarity, 'ultra-rare', 3, false)
+    const price =
+      brief.fallbackMarketPriceUsd !== undefined
+        ? brief.fallbackMarketPriceUsd
+        : extractMarketPriceUsd(detail, classified.finish, false)
+
+    return {
+      uid: `chase-${setOption.id}-${brief.id}`,
+      id: brief.id,
+      localId: detail?.localId || brief.localId,
+      name: detail?.name || brief.name,
+      imageUrl: directImg || `${baseImage}/high.webp`,
+      lowImageUrl: directImg || `${baseImage}/low.webp`,
+      rarity,
+      displayRarity: classified.displayRarity,
+      slotLabel: 'Chase Card',
+      finish: classified.finish,
+      hitTier: classified.hitTier,
+      isReverseHolo: false,
+      setName: detail?.set?.name || brief.fallbackSetName || setOption.name,
+      setId: detail?.set?.id || brief.fallbackSetId || setOption.id,
+      setSymbol: detail?.set?.symbol ? `${detail.set.symbol}.webp` : setOption.symbolUrl,
+      illustrator: detail?.illustrator,
+      category: detail?.category || 'Pokemon',
+      hp: detail?.hp,
+      types: detail?.types,
+      marketPriceUsd: price,
+      pulledAt: Date.now(),
+    }
+  })
+
+  hydrated.sort((a, b) => {
+    const pa = a.marketPriceUsd ?? -1
+    const pb = b.marketPriceUsd ?? -1
+    if (pb !== pa) return pb - pa
+    return b.hitTier - a.hitTier
+  })
+
+  setChaseCache.set(setOption.id, hydrated)
+  return hydrated.slice(0, limit)
 }

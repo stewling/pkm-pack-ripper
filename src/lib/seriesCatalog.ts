@@ -507,10 +507,10 @@ export const PROMO_MINI_SETS: BoosterSetOption[] = [
   makePromoSet('tt22', 'Trick or Trade 2022', 'trickortrade', '2022', 30),
 
   // McDonald's Collection Happy Meal 4-Card Packs (2021–2024)
-  makePromoSet('mc24', "McDonald's Dragon Discovery 2024", 'mcdonalds', '2024', 15),
-  makePromoSet('mc23', "McDonald's Match Battle 2023", 'mcdonalds', '2023', 15),
-  makePromoSet('mc22', "McDonald's Match Battle 2022", 'mcdonalds', '2022', 15),
-  makePromoSet('mc21', "McDonald's 25th Anniversary 2021", 'mcdonalds', '2021', 25),
+  makePromoSet('mc24', "McDonald's Dragon Discovery 2024", 'mcdonalds', '2024', 15, { hasLogo: true }),
+  makePromoSet('mc23', "McDonald's Match Battle 2023", 'mcdonalds', '2023', 15, { hasLogo: true }),
+  makePromoSet('mc22', "McDonald's Match Battle 2022", 'mcdonalds', '2022', 15, { hasLogo: true }),
+  makePromoSet('mc21', "McDonald's 25th Anniversary 2021", 'mcdonalds', '2021', 25, { hasLogo: true }),
 
   // General Mills Cereal 3-Card Promo Packs (2019 & 2021)
   makePromoSet('gm21', 'General Mills 25th Anniversary', 'generalmills', '2021', 6),

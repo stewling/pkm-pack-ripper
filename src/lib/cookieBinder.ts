@@ -222,19 +222,35 @@ function deserializeRows(payload: string): SavedBinderEntry[] {
   return out
 }
 
+const LS_BINDER_KEY = 'stewling_binder_mirror_v1'
+
 export function loadBinderFromCookies(): SavedBinderEntry[] {
   getOrCreateUserCookieId()
-  const countRaw = readCookie(CHUNK_COUNT_COOKIE)
-  const chunkCount = countRaw ? Number.parseInt(countRaw, 10) : 0
-  if (!Number.isFinite(chunkCount) || chunkCount <= 0) return []
-
-  const chunks: string[] = []
-  for (let i = 0; i < Math.min(chunkCount, MAX_CHUNKS); i++) {
-    const val = readCookie(`${CHUNK_PREFIX}${i}`)
-    if (val) chunks.push(val)
+  // Prefer localStorage full mirror if present & larger (supports 36-pack Booster Boxes cleanly)
+  let lsEntries: SavedBinderEntry[] = []
+  try {
+    const raw = localStorage.getItem(LS_BINDER_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw) as SavedBinderEntry[]
+      if (Array.isArray(parsed)) lsEntries = parsed
+    }
+  } catch {
+    // Ignore storage errors
   }
 
-  return deserializeRows(chunks.join(''))
+  const countRaw = readCookie(CHUNK_COUNT_COOKIE)
+  const chunkCount = countRaw ? Number.parseInt(countRaw, 10) : 0
+  let cookieEntries: SavedBinderEntry[] = []
+  if (Number.isFinite(chunkCount) && chunkCount > 0) {
+    const chunks: string[] = []
+    for (let i = 0; i < Math.min(chunkCount, MAX_CHUNKS); i++) {
+      const val = readCookie(`${CHUNK_PREFIX}${i}`)
+      if (val) chunks.push(val)
+    }
+    cookieEntries = deserializeRows(chunks.join(''))
+  }
+
+  return lsEntries.length >= cookieEntries.length ? lsEntries : cookieEntries
 }
 
 export function saveBinderToCookies(entries: SavedBinderEntry[]): {
@@ -242,6 +258,13 @@ export function saveBinderToCookies(entries: SavedBinderEntry[]): {
   chunkCount: number
 } {
   getOrCreateUserCookieId()
+
+  // Mirror full unbounded collection in localStorage for Booster Box collectors
+  try {
+    localStorage.setItem(LS_BINDER_KEY, JSON.stringify(entries))
+  } catch {
+    // Ignore quota errors
+  }
 
   // Prioritize highest-tier & newest pulls if a user ever exceeds cookie budget (~1,000+ unique cards)
   const prioritized = [...entries].sort((a, b) => {
@@ -295,4 +318,9 @@ export function clearBinderCookies() {
   }
   deleteCookie(CHUNK_COUNT_COOKIE)
   deleteCookie(PACKS_COOKIE)
+  try {
+    localStorage.removeItem(LS_BINDER_KEY)
+  } catch {
+    // Ignore
+  }
 }

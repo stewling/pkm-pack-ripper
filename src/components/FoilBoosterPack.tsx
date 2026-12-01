@@ -277,9 +277,9 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               <div className="foil-crimp foil-crimp-top" />
               <div className="foil-top-band">
                 <span className="foil-top-micro">
-                  {isStewlingGod ? 'ULTRA PRISMATIC GOD PACK' : 'AUTHENTIC COLLECTOR FOIL'}
+                  {isStewlingGod ? 'ULTRA GOD PACK' : 'AUTHENTIC COLLECTOR FOIL'}
                 </span>
-                <span className="foil-top-series">{isStewlingGod ? 'GOD ★' : 'SERIES Ω'}</span>
+                <span className="foil-top-series">{isStewlingGod ? 'ULTRA ★' : 'SERIES Ω'}</span>
               </div>
               <div className="foil-sheen-layer" />
             </>
@@ -426,7 +426,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               <div className="pack-art-header">
                 <span className="pack-edition-pill">
                   <Sparkles size={11} />
-                  {isStewlingGod ? 'ALL-ERA GOD PACK' : 'ALL-ERA LIVE POOL'}
+                  {isStewlingGod ? 'ALL-ERA ULTRA GOD PACK' : 'ALL-ERA LIVE POOL'}
                 </span>
               </div>
 
@@ -498,7 +498,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                 <div className="pack-brand-stewling">STEWLING</div>
                 <div className="pack-brand-sub-ribbon">
                   <span>{isStewlingGod ? 'ALL-ERA' : 'POKEMON CARD'}</span>
-                  <span>{isStewlingGod ? 'GOD PACK' : 'BOOSTER PACK'}</span>
+                  <span>{isStewlingGod ? 'ULTRA GOD PACK' : 'BOOSTER PACK'}</span>
                 </div>
               </div>
 
@@ -515,7 +515,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
                   )}
                 </div>
                 <div className="pack-footer-meta">
-                  <span>{isStewlingGod ? 'GOD PACK EDITION' : 'STANDARD BOOSTER'}</span>
+                  <span>{isStewlingGod ? 'ULTRA GOD PACK' : 'STANDARD BOOSTER'}</span>
                   <span className="pack-dot">•</span>
                   <span>{isStewlingGod ? 'ZERO COMMONS' : 'ALL ERAS'}</span>
                 </div>
@@ -540,8 +540,10 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               <div className="real-pack-edge-bevel" aria-hidden="true" />
             </div>
           )}
+          <div className="foil-idle-sheen" aria-hidden="true" />
         </div>
       </div>
+      <div className="foil-pack-floor-shadow" aria-hidden="true" />
 
       <div className="booster-stage-caption">
         {!ready ? (

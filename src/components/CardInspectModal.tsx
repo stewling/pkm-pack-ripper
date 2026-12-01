@@ -1,21 +1,32 @@
-import React from 'react'
-import { X } from 'lucide-react'
+import React, { useMemo } from 'react'
+import { Sparkles, X } from 'lucide-react'
 import type { PackCard } from '../types'
 import { PokemonCardView } from './PokemonCardView'
 import { formatUsdAsGbp } from '../lib/currency'
+import { getCardAmbientPalette, getCardHoloStyle } from '../lib/ambientColor'
 
 interface CardInspectModalProps {
   card: PackCard
   onClose: () => void
 }
 
-export const CardInspectModal: React.FC<CardInspectModalProps> = ({
-  card,
-  onClose,
-}) => {
+export const CardInspectModal: React.FC<CardInspectModalProps> = ({ card, onClose }) => {
+  const ambient = useMemo(() => getCardAmbientPalette(card, true), [card])
+  const holoStyle = useMemo(() => getCardHoloStyle(card), [card])
+
   return (
     <div className="modal-backdrop inspect-backdrop" onClick={onClose}>
-      <div className="inspect-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="inspect-modal inspect-showcase"
+        style={
+          {
+            '--inspect-glow-1': ambient.primary,
+            '--inspect-glow-2': ambient.secondary,
+          } as React.CSSProperties
+        }
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="inspect-ambient-glow" aria-hidden="true" />
         <button
           type="button"
           className="icon-btn inspect-close"
@@ -28,19 +39,38 @@ export const CardInspectModal: React.FC<CardInspectModalProps> = ({
         <div className="inspect-layout">
           <div className="inspect-card-wrap">
             <PokemonCardView card={card} size="lg" showBadge />
-            <span className="inspect-hint">Move cursor over card to tilt holographic foil</span>
+            <span className="inspect-hint">Move cursor or tilt phone for 3D holographic foil</span>
           </div>
 
           <div className="inspect-details">
-            <span className={`rarity-chip tier-chip-${card.hitTier}`}>
-              {card.displayRarity}
-            </span>
+            <div className="inspect-badge-row">
+              <span className={`rarity-chip tier-chip-${card.hitTier}`}>{card.displayRarity}</span>
+              {holoStyle !== 'standard' && (
+                <span className="holo-shader-pill">
+                  <Sparkles size={11} />
+                  {holoStyle === 'cosmos'
+                    ? 'Cosmos Holo'
+                    : holoStyle === 'etched-sir'
+                      ? 'Etched SIR'
+                      : 'Gold Hyper'}
+                </span>
+              )}
+            </div>
+
             <h2>{card.name}</h2>
             <p className="inspect-set">
               {card.setName} • #{card.localId}
             </p>
 
-            <dl className="inspect-spec-list">
+            {/* Hero Value Highlight */}
+            <div className="inspect-value-banner tabular-nums">
+              <span>Est. Market Value</span>
+              <strong>
+                {card.marketPriceUsd !== null ? formatUsdAsGbp(card.marketPriceUsd) : 'Not tracked'}
+              </strong>
+            </div>
+
+            <dl className="inspect-spec-list inspect-stat-chips">
               <div>
                 <dt>Pack Slot</dt>
                 <dd>{card.slotLabel}</dd>
@@ -52,7 +82,7 @@ export const CardInspectModal: React.FC<CardInspectModalProps> = ({
               {card.hp && (
                 <div>
                   <dt>HP</dt>
-                  <dd>{card.hp}</dd>
+                  <dd className="tabular-nums">{card.hp}</dd>
                 </div>
               )}
               {card.types && card.types.length > 0 && (
@@ -67,14 +97,6 @@ export const CardInspectModal: React.FC<CardInspectModalProps> = ({
                   <dd>{card.illustrator}</dd>
                 </div>
               )}
-              <div>
-                <dt>Est. Market Value</dt>
-                <dd className="inspect-price">
-                  {card.marketPriceUsd !== null
-                    ? `${formatUsdAsGbp(card.marketPriceUsd)} GBP`
-                    : 'Not tracked'}
-                </dd>
-              </div>
             </dl>
           </div>
         </div>

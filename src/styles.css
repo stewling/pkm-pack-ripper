@@ -1168,15 +1168,19 @@ select {
 }
 
 .pkm-card-glare {
-  background: radial-gradient(
-    circle at var(--px, 50%) var(--py, 50%),
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 255, 255, 0.12) 24%,
-    transparent 62%
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 44%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(255, 255, 255, 0.2) 56%,
+    transparent 76%
   );
+  background-size: 260% 260%;
+  background-position: var(--bg-x, 50%) var(--bg-y, 50%);
   mix-blend-mode: overlay;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.16s ease;
 }
 
 .pkm-card-shell.is-tilting .pkm-card-glare {
@@ -1381,7 +1385,7 @@ select {
   color: #0f172a;
   border: 3px solid #0ea5e9;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
 .trick-code-card.variant-live-gold {
@@ -1485,7 +1489,7 @@ select {
 
 .phase-move-back .trick-moving-packet {
   opacity: 1;
-  animation: packTrickBackToFront 1.15s cubic-bezier(0.32, 0.9, 0.35, 1) forwards;
+  animation: packTrickBackToFront 0.54s cubic-bezier(0.28, 0.9, 0.32, 1) forwards;
 }
 
 .phase-ready .trick-moving-packet {
@@ -1495,7 +1499,7 @@ select {
 }
 
 .phase-ready .trick-stack-base {
-  animation: readyPulse 0.55s ease;
+  animation: readyPulse 0.28s ease;
 }
 
 @keyframes packTrickBackToFront {
@@ -1615,56 +1619,267 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 24px;
+  padding: 18px 28px;
   border-radius: 28px;
   perspective: 1200px;
   transition: background 0.35s ease;
 }
 
+.reveal-spotlight.tier-bg-2 {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+}
+
 .reveal-spotlight.tier-bg-3 {
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.26), transparent 70%);
 }
 
 .reveal-spotlight.tier-bg-4 {
-  background: radial-gradient(circle, rgba(250, 204, 21, 0.26), transparent 70%);
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.32), transparent 70%);
 }
 
-.reveal-next-underlay {
+/* Layered Physical Deck Stack Behind Active Card */
+.reveal-stack-layer {
   position: absolute;
   width: min(310px, 76vw);
   aspect-ratio: var(--card-ratio);
-  transform: translate(10px, 8px) scale(0.96);
-  opacity: 0.52;
   pointer-events: none;
+  border-radius: 16px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
-.reveal-flip-container {
-  position: relative;
+.reveal-stack-deep {
+  transform: translate(15px, 12px) scale(0.92) rotate(2.4deg);
+  opacity: 0.34;
+  z-index: 2;
+}
+
+.reveal-stack-next {
+  transform: translate(8px, 6px) scale(0.96) rotate(1.1deg);
+  opacity: 0.62;
+  z-index: 3;
+}
+
+/* Outgoing Card: Thumb Peel & Flick Behind (diagonal right-thumb arc behind stack) */
+.reveal-card-tuck-behind {
+  position: absolute;
   width: min(310px, 76vw);
   aspect-ratio: var(--card-ratio);
-  transform-style: preserve-3d;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  pointer-events: none;
+  border-radius: 16px;
+  z-index: 8;
+  transform-origin: bottom right;
+  will-change: transform, opacity;
+  animation: cardThumbPeelBehind 0.45s cubic-bezier(0.28, 0.88, 0.32, 1) forwards;
+}
+
+.reveal-card-tuck-behind .pkm-card-shell {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes cardThumbPeelBehind {
+  0% {
+    z-index: 8;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  42% {
+    z-index: 8;
+    opacity: 1;
+    transform: translate3d(44%, -26%, 0) rotate(19deg) scale(1.03);
+  }
+  52% {
+    z-index: 1;
+    opacity: 0.94;
+    transform: translate3d(40%, -20%, 0) rotate(14deg) scale(0.94);
+  }
+  100% {
+    z-index: 1;
+    opacity: 0.3;
+    transform: translate3d(14px, 12px, 0) rotate(2.8deg) scale(0.9);
+  }
+}
+
+/* Modern Depth-Rise Card Reveal (Directly Underneath the Lifted Card) */
+.reveal-card-motion {
+  position: relative;
+  z-index: 5;
+  width: min(310px, 76vw);
+  aspect-ratio: var(--card-ratio);
+  border-radius: 16px;
+  overflow: visible;
   cursor: pointer;
+  will-change: transform, opacity;
 }
 
-.reveal-flip-container.is-flipped {
-  transform: rotateY(180deg);
+.reveal-card-motion .pkm-card-shell {
+  width: 100%;
+  height: 100%;
 }
 
-.reveal-flip-container.is-swiping-out {
-  transform: rotateY(180deg) translateX(-110px) rotate(-10deg);
-  opacity: 0;
+.reveal-card-motion.tier-enter-0,
+.reveal-card-motion.tier-enter-1 {
+  animation: cardDepthRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.reveal-flip-face {
+.reveal-card-motion.tier-enter-2 {
+  animation: cardHoloRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-card-motion.tier-enter-3 {
+  animation: cardHitPop 0.38s cubic-bezier(0.18, 1.12, 0.32, 1) both;
+}
+
+.reveal-card-motion.tier-enter-4 {
+  animation: cardGrailPop 0.44s cubic-bezier(0.16, 1.2, 0.32, 1) both;
+}
+
+@keyframes cardDepthRise {
+  0% {
+    opacity: 0.85;
+    transform: translate(6px, 6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes cardHoloRise {
+  0% {
+    opacity: 0.35;
+    transform: translateY(14px) scale(0.93);
+    filter: brightness(1.22);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cardHitPop {
+  0% {
+    opacity: 0.2;
+    transform: translateY(18px) scale(0.89);
+    filter: brightness(1.38) saturate(1.2);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03);
+    filter: brightness(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cardGrailPop {
+  0% {
+    opacity: 0.15;
+    transform: translateY(22px) scale(0.85);
+    filter: brightness(1.65) saturate(1.3);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.055);
+    filter: brightness(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Crisp Diagonal Holographic Glint Sweep Across Newly Revealed Card */
+.reveal-glint-sweep {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
 }
 
-.reveal-flip-front {
-  transform: rotateY(180deg);
+.reveal-glint-sweep::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -95%;
+  width: 65%;
+  height: 170%;
+  transform: rotate(24deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 46%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.22) 54%,
+    transparent 100%
+  );
+  animation: cardGlintSweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-glint-sweep.tier-glint-0::after,
+.reveal-glint-sweep.tier-glint-1::after {
+  opacity: 0.32;
+  animation-duration: 0.36s;
+}
+
+.reveal-glint-sweep.tier-glint-3::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.38) 34%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(232, 121, 249, 0.42) 66%,
+    transparent 100%
+  );
+  animation-duration: 0.58s;
+}
+
+.reveal-glint-sweep.tier-glint-4::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 224, 71, 0.55) 30%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(244, 114, 182, 0.5) 70%,
+    transparent 100%
+  );
+  animation-duration: 0.68s;
+}
+
+@keyframes cardGlintSweep {
+  0% {
+    left: -95%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    left: 145%;
+    opacity: 0;
+  }
+}
+
+.meta-pop-in {
+  animation: metaPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes metaPopIn {
+  0% {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Metadata Bar under revealed card */
@@ -2021,8 +2236,7 @@ select {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(2, 6, 23, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(3, 7, 20, 0.84);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4450,10 +4664,34 @@ select {
 }
 
 .set-mini-real-body {
+  position: relative;
   border: 0;
-  background: transparent;
+  background: #0b1020;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.set-mini-real-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 14%,
+    transparent 34%,
+    transparent 74%,
+    rgba(255, 255, 255, 0.08) 88%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+  z-index: 2;
 }
 
 .set-mini-real-pack-full {
@@ -5669,4 +5907,1686 @@ body,
     font-size: 0.72rem;
     margin-top: auto;
   }
+}
+
+/* ==========================================================================
+   TAB 2 LIVE PREVIEW: Dynamic Ambient Aura, Slow-Peek & Upgraded 3D Holos
+   ========================================================================== */
+
+.playmat-scroll {
+  position: relative;
+}
+
+.playmat-scroll > .playmat-main,
+.playmat-scroll > .app-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-aura-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease, background 0.6s ease;
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 50% 38%,
+      var(--ambient-primary, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 58% 48% at 50% 66%,
+      var(--ambient-secondary, transparent) 0%,
+      transparent 76%
+    );
+}
+
+.holo-shader-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.playmat-scroll.has-ambient-aura .ambient-aura-backdrop {
+  opacity: var(--ambient-opacity, 1);
+}
+
+/* Upgraded Pokémon-Accurate 3D Holo Shaders */
+.pkm-card-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 2;
+}
+
+/* 1) WotC / Classic / Promo Cosmos Starlight Holo (GPU-friendly static layers) */
+.holo-style-cosmos .pkm-card-foil {
+  background: linear-gradient(
+    120deg,
+    transparent 12%,
+    rgba(56, 189, 248, 0.42) 32%,
+    rgba(253, 224, 71, 0.44) 48%,
+    rgba(192, 132, 252, 0.42) 64%,
+    transparent 84%
+  );
+  background-size: 240% 240%;
+  background-position: var(--bg-x, 50%) var(--bg-y, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.54;
+}
+
+.holo-style-cosmos .pkm-card-texture {
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.7) 0 2.5px, rgba(125, 211, 252, 0.25) 5px, transparent 9px),
+    radial-gradient(circle at 72% 19%, rgba(253, 224, 71, 0.72) 0 3px, rgba(244, 114, 182, 0.24) 6px, transparent 10px),
+    radial-gradient(circle at 38% 48%, rgba(192, 132, 252, 0.65) 0 2.6px, rgba(56, 189, 248, 0.22) 6px, transparent 10px),
+    radial-gradient(circle at 80% 44%, rgba(255, 255, 255, 0.68) 0 2.2px, rgba(250, 204, 21, 0.22) 5px, transparent 9px),
+    radial-gradient(circle at 26% 68%, rgba(56, 189, 248, 0.65) 0 3px, transparent 9px),
+    radial-gradient(circle at 64% 72%, rgba(253, 224, 71, 0.65) 0 2.6px, transparent 8px);
+  background-size: 130% 130%;
+  background-position: var(--bg-x, 50%) var(--bg-y, 50%);
+  mix-blend-mode: screen;
+  opacity: 0.58;
+  transition: opacity 0.2s ease;
+}
+
+.holo-style-cosmos.is-tilting .pkm-card-texture {
+  opacity: 0.88;
+}
+
+/* 2) SIR / IR / Full Art Diagonal Etched Rainbow Foil (zero per-frame gradient re-raster) */
+.holo-style-etched-sir .pkm-card-foil {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 0, 128, 0.42) 0%,
+    rgba(253, 224, 71, 0.44) 24%,
+    rgba(34, 211, 238, 0.46) 48%,
+    rgba(139, 92, 246, 0.46) 72%,
+    rgba(244, 114, 182, 0.44) 100%
+  );
+  background-size: 260% 260%;
+  background-position: var(--bg-x, 50%) var(--bg-y, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.52;
+}
+
+.holo-style-etched-sir .pkm-card-texture {
+  background-image: repeating-linear-gradient(
+    -42deg,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.48;
+  transition: opacity 0.18s ease;
+}
+
+.holo-style-etched-sir.is-tilting .pkm-card-foil {
+  opacity: 0.68;
+}
+
+.holo-style-etched-sir.is-tilting .pkm-card-texture {
+  opacity: 0.8;
+}
+
+/* 3) Gold Hyper Rare / Secret / Gold Star Metallic Specular Sheen (GPU-friendly) */
+.holo-style-gold-hyper .pkm-card-foil {
+  background: linear-gradient(
+    125deg,
+    rgba(217, 119, 6, 0.25) 0%,
+    rgba(253, 224, 71, 0.56) 28%,
+    rgba(255, 255, 255, 0.62) 48%,
+    rgba(251, 146, 60, 0.48) 70%,
+    rgba(234, 179, 8, 0.3) 100%
+  );
+  background-size: 260% 260%;
+  background-position: var(--bg-x, 50%) var(--bg-y, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.58;
+}
+
+.holo-style-gold-hyper .pkm-card-texture {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(254, 240, 138, 0.24) 0px,
+    rgba(254, 240, 138, 0.24) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+}
+
+/* Cinematic Grail Pull Flash */
+.grail-burst-flash {
+  position: absolute;
+  inset: -40px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(253, 224, 71, 0.55) 28%,
+    rgba(232, 121, 249, 0.28) 52%,
+    transparent 74%
+  );
+  animation: grailFlashPop 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes grailFlashPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* ==========================================================================
+   TABS 1, 3 & 4: Modern Glass Bento Hero, Pack Shelf, ROI, Box Mode,
+   Binder Set Progress, Chase List Preview & Active Chase Hunt
+   ========================================================================== */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enhanced Glassmorphic Compact Header */
+.top-nav {
+  padding: 10px 22px;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.nav-brand.nav-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* Tight Single-Row Shelf Header (Zero Wasted Empty Space) */
+.series-shelf-header {
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.shelf-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.shelf-header-tools .set-search-box {
+  min-width: 220px;
+  max-width: 260px;
+}
+
+@media (max-width: 1080px) {
+  .shelf-header-tools {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .shelf-header-tools .set-search-box {
+    flex: 1 1 220px;
+    max-width: none;
+  }
+}
+
+/* Sequential ETB / Booster Box Session Strip */
+.box-session-banner {
+  position: relative;
+  z-index: 2;
+  width: min(1220px, calc(100% - 32px));
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.82));
+  border: 1px solid rgba(250, 204, 21, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+}
+
+.box-session-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.box-session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  color: #fde047;
+}
+
+.box-session-count {
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.box-session-track {
+  width: 120px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+
+.box-session-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #facc15);
+  transition: width 0.28s ease;
+}
+
+.box-session-value {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.box-session-value strong {
+  color: #4ade80;
+}
+
+.box-session-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.box-session-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-main);
+  border-radius: 9px;
+  padding: 6px 11px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.box-session-btn:hover {
+  border-color: rgba(250, 204, 21, 0.55);
+}
+
+.box-session-btn.primary {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  border-color: transparent;
+  color: #090d1a;
+}
+
+/* Tab 1: Modern Glass Bento Dual Stewling Hero Cards */
+.stewling-hero-card.bento-modern {
+  background: linear-gradient(145deg, rgba(22, 30, 54, 0.88), rgba(10, 15, 30, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.stewling-hero-card.bento-modern:hover {
+  transform: translateY(-3px);
+  border-color: rgba(125, 211, 252, 0.42);
+  box-shadow:
+    0 24px 48px -16px rgba(14, 165, 233, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.stewling-hero-card.bento-modern-god {
+  background: linear-gradient(145deg, rgba(46, 28, 18, 0.9), rgba(24, 13, 38, 0.95));
+  border: 1px solid rgba(250, 204, 21, 0.26);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(253, 224, 71, 0.14);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.stewling-hero-card.bento-modern-god:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 204, 21, 0.62);
+  box-shadow:
+    0 24px 50px -14px rgba(245, 158, 11, 0.38),
+    inset 0 1px 0 rgba(253, 224, 71, 0.24);
+}
+
+.bento-modern .stewling-hero-mini-pack,
+.bento-modern-god .stewling-hero-mini-pack {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-modern:hover .stewling-hero-mini-pack,
+.bento-modern-god:hover .stewling-hero-mini-pack {
+  transform: translateY(-4px) rotate(-2deg) scale(1.04);
+}
+
+/* Light theme readability on Bento Hero */
+[data-theme='light'] .stewling-hero-card.bento-modern {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(238, 244, 255, 0.96));
+  border-color: rgba(37, 99, 235, 0.22);
+  box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme='light'] .stewling-hero-card.bento-modern-god {
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(250, 232, 255, 0.95));
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 14px 32px -14px rgba(217, 119, 6, 0.2);
+}
+
+/* Shelf Header Tools (legacy block overridden cleanly above) */
+
+.pack-qty-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.pack-qty-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pack-qty-toggle button:hover {
+  color: var(--text-main);
+}
+
+.pack-qty-toggle button.active {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+}
+
+[data-theme='light'] .pack-qty-toggle {
+  background: rgba(241, 245, 249, 0.92);
+}
+
+.surprise-me-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(129, 140, 248, 0.38);
+  background: rgba(99, 102, 241, 0.16);
+  color: #c7d2fe;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.surprise-me-btn:hover {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: rgba(165, 180, 252, 0.65);
+  transform: translateY(-1px);
+}
+
+[data-theme='light'] .surprise-me-btn {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4338ca;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Tab 1: Modern Pack Tiles (Frosted Glass Price Badge, Adaptive Rim Glow, Tilted Chase, Quick Chase Preview) */
+.set-pack-card.modern-pack-tile {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  text-align: left;
+}
+
+.set-pack-card.modern-pack-tile:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--series-accent, #38bdf8) 70%, transparent);
+  box-shadow:
+    0 18px 38px -14px color-mix(in srgb, var(--series-accent, #38bdf8) 42%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--series-accent, #38bdf8) 28%, transparent);
+}
+
+.set-mini-price-badge.glass-price-badge {
+  background: rgba(9, 13, 26, 0.66);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  padding: 4px 8px;
+  border-radius: 9px;
+}
+
+.set-mini-chase-card.tilted-chase {
+  transform: rotate(-4deg);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+}
+
+.modern-pack-tile:hover .set-mini-chase-card.tilted-chase {
+  transform: rotate(-1deg) translateY(-5px) scale(1.06);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.65);
+}
+
+.set-chase-preview-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(9, 13, 26, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.modern-pack-tile:hover .set-chase-preview-btn,
+.modern-pack-tile:focus-within .set-chase-preview-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.set-chase-preview-btn:hover {
+  background: rgba(250, 204, 21, 0.92);
+  border-color: #fde047;
+  color: #090d1a;
+}
+
+/* Keep set-mini-symbol slightly left of chase button on hover so they don't overlap */
+.modern-pack-tile:hover .set-mini-symbol {
+  opacity: 0;
+}
+
+/* Tab 3: Upgraded Session Footer Pulled Value & ROI Pill */
+.footer-pulled-value {
+  color: #38bdf8;
+}
+
+.footer-roi-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.footer-roi-pill.positive {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.footer-roi-pill.negative {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fb7185;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+[data-theme='light'] .footer-roi-pill.positive {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+[data-theme='light'] .footer-roi-pill.negative {
+  background: rgba(225, 29, 72, 0.12);
+  color: #be123c;
+}
+
+/* Tab 3: ETB / Booster Box Opening Loader & Summary */
+.batch-loading-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.batch-loading-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px 28px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+.batch-loading-icon {
+  color: #facc15;
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.batch-loading-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: #fde047;
+}
+
+.batch-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.batch-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #facc15, #f472b6);
+  transition: width 0.22s ease;
+}
+
+.box-breakdown-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.box-breakdown-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.box-breakdown-card span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.box-breakdown-card strong {
+  font-size: 1.45rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.box-breakdown-card.tier-b-grail strong { color: #fde047; }
+.box-breakdown-card.tier-b-ir strong { color: #e879f9; }
+.box-breakdown-card.tier-b-ur strong { color: #38bdf8; }
+.box-breakdown-card.tier-b-holo strong { color: #4ade80; }
+
+.box-filter-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.roi-pos-text { color: #4ade80 !important; }
+.roi-neg-text { color: #fb7185 !important; }
+
+/* Tab 4: Set Chase Preview Modal */
+.chase-modal {
+  max-width: 980px;
+  width: min(980px, 95vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chase-modal-icon {
+  color: #facc15;
+}
+
+.chase-price-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: #fde047;
+}
+
+.chase-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 22px;
+}
+
+.chase-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.chase-preview-tile {
+  position: relative;
+  border-radius: 16px;
+  padding: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.chase-preview-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+.chase-tile-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.chase-rank-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fde047;
+}
+
+.chase-owned-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.chase-hunt-tile-btn {
+  margin-top: 6px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 121, 249, 0.35);
+  background: rgba(192, 38, 211, 0.14);
+  color: #f0abfc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.chase-hunt-tile-btn:hover,
+.chase-hunt-tile-btn.active {
+  background: linear-gradient(135deg, #c026d3, #7c3aed);
+  border-color: #f0abfc;
+  color: #ffffff;
+}
+
+.chase-modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Tab 4: Active Chase Hunt Sticky Banner */
+.chase-hunt-banner {
+  position: relative;
+  z-index: 2;
+  width: min(1220px, calc(100% - 32px));
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.42), rgba(15, 23, 42, 0.88));
+  border: 1px solid rgba(232, 121, 249, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+}
+
+.chase-hunt-banner.is-won {
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.45), rgba(202, 138, 4, 0.38));
+  border-color: rgba(250, 204, 21, 0.75);
+}
+
+.chase-hunt-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chase-hunt-thumb {
+  width: 34px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  cursor: pointer;
+}
+
+.chase-hunt-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chase-hunt-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.chase-hunt-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.chase-hunt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chase-hunt-rip-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #090d1a;
+  cursor: pointer;
+}
+
+.chase-hunt-rip-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Tab 4: Binder View Tabs & Master Set Completion Progress */
+.binder-view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.binder-view-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 12px 10px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.binder-view-tabs button.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.binder-set-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.set-progress-row {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.set-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.set-progress-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.set-progress-symbol {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.set-progress-title strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.set-progress-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.set-progress-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.set-progress-pct {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.set-progress-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.set-progress-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.set-progress-mini-btn.primary {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  border-color: transparent;
+  color: #090d1a;
+}
+
+.set-progress-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.set-progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #4ade80, #facc15);
+  transition: width 0.35s ease;
+}
+
+@media (max-width: 720px) {
+  .shelf-header-tools {
+    width: 100%;
+  }
+
+  .pack-qty-toggle {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .pack-qty-toggle button {
+    flex: 1;
+    padding: 6px 6px;
+    font-size: 0.72rem;
+  }
+
+  .set-chase-preview-btn {
+    opacity: 0.92;
+    transform: none;
+    padding: 3px 6px;
+    font-size: 0.62rem;
+  }
+
+  .box-breakdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chase-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   FINAL VISUAL POLISH PASS (1-6): Unobstructed Pack Art, Studio Floor Shadow,
+   Summary Grail Shimmer & Cascade, Showcase Card Inspector, Glass Modals,
+   Thin Scrollbars & Button/Typography Micro-Polish
+   ========================================================================== */
+
+/* 1. Unobstructed Pack Front + Clean Footer Price Strip + Sleeker Resting Chase Card */
+.set-pack-price-strip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 2px 0;
+}
+
+.set-pack-price-strip .strip-today {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fde047;
+  letter-spacing: -0.01em;
+}
+
+.set-pack-price-strip .strip-rrp {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+[data-theme='light'] .set-pack-price-strip {
+  background: rgba(241, 245, 249, 0.92);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme='light'] .set-pack-price-strip .strip-today {
+  color: #b45309;
+}
+
+.modern-pack-tile .set-mini-chase-card.tilted-chase {
+  width: 34%;
+  left: 6px;
+  bottom: 6px;
+  transform: rotate(-5deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.62);
+}
+
+.modern-pack-tile:hover .set-mini-chase-card.tilted-chase {
+  transform: rotate(-1deg) translateY(-6px) scale(1.14);
+}
+
+/* 2. Studio Floor Shadow & Breathing Metallic Foil Sheen on 3D Sealed Pack */
+.foil-pack-floor-shadow {
+  width: 248px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    transparent 74%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.foil-idle-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 4;
+}
+
+.foil-idle-sheen::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -120%;
+  width: 55%;
+  height: 160%;
+  transform: rotate(22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.07) 56%,
+    transparent 100%
+  );
+  animation: foilIdleBreathe 5.4s ease-in-out infinite;
+}
+
+@keyframes foilIdleBreathe {
+  0%, 62% {
+    left: -120%;
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    left: 155%;
+    opacity: 0;
+  }
+}
+
+/* 3. Animated Golden-Prismatic Shimmer & Cascade Entrance on Pack Summary Hits */
+.summary-cascade-tile {
+  animation: summaryTileCascade 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--tile-idx, 0) * 34ms);
+}
+
+@keyframes summaryTileCascade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.summary-card-tile.tier-tile-4 {
+  position: relative;
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(250, 204, 21, 0.35),
+    0 14px 36px -10px rgba(250, 204, 21, 0.36),
+    inset 0 1px 0 rgba(254, 240, 138, 0.26);
+  animation:
+    summaryTileCascade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both,
+    grailTilePulse 3.2s ease-in-out infinite 0.5s;
+  animation-delay: calc(var(--tile-idx, 0) * 34ms), 0.5s;
+}
+
+@keyframes grailTilePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(250, 204, 21, 0.35),
+      0 14px 36px -10px rgba(250, 204, 21, 0.34);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(253, 224, 71, 0.72),
+      0 18px 44px -8px rgba(245, 158, 11, 0.52);
+  }
+}
+
+/* 4. Collector Showcase Card Inspector Modal */
+.inspect-modal.inspect-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: min(90dvh, 760px);
+  padding: 0;
+  overflow: hidden;
+  background: #0b1124;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: modalSpringIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-theme='light'] .inspect-modal.inspect-showcase {
+  background: #ffffff;
+}
+
+.inspect-showcase .inspect-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  background: rgba(9, 13, 26, 0.92);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.pkm-card-inner {
+  contain: layout style paint;
+  will-change: transform;
+}
+
+.inspect-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 28% 45%, var(--inspect-glow-1, rgba(56, 189, 248, 0.26)), transparent 62%),
+    radial-gradient(circle at 76% 72%, var(--inspect-glow-2, rgba(168, 85, 247, 0.2)), transparent 64%);
+}
+
+.inspect-showcase .inspect-layout {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+}
+
+@media (max-width: 720px) {
+  .inspect-modal.inspect-showcase {
+    max-height: 88dvh;
+    width: min(94vw, 440px);
+    border-radius: 20px;
+  }
+
+  .inspect-showcase .inspect-layout {
+    grid-template-columns: 1fr;
+    align-items: start;
+    justify-items: center;
+    gap: 16px;
+    padding: 50px 18px 22px;
+  }
+
+  .inspect-showcase .inspect-card-wrap .pkm-card-lg {
+    width: min(228px, 62vw);
+  }
+
+  .inspect-showcase .inspect-details {
+    width: 100%;
+  }
+
+  .inspect-showcase .inspect-details h2 {
+    font-size: 1.35rem;
+  }
+}
+
+.inspect-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inspect-value-banner {
+  margin: 12px 0 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inspect-value-banner span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.inspect-value-banner strong {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #4ade80;
+}
+
+.inspect-stat-chips {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+}
+
+.inspect-stat-chips > div {
+  padding: 9px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(15, 23, 42, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 5. Polished Glass Modals, Spring Pop-In & Sleek Thin Scrollbars */
+.modal-panel {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: modalSpringIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.binder-body,
+.chase-modal-body,
+.formula-body,
+.theme-modal-body,
+.playmat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+.binder-body::-webkit-scrollbar,
+.chase-modal-body::-webkit-scrollbar,
+.formula-body::-webkit-scrollbar,
+.theme-modal-body::-webkit-scrollbar,
+.playmat-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.binder-body::-webkit-scrollbar-track,
+.chase-modal-body::-webkit-scrollbar-track,
+.formula-body::-webkit-scrollbar-track,
+.theme-modal-body::-webkit-scrollbar-track,
+.playmat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.binder-body::-webkit-scrollbar-thumb,
+.chase-modal-body::-webkit-scrollbar-thumb,
+.formula-body::-webkit-scrollbar-thumb,
+.theme-modal-body::-webkit-scrollbar-thumb,
+.playmat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.26);
+  border-radius: 999px;
+}
+
+.binder-body::-webkit-scrollbar-thumb:hover,
+.chase-modal-body::-webkit-scrollbar-thumb:hover,
+.playmat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* 6. Button Specular Bevel & Crisp Heading Micro-Polish */
+.btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 8px 24px -6px rgba(245, 158, 11, 0.45);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 12px 28px -6px rgba(245, 158, 11, 0.58);
+}
+
+.top-nav h1,
+.stewling-hero-copy h2,
+.series-shelf-header h3,
+.summary-title-group h2,
+.modal-header h2 {
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 600px) {
+  .set-pack-price-strip {
+    padding: 3px 6px;
+  }
+
+  .set-pack-price-strip .strip-today {
+    font-size: 0.72rem;
+  }
+
+  .set-pack-price-strip .strip-rrp {
+    font-size: 0.62rem;
+  }
+}
+
+/* ==========================================================================
+   COMPREHENSIVE LIGHT THEME CONTRAST FIXES (All Pills, Chips, Banners & Modals)
+   ========================================================================== */
+
+[data-theme='light'] .rarity-chip {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+[data-theme='light'] .rarity-chip.tier-chip-1 {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+
+[data-theme='light'] .rarity-chip.tier-chip-2 {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+[data-theme='light'] .rarity-chip.tier-chip-3 {
+  background: rgba(147, 51, 234, 0.15);
+  color: #6b21a8;
+}
+
+[data-theme='light'] .rarity-chip.tier-chip-4 {
+  background: rgba(217, 119, 6, 0.16);
+  color: #92400e;
+}
+
+[data-theme='light'] .holo-shader-pill {
+  background: rgba(2, 132, 199, 0.13);
+  border-color: rgba(2, 132, 199, 0.36);
+  color: #0369a1;
+}
+
+[data-theme='light'] .reveal-slot-pill.suspense {
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+[data-theme='light'] .reveal-slot-pill.tier-pill-3 {
+  background: #f3e8ff;
+  border-color: #a855f7;
+  color: #6b21a8;
+}
+
+[data-theme='light'] .reveal-slot-pill.tier-pill-4 {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-color: #d97706;
+  color: #78350f;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.22);
+}
+
+[data-theme='light'] .inspect-showcase .inspect-close {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme='light'] .inspect-showcase .inspect-close:hover {
+  background: #e2e8f0;
+}
+
+[data-theme='light'] .inspect-value-banner {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+[data-theme='light'] .inspect-value-banner strong {
+  color: #15803d;
+}
+
+[data-theme='light'] .inspect-stat-chips > div {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme='light'] .box-session-banner {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.42);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='light'] .box-session-pill {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme='light'] .box-session-count {
+  color: #0f172a;
+}
+
+[data-theme='light'] .box-session-value strong {
+  color: #15803d;
+}
+
+[data-theme='light'] .box-session-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme='light'] .chase-hunt-banner {
+  background: linear-gradient(135deg, #faf5ff, #ffffff);
+  border-color: rgba(147, 51, 234, 0.35);
+}
+
+[data-theme='light'] .chase-hunt-banner.is-won {
+  background: linear-gradient(135deg, #f0fdf4, #fefce8);
+  border-color: #eab308;
+}
+
+[data-theme='light'] .chase-hunt-title {
+  color: #0f172a;
+}
+
+[data-theme='light'] .chase-hunt-rip-btn.secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme='light'] .chase-price-pill {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme='light'] .chase-preview-tile {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+[data-theme='light'] .chase-rank-badge {
+  color: #b45309;
+}
+
+[data-theme='light'] .chase-owned-badge {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+[data-theme='light'] .chase-hunt-tile-btn {
+  background: #f3e8ff;
+  border-color: #c084fc;
+  color: #6b21a8;
+}
+
+[data-theme='light'] .batch-loading-card {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme='light'] .batch-loading-badge {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme='light'] .box-breakdown-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme='light'] .box-breakdown-card.tier-b-grail strong { color: #b45309; }
+[data-theme='light'] .box-breakdown-card.tier-b-ir strong { color: #7e22ce; }
+[data-theme='light'] .box-breakdown-card.tier-b-ur strong { color: #0369a1; }
+[data-theme='light'] .box-breakdown-card.tier-b-holo strong { color: #15803d; }
+[data-theme='light'] .roi-pos-text { color: #15803d !important; }
+[data-theme='light'] .roi-neg-text { color: #be123c !important; }
+
+[data-theme='light'] .set-progress-row {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+[data-theme='light'] .set-progress-pct {
+  color: #0369a1;
+}
+
+[data-theme='light'] .set-progress-mini-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme='light'] .footer-pulled-value {
+  color: #0369a1;
+}
+
+[data-theme='light'] .footer-cost-value {
+  color: #b45309;
+}
+
+[data-theme='light'] .footer-rrp-value {
+  color: #1d4ed8;
+}
+
+[data-theme='light'] .summary-eyebrow,
+[data-theme='light'] .hero-eyebrow {
+  color: #b45309;
+}
+
+[data-theme='light'] .set-chase-preview-btn {
+  background: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+}
+
+/* Resilient Card Image Shimmer & Retry Button */
+.pkm-card-img.is-loading {
+  opacity: 0;
+}
+
+.pkm-card-img.is-loaded {
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
+.pkm-card-loading-shimmer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.72);
+  background: linear-gradient(
+    115deg,
+    rgba(15, 23, 42, 0.92) 25%,
+    rgba(30, 41, 59, 0.92) 45%,
+    rgba(15, 23, 42, 0.92) 65%
+  );
+  background-size: 240% 100%;
+  animation: cardShimmerPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes cardShimmerPulse {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.pkm-card-retry-btn {
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde047;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pkm-card-retry-btn:hover {
+  background: rgba(250, 204, 21, 0.28);
 }

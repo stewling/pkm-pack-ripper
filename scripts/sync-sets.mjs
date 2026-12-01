@@ -289,7 +289,7 @@ async function resolveRealPackFrontUrls(sets, existingRemoteMap) {
     } else if (FALLBACK_PACK_PRODUCT_IDS[st.id]) {
       packUrls.set(
         st.id,
-        `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[st.id]}_in_600x600.jpg`,
+        `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[st.id]}_in_1000x1000.jpg`,
       )
     }
   }
@@ -315,7 +315,7 @@ async function resolveRealPackFrontUrls(sets, existingRemoteMap) {
         if (best?.productId) {
           packUrls.set(
             set.id,
-            `https://tcgplayer-cdn.tcgplayer.com/product/${best.productId}_in_600x600.jpg`,
+            `https://tcgplayer-cdn.tcgplayer.com/product/${best.productId}_in_1000x1000.jpg`,
           )
           return
         }
@@ -323,7 +323,7 @@ async function resolveRealPackFrontUrls(sets, existingRemoteMap) {
       if (FALLBACK_PACK_PRODUCT_IDS[set.id]) {
         packUrls.set(
           set.id,
-          `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[set.id]}_in_600x600.jpg`,
+          `https://tcgplayer-cdn.tcgplayer.com/product/${FALLBACK_PACK_PRODUCT_IDS[set.id]}_in_1000x1000.jpg`,
         )
       }
     })
@@ -331,7 +331,7 @@ async function resolveRealPackFrontUrls(sets, existingRemoteMap) {
 
   for (const [sid, pid] of Object.entries(FALLBACK_PACK_PRODUCT_IDS)) {
     if (!packUrls.has(sid)) {
-      packUrls.set(sid, `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_600x600.jpg`)
+      packUrls.set(sid, `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_1000x1000.jpg`)
     }
   }
 
@@ -590,6 +590,9 @@ async function main() {
           cachedCounts.logos += 1
         }
       })
+    } else if (fs.existsSync(path.join(ASSETS_CACHE_DIR, 'logos', `${safeId}.webp`))) {
+      entry.logoUrl = `/assets-cache/logos/${safeId}.webp`
+      cachedCounts.logos += 1
     }
 
     if (entry.remoteSymbolUrl) {
@@ -600,6 +603,9 @@ async function main() {
           cachedCounts.symbols += 1
         }
       })
+    } else if (fs.existsSync(path.join(ASSETS_CACHE_DIR, 'symbols', `${safeId}.webp`))) {
+      entry.symbolUrl = `/assets-cache/symbols/${safeId}.webp`
+      cachedCounts.symbols += 1
     }
 
     if (entry.remoteChaseCardUrl) {

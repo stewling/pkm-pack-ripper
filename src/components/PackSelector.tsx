@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, Dices, Eye, Layers, Search, Sparkles, X } from 'lucide-react'
 import {
   OFFICIAL_BOOSTER_SERIES,
   STEWLING_GOD_SERIES,
@@ -14,13 +14,18 @@ import {
 import { ensurePackPricesLoaded, formatGbp, getPackPricingGbp } from '../lib/packPricing'
 import type { PoolStats } from '../types'
 
+export type PackOpenQty = 1 | 9 | 36
+
 interface PackSelectorProps {
   sets: BoosterSetOption[]
   seriesList: BoosterSeriesConfig[]
   poolStats: PoolStats | null
   loading: boolean
   newlyDiscoveredNames: string[]
-  onSelectSet: (setOption: BoosterSetOption) => void
+  packQty: PackOpenQty
+  onChangePackQty: (qty: PackOpenQty) => void
+  onSelectSet: (setOption: BoosterSetOption, qtyOverride?: PackOpenQty) => void
+  onPreviewChase: (setOption: BoosterSetOption) => void
 }
 
 type EraFilter = 'all' | Exclude<EraGroup, 'featured'>
@@ -34,13 +39,22 @@ const ERA_FILTERS: Array<{ id: EraFilter; label: string; title: string }> = [
   { id: 'promo', label: 'Promo & Mini', title: 'Limited & Promo Mini Packs' },
 ]
 
+const QTY_OPTIONS: Array<{ qty: PackOpenQty; label: string; short: string; title: string }> = [
+  { qty: 1, label: '1 Pack', short: '1', title: 'Interactive swipe-to-rip single booster pack' },
+  { qty: 9, label: 'ETB (9)', short: 'ETB (9)', title: 'Open a 9-pack Elite Trainer Box with full hit breakdown' },
+  { qty: 36, label: 'Box (36)', short: 'Box (36)', title: 'Open a 36-pack Booster Box with top hits showcase & ROI' },
+]
+
 export const PackSelector: React.FC<PackSelectorProps> = ({
   sets,
   seriesList,
   poolStats,
   loading,
   newlyDiscoveredNames,
+  packQty,
+  onChangePackQty,
   onSelectSet,
+  onPreviewChase,
 }) => {
   const [eraFilter, setEraFilter] = useState<EraFilter>('all')
   const [seriesFilter, setSeriesFilter] = useState<SeriesId | 'all'>('all')
@@ -81,7 +95,10 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
   }, [eraFilter, activeSeriesList])
 
   const activeSeriesObj = useMemo(
-    () => (seriesFilter === 'all' ? null : availableSeriesInEra.find((s) => s.id === seriesFilter) ?? null),
+    () =>
+      seriesFilter === 'all'
+        ? null
+        : availableSeriesInEra.find((s) => s.id === seriesFilter) ?? null,
     [seriesFilter, availableSeriesInEra],
   )
 
@@ -132,13 +149,26 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
     return map
   }, [sets])
 
+  const handleSurpriseMe = () => {
+    const pool = groupedBySeries.flatMap((g) => g.sets)
+    const source = pool.length > 0 ? pool : sets
+    if (source.length === 0) {
+      onSelectSet(STEWLING_SET_OPTION)
+      return
+    }
+    const pick = source[Math.floor(Math.random() * source.length)]
+    onSelectSet(pick)
+  }
+
+  const qtyCtaLabel = packQty === 1 ? 'Rip' : packQty === 9 ? 'ETB (9)' : 'Box (36)'
+
   return (
     <div className="selector-stage">
-      {/* Featured Side-by-Side Stewling Signature Packs */}
+      {/* Featured Side-by-Side Modern Glass Bento Stewling Signature Packs */}
       <section className="stewling-duo-grid" aria-label="Signature Stewling Booster Packs">
         {/* Pack 1: Classic Stewling All-Era Booster Pack */}
         <article
-          className="stewling-hero-card stewling-pack-option"
+          className="stewling-hero-card stewling-pack-option bento-modern"
           onClick={() => onSelectSet(STEWLING_SET_OPTION)}
         >
           <div className="stewling-hero-mini-pack" aria-hidden="true">
@@ -180,7 +210,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 onSelectSet(STEWLING_SET_OPTION)
               }}
             >
-              Rip Standard Pack
+              {packQty === 1 ? 'Rip Standard Pack' : `Rip ${qtyCtaLabel} Standard`}
               <ChevronRight size={17} />
             </button>
           </div>
@@ -188,17 +218,17 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
 
         {/* Pack 2: Stewling God Pack (High-Value All-Era Hits) */}
         <article
-          className="stewling-hero-card stewling-pack-option stewling-pack-god"
+          className="stewling-hero-card stewling-pack-option stewling-pack-god bento-modern-god"
           onClick={() => onSelectSet(STEWLING_GOD_SET_OPTION)}
         >
           <div className="stewling-hero-mini-pack stewling-mini-god" aria-hidden="true">
             <div className="mini-foil-crimp mini-foil-crimp-gold" />
             <div className="mini-foil-body mini-foil-body-god">
               <div className="mini-foil-shine" />
-              <span className="mini-foil-badge mini-foil-badge-god">GOD PACK</span>
+              <span className="mini-foil-badge mini-foil-badge-god">ULTRA GOD</span>
               <div className="mini-foil-orb mini-foil-orb-god" />
               <div className="mini-foil-title mini-foil-title-god">STEWLING</div>
-              <div className="mini-foil-sub">ALL-ERA GOD PACK</div>
+              <div className="mini-foil-sub">ULTRA GOD PACK</div>
             </div>
             <div className="mini-foil-crimp mini-foil-crimp-gold" />
           </div>
@@ -227,7 +257,7 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 onSelectSet(STEWLING_GOD_SET_OPTION)
               }}
             >
-              Rip Stewling God Pack
+              {packQty === 1 ? 'Rip Stewling God Pack' : `Rip ${qtyCtaLabel} God Packs`}
               <ChevronRight size={17} />
             </button>
           </div>
@@ -243,29 +273,61 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
               {sets.length > 0 && <span className="sets-total-count"> ({totalVisibleSets})</span>}
             </h3>
             <p>
-              Every expansion has its own foil pack and pulls exclusively from cards released in that set
+              Every expansion has its own foil pack and pulls exclusively from cards released in that
+              set
             </p>
           </div>
 
-          <div className="set-search-box">
-            <Search size={15} />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search set (e.g. 151, Base Set, Evolving Skies)…"
-              aria-label="Search booster pack sets"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="search-clear-btn"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-              >
-                <X size={14} />
-              </button>
-            )}
+          <div className="shelf-header-tools">
+            {/* Multi-Pack Quantity Mode: 1 Pack / ETB (9) / Box (36) */}
+            <div
+              className="pack-qty-toggle"
+              role="group"
+              aria-label="Choose single pack, ETB (9 packs), or Booster Box (36 packs)"
+            >
+              {QTY_OPTIONS.map((opt) => (
+                <button
+                  key={opt.qty}
+                  type="button"
+                  className={packQty === opt.qty ? 'active' : ''}
+                  title={opt.title}
+                  onClick={() => onChangePackQty(opt.qty)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="surprise-me-btn"
+              onClick={handleSurpriseMe}
+              title="Pick a random booster set to rip right now"
+            >
+              <Dices size={15} />
+              <span>Surprise Me</span>
+            </button>
+
+            <div className="set-search-box">
+              <Search size={15} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search set (e.g. 151, Base Set, Evolving Skies)…"
+                aria-label="Search booster pack sets"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="search-clear-btn"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -273,7 +335,10 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
           <div className="new-sets-banner">
             <Sparkles size={16} />
             <span>
-              <strong>{newlyDiscoveredNames.length} New Booster Set{newlyDiscoveredNames.length > 1 ? 's' : ''} Added:</strong>{' '}
+              <strong>
+                {newlyDiscoveredNames.length} New Booster Set
+                {newlyDiscoveredNames.length > 1 ? 's' : ''} Added:
+              </strong>{' '}
               {newlyDiscoveredNames.join(', ')}
             </span>
           </div>
@@ -341,7 +406,9 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                     onClick={() => handleSelectSeries('all')}
                   >
                     <span>All Series</span>
-                    <small>{availableSeriesInEra.reduce((sum, s) => sum + (setCountBySeries[s.id] ?? 0), 0)}</small>
+                    <small>
+                      {availableSeriesInEra.reduce((sum, s) => sum + (setCountBySeries[s.id] ?? 0), 0)}
+                    </small>
                   </button>
                   {availableSeriesInEra.map((s) => (
                     <button
@@ -410,101 +477,118 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                 <div className="set-pack-grid">
                   {seriesSets.map((setItem) => {
                     const packPricing = getPackPricingGbp(setItem.id, setItem.seriesId)
+                    const totalToday = packPricing.todayPriceGbp * packQty
+                    const totalRrp = packPricing.releaseRrpGbp * packQty
                     return (
-                    <button
-                      key={setItem.id}
-                      type="button"
-                      className="set-pack-card"
-                      style={
-                        {
-                          '--series-accent': setItem.accentPrimary,
-                          '--series-accent-2': setItem.accentSecondary,
-                          '--series-foil-bg': setItem.foilBg,
-                        } as React.CSSProperties
-                      }
-                      onClick={() => onSelectSet(setItem)}
-                    >
-                      {/* Official Set Logo Above the Pack Front */}
-                      <div className="set-card-logo-header">
-                        {setItem.logoUrl ? (
-                          <img
-                            src={setItem.logoUrl}
-                            alt={`${setItem.name} logo`}
-                            className="set-card-top-logo"
-                            loading="lazy"
-                            draggable={false}
-                          />
-                        ) : (
-                          <span className="set-card-top-text-logo">{setItem.name}</span>
-                        )}
-                      </div>
-
-                      {/* Miniature Real Booster Pack Front (uncropped top/bottom, no artificial foil crimps) + Bigger Bottom-Left Chase Card */}
-                      <div className="set-mini-foil-wrap set-mini-real-wrapper">
-                        {setItem.isNew && <span className="set-new-badge">NEW</span>}
-                        <div className="set-mini-foil-body set-mini-real-body">
-                          <div
-                            className="set-mini-price-badge"
-                            title={`Today's sealed pack price: ${formatGbp(packPricing.todayPriceGbp)} • Release UK RRP: ${formatGbp(packPricing.releaseRrpGbp)}`}
-                          >
-                            <span className="set-price-today">
-                              <em>Today</em> {formatGbp(packPricing.todayPriceGbp)}
-                            </span>
-                            <span className="set-price-rrp">
-                              <em>RRP</em>{' '}
-                              {packPricing.releaseRrpGbp === 0
-                                ? 'Free'
-                                : formatGbp(packPricing.releaseRrpGbp)}
-                            </span>
-                          </div>
-
-                          {(setItem.officialPackArtUrl || setItem.featuredCardImageUrl) && (
+                      <div
+                        key={setItem.id}
+                        role="button"
+                        tabIndex={0}
+                        className="set-pack-card modern-pack-tile"
+                        style={
+                          {
+                            '--series-accent': setItem.accentPrimary,
+                            '--series-accent-2': setItem.accentSecondary,
+                            '--series-foil-bg': setItem.foilBg,
+                          } as React.CSSProperties
+                        }
+                        onClick={() => onSelectSet(setItem)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            onSelectSet(setItem)
+                          }
+                        }}
+                      >
+                        {/* Official Set Logo Above the Pack Front */}
+                        <div className="set-card-logo-header">
+                          {setItem.logoUrl ? (
                             <img
-                              src={setItem.officialPackArtUrl || setItem.featuredCardImageUrl}
-                              alt={`${setItem.name} booster pack front`}
-                              className="set-mini-real-pack-full"
+                              src={setItem.logoUrl}
+                              alt={`${setItem.name} logo`}
+                              className="set-card-top-logo"
                               loading="lazy"
                               draggable={false}
                             />
+                          ) : (
+                            <span className="set-card-top-text-logo">{setItem.name}</span>
                           )}
+                        </div>
 
-                          {setItem.featuredCardImageUrl && (
-                            <div
-                              className="set-mini-chase-card"
-                              title={`Top Chase Card from ${setItem.name}`}
-                            >
+                        {/* Real Uncropped Pack Front (100% unobstructed top!) + Sleek Bottom-Left Chase Card */}
+                        <div className="set-mini-foil-wrap set-mini-real-wrapper">
+                          {setItem.isNew && <span className="set-new-badge">NEW</span>}
+                          <div className="set-mini-foil-body set-mini-real-body">
+                            {(setItem.officialPackArtUrl || setItem.featuredCardImageUrl) && (
                               <img
-                                src={setItem.featuredCardImageUrl}
-                                alt={`${setItem.name} top chase card`}
+                                src={setItem.officialPackArtUrl || setItem.featuredCardImageUrl}
+                                alt={`${setItem.name} booster pack front`}
+                                className="set-mini-real-pack-full"
                                 loading="lazy"
                                 draggable={false}
                               />
-                            </div>
-                          )}
+                            )}
 
-                          {setItem.symbolUrl && (
-                            <img
-                              src={setItem.symbolUrl}
-                              alt=""
-                              aria-hidden="true"
-                              className="set-mini-symbol"
-                              loading="lazy"
-                              draggable={false}
-                            />
-                          )}
+                            {setItem.featuredCardImageUrl && (
+                              <div
+                                className="set-mini-chase-card tilted-chase"
+                                title={`Top Chase Card from ${setItem.name}`}
+                              >
+                                <img
+                                  src={setItem.featuredCardImageUrl}
+                                  alt={`${setItem.name} top chase card`}
+                                  loading="lazy"
+                                  draggable={false}
+                                />
+                              </div>
+                            )}
+
+                            {/* Quick Chase List Preview Pill */}
+                            <button
+                              type="button"
+                              className="set-chase-preview-btn"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                onPreviewChase(setItem)
+                              }}
+                              title={`View top chase cards & start a Chase Hunt in ${setItem.name}`}
+                            >
+                              <Eye size={12} />
+                              <span>Chase</span>
+                            </button>
+
+                            {setItem.symbolUrl && (
+                              <img
+                                src={setItem.symbolUrl}
+                                alt=""
+                                aria-hidden="true"
+                                className="set-mini-symbol"
+                                loading="lazy"
+                                draggable={false}
+                              />
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="set-pack-meta">
+                          <strong title={setItem.name}>{setItem.name}</strong>
+                          <div
+                            className="set-pack-price-strip tabular-nums"
+                            title={`${packQty === 1 ? "Today's sealed pack" : `${qtyCtaLabel} today`} price: ${formatGbp(totalToday)} • Release UK RRP: ${formatGbp(totalRrp)}`}
+                          >
+                            <span className="strip-today">{formatGbp(totalToday)}</span>
+                            <span className="strip-rrp">
+                              RRP {totalRrp === 0 ? 'Free' : formatGbp(totalRrp)}
+                            </span>
+                          </div>
+                          <div className="set-pack-meta-row">
+                            <span className="tabular-nums">{setItem.cardCount} cards</span>
+                            <span className="series-rip-cta">
+                              {qtyCtaLabel} <ChevronRight size={13} />
+                            </span>
+                          </div>
                         </div>
                       </div>
-
-                      <div className="set-pack-meta">
-                        <strong title={setItem.name}>{setItem.name}</strong>
-                        <div className="set-pack-meta-row">
-                          <span>{setItem.cardCount} cards</span>
-                          <span className="series-rip-cta">
-                            Rip <ChevronRight size={13} />
-                          </span>
-                        </div>
-                      </div>
-                    </button>
                     )
                   })}
                 </div>

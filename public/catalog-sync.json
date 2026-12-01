@@ -129,7 +129,9 @@
       "discoveredAt": "2026-11-28T17:55:01.674Z",
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/712099_in_600x600.jpg",
       "chaseCardUrl": "/assets-cache/chase/me06.webp",
-      "realPackFrontUrl": "/assets-cache/packs/me06.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/me06.jpg",
+      "logoUrl": "/assets-cache/logos/me06.webp",
+      "symbolUrl": "/assets-cache/symbols/me06.webp"
     },
     {
       "id": "30th",
@@ -140,7 +142,8 @@
       "discoveredAt": "2026-11-28T17:55:01.674Z",
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/696613_in_600x600.jpg",
       "chaseCardUrl": "/assets-cache/chase/30th.webp",
-      "realPackFrontUrl": "/assets-cache/packs/30th.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/30th.jpg",
+      "logoUrl": "/assets-cache/logos/30th.webp"
     },
     {
       "id": "me05",
@@ -340,7 +343,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/532841_in_600x600.jpg",
       "symbolUrl": "/assets-cache/symbols/sv05.webp",
       "chaseCardUrl": "/assets-cache/chase/sv05.webp",
-      "realPackFrontUrl": "/assets-cache/packs/sv05.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/sv05.jpg",
+      "logoUrl": "/assets-cache/logos/sv05.webp"
     },
     {
       "id": "sv04.5",
@@ -459,7 +463,7 @@
     },
     {
       "id": "swsh10.5",
-      "name": "Pokémon GO",
+      "name": "Pok\u00e9mon GO",
       "seriesId": "swsh",
       "seriesName": "Sword & Shield",
       "cardCount": 88,
@@ -970,7 +974,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/92169_in_600x600.jpg",
       "symbolUrl": "/assets-cache/symbols/xy3.webp",
       "chaseCardUrl": "/assets-cache/chase/xy3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/xy3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/xy3.jpg",
+      "logoUrl": "/assets-cache/logos/xy3.webp"
     },
     {
       "id": "xy2",
@@ -1186,7 +1191,8 @@
       "remotePackFrontUrl": "https://tcgplayer-cdn.tcgplayer.com/product/98586_in_600x600.jpg",
       "symbolUrl": "/assets-cache/symbols/hgss3.webp",
       "chaseCardUrl": "/assets-cache/chase/hgss3.webp",
-      "realPackFrontUrl": "/assets-cache/packs/hgss3.jpg"
+      "realPackFrontUrl": "/assets-cache/packs/hgss3.jpg",
+      "logoUrl": "/assets-cache/logos/hgss3.webp"
     },
     {
       "id": "hgss2",
