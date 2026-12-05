@@ -9,7 +9,6 @@ import {
   CalendarClock,
   Coins,
   Crosshair,
-  LayoutGrid,
   Package,
   Palette,
   RefreshCw,
@@ -1182,17 +1181,6 @@ export const App: React.FC = () => {
               </span>
             </div>
           </button>
-
-          {stage !== 'selector' && (
-            <button
-              type="button"
-              className="nav-pill-btn nav-rip-new-btn"
-              onClick={handleBackToSelector}
-            >
-              <LayoutGrid size={15} />
-              <span>{activeShopRipPackId ? 'Back to Card Shop' : 'Rip New Pack'}</span>
-            </button>
-          )}
         </div>
 
         <div className="nav-mode-switcher" role="tablist" aria-label="Application Mode">

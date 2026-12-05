@@ -533,9 +533,9 @@ select {
 /* Interactive Swipe-to-Rip Tear Seam */
 .foil-tear-zone {
   position: absolute;
-  top: 42px;
-  left: -14px;
-  right: -14px;
+  top: 40px;
+  left: 0;
+  right: 0;
   height: 48px;
   z-index: 12;
   cursor: grab;
@@ -554,8 +554,8 @@ select {
 
 .foil-perforation {
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 0;
+  right: 0;
   top: 50%;
   height: 3px;
   transform: translateY(-50%);
@@ -4895,20 +4895,20 @@ select {
 }
 
 .notch-left {
-  left: 11px;
+  left: 0;
   clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
 }
 
 .notch-right {
-  right: 11px;
+  right: 0;
   clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
 }
 
 /* Luminous Highlighted Tear Line (replaces scissor icon!) */
 .foil-tear-line-highlight {
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 0;
+  right: 0;
   top: 50%;
   height: 4px;
   transform: translateY(-50%);
@@ -4968,17 +4968,18 @@ select {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  max-width: 100%;
   z-index: 8;
   pointer-events: none;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .foil-tear-gash.dir-ltr {
-  left: 14px;
+  left: 0;
 }
 
 .foil-tear-gash.dir-rtl {
-  right: 14px;
+  right: 0;
 }
 
 .foil-tear-inner-foil {
@@ -9607,12 +9608,58 @@ body,
 
 @media (max-width: 720px) {
   .top-nav {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
     row-gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .top-nav .nav-left {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .top-nav .nav-brand {
+    min-width: 0;
+    max-width: 100%;
+    gap: 9px;
+  }
+
+  .top-nav .nav-brand > div {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .top-nav .nav-brand h1 {
+    font-size: 0.96rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-nav .nav-sub {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-nav .nav-controls {
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    justify-self: end;
   }
 
   .nav-mode-switcher {
-    order: 3;
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
     justify-content: center;
   }
@@ -9620,6 +9667,9 @@ body,
   .nav-mode-btn {
     flex: 1;
     justify-content: center;
+    padding: 6px 8px;
+    font-size: 0.74rem;
+    gap: 5px;
   }
 
   .shop-nav-tabs {

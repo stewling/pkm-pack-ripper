@@ -371,7 +371,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
           {!isRipped && ripProgress > 0.02 && (
             <span
               className="foil-tear-flare"
-              style={{ left: `calc(14px + (100% - 28px) * ${tearHeadPercent / 100})` }}
+              style={{ left: `${Math.max(0, Math.min(100, tearHeadPercent))}%` }}
               aria-hidden="true"
             />
           )}
