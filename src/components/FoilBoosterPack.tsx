@@ -4,6 +4,7 @@ import { soundEngine } from '../lib/sound'
 import { getPackRuleProfile } from '../lib/packRules'
 import type { BoosterSetOption } from '../lib/seriesCatalog'
 import type { PackTrickMode } from '../types'
+import { FoilPackOverlay } from './FoilPackOverlay'
 
 interface FoilBoosterPackProps {
   setOption: BoosterSetOption
@@ -47,6 +48,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
   const [isRipped, setIsRipped] = useState(false)
   const [sparks, setSparks] = useState<TearSpark[]>([])
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, px: 50, py: 40 })
+  const [isHovering, setIsHovering] = useState(false)
   const [hintShake, setHintShake] = useState(false)
 
   const isStewlingGod = setOption.id === 'stewling-god'
@@ -82,6 +84,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
 
   const handlePackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isDragging || isRipped || !packRef.current) return
+    setIsHovering(true)
     const rect = packRef.current.getBoundingClientRect()
     const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
     const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
@@ -94,6 +97,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
   }
 
   const handlePackPointerLeave = () => {
+    setIsHovering(false)
     if (isDragging) return
     setTilt({ rx: 0, ry: 0, px: 50, py: 40 })
   }
@@ -295,6 +299,7 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               )}
               <div className="real-pack-3d-pillow" />
               <div className="real-pack-foil-sheen" />
+              <div className="factory-foil-crimp-bar is-top" />
             </div>
           )}
           {/* Silver torn foil underside revealed along bottom of top strip as it peels */}
@@ -540,6 +545,15 @@ export const FoilBoosterPack: React.FC<FoilBoosterPackProps> = ({
               <div className="real-pack-edge-bevel" aria-hidden="true" />
             </div>
           )}
+          <FoilPackOverlay
+            seedKey={setOption.id}
+            lightX={tilt.px / 100}
+            lightY={tilt.py / 100}
+            isPointerActive={isHovering || isDragging}
+            paused={isRipped}
+            showCrimpBars={!isStewling}
+            holoBoost={isStewlingGod ? 1.5 : isStewling ? 1.2 : 0.85}
+          />
           <div className="foil-idle-sheen" aria-hidden="true" />
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
   type SeriesId,
 } from '../lib/seriesCatalog'
 import { ensurePackPricesLoaded, formatGbp, getPackPricingGbp } from '../lib/packPricing'
+import { getStaticFactoryFoilUrls, hashStringToSeed } from '../lib/foilNormalMap'
 import type { PoolStats } from '../types'
 
 export type PackOpenQty = 1 | 9 | 36
@@ -162,6 +163,13 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
 
   const qtyCtaLabel = packQty === 1 ? 'Rip' : packQty === 9 ? 'ETB (9)' : 'Box (36)'
 
+  const staticFoilVariants = useMemo(
+    () => [0, 1, 2, 3].map((v) => getStaticFactoryFoilUrls(v)),
+    [],
+  )
+  const stewlingFoil = staticFoilVariants[0]
+  const stewlingGodFoil = staticFoilVariants[1]
+
   return (
     <div className="selector-stage">
       {/* Featured Side-by-Side Modern Glass Bento Stewling Signature Packs */}
@@ -175,6 +183,22 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
             <div className="mini-foil-crimp" />
             <div className="mini-foil-body">
               <div className="mini-foil-shine" />
+              {stewlingFoil && (
+                <>
+                  <img
+                    src={stewlingFoil.bumpUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="factory-foil-static-bump"
+                  />
+                  <img
+                    src={stewlingFoil.specUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="factory-foil-static-spec"
+                  />
+                </>
+              )}
               <span className="mini-foil-badge">ALL SETS</span>
               <div className="mini-foil-orb" />
               <div className="mini-foil-title">STEWLING</div>
@@ -225,6 +249,22 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
             <div className="mini-foil-crimp mini-foil-crimp-gold" />
             <div className="mini-foil-body mini-foil-body-god">
               <div className="mini-foil-shine" />
+              {stewlingGodFoil && (
+                <>
+                  <img
+                    src={stewlingGodFoil.bumpUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="factory-foil-static-bump"
+                  />
+                  <img
+                    src={stewlingGodFoil.specUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="factory-foil-static-spec"
+                  />
+                </>
+              )}
               <span className="mini-foil-badge mini-foil-badge-god">ULTRA GOD</span>
               <div className="mini-foil-orb mini-foil-orb-god" />
               <div className="mini-foil-title mini-foil-title-god">STEWLING</div>
@@ -479,6 +519,8 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                     const packPricing = getPackPricingGbp(setItem.id, setItem.seriesId)
                     const totalToday = packPricing.todayPriceGbp * packQty
                     const totalRrp = packPricing.releaseRrpGbp * packQty
+                    const setFoil =
+                      staticFoilVariants[hashStringToSeed(setItem.id) % staticFoilVariants.length]
                     return (
                       <div
                         key={setItem.id}
@@ -527,6 +569,23 @@ export const PackSelector: React.FC<PackSelectorProps> = ({
                                 loading="lazy"
                                 draggable={false}
                               />
+                            )}
+
+                            {setFoil && (
+                              <>
+                                <img
+                                  src={setFoil.bumpUrl}
+                                  alt=""
+                                  aria-hidden="true"
+                                  className="factory-foil-static-bump is-shelf"
+                                />
+                                <img
+                                  src={setFoil.specUrl}
+                                  alt=""
+                                  aria-hidden="true"
+                                  className="factory-foil-static-spec is-shelf"
+                                />
+                              </>
                             )}
 
                             {setItem.featuredCardImageUrl && (

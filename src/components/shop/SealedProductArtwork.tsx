@@ -1,3 +1,5 @@
+import { useMemo } from 'react'
+import { getStaticFactoryFoilUrls, hashStringToSeed } from '../../lib/foilNormalMap'
 import type { SealedProductFormat } from '../../types/shop'
 
 interface SealedProductArtworkProps {
@@ -67,10 +69,33 @@ export function SealedProductArtwork({
     )
   }
 
+  const staticFoil = useMemo(
+    () => getStaticFactoryFoilUrls(hashStringToSeed(alt || 'pack')),
+    [alt],
+  )
+
   return (
     <div className={`sealed-art sealed-art-pack sealed-art-${size}`}>
       {packArtUrl ? (
-        <img src={packArtUrl} alt={alt} className="sealed-single-pack-img" loading="lazy" />
+        <div className="sealed-single-pack-frame">
+          <img src={packArtUrl} alt={alt} className="sealed-single-pack-img" loading="lazy" />
+          {staticFoil && (
+            <>
+              <img
+                src={staticFoil.bumpUrl}
+                alt=""
+                aria-hidden="true"
+                className="factory-foil-static-bump is-shelf"
+              />
+              <img
+                src={staticFoil.specUrl}
+                alt=""
+                aria-hidden="true"
+                className="factory-foil-static-spec is-shelf"
+              />
+            </>
+          )}
+        </div>
       ) : (
         <div className="ace-slab-pack-placeholder">{alt}</div>
       )}

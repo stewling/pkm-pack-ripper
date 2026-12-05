@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import type { BoosterSetOption } from '../../lib/seriesCatalog'
 import { formatGbp } from '../../lib/currency'
+import { getStaticFactoryFoilUrls, hashStringToSeed } from '../../lib/foilNormalMap'
 import {
   getOfficialShopSets,
   getSealedPackUnitPriceGbp,
@@ -228,6 +229,26 @@ export function ShopMarketTab({
                     <div className="shop-alloc-top">
                       <div className="shop-alloc-pack-wrap">
                         <img src={setOpt.officialPackArtUrl} alt={setOpt.name} loading="lazy" />
+                        {(() => {
+                          const foil = getStaticFactoryFoilUrls(hashStringToSeed(setOpt.id))
+                          if (!foil) return null
+                          return (
+                            <>
+                              <img
+                                src={foil.bumpUrl}
+                                alt=""
+                                aria-hidden="true"
+                                className="factory-foil-static-bump is-shelf"
+                              />
+                              <img
+                                src={foil.specUrl}
+                                alt=""
+                                aria-hidden="true"
+                                className="factory-foil-static-spec is-shelf"
+                              />
+                            </>
+                          )
+                        })()}
                       </div>
                       <div className="shop-alloc-title-col">
                         {setOpt.logoUrl && (

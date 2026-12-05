@@ -11397,3 +11397,134 @@ body:has(.series-popover-panel) .scroll-nav-fab {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ============================================================================
+ * FRESH FACTORY FOIL — Procedural Mylar Crinkle, Crease & Metallic Sheen
+ * ============================================================================ */
+.factory-foil-overlay {
+  display: contents;
+}
+
+.factory-foil-bump-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  mix-blend-mode: overlay;
+  opacity: 0.92;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.factory-foil-spec-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.factory-foil-holo-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    transparent 14%,
+    rgba(56, 189, 248, 0.24) 28%,
+    rgba(244, 114, 182, 0.22) 42%,
+    rgba(250, 204, 21, 0.28) 54%,
+    rgba(52, 211, 153, 0.22) 68%,
+    transparent 84%
+  );
+  background-size: 240% 240%;
+  transition: background-position 0.08s linear;
+}
+
+.factory-foil-crimp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 15px;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.52;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.34) 0px,
+      rgba(255, 255, 255, 0.06) 1.4px,
+      rgba(0, 0, 0, 0.26) 2.6px,
+      rgba(255, 255, 255, 0.2) 3.8px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.18));
+  mix-blend-mode: overlay;
+}
+
+.factory-foil-crimp-bar.is-top {
+  top: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.26);
+}
+
+.factory-foil-crimp-bar.is-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.26);
+}
+
+/* Lightweight static Fresh Factory Foil layers for Shelf, Hero & Shop packs */
+.factory-foil-static-bump,
+.factory-foil-static-spec {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.factory-foil-static-bump {
+  z-index: 3;
+  mix-blend-mode: overlay;
+  opacity: 0.84;
+}
+
+.factory-foil-static-spec {
+  z-index: 4;
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+.factory-foil-static-bump.is-shelf {
+  z-index: 2;
+  opacity: 0.78;
+}
+
+.factory-foil-static-spec.is-shelf {
+  z-index: 2;
+  opacity: 0.65;
+}
+
+.sealed-single-pack-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 7px;
+}
+
+.shop-alloc-pack-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 7px;
+}
