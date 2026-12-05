@@ -325,16 +325,41 @@ export async function renderPersonalBinderPagePng(
   ctx.fill()
   ctx.restore()
 
+  // Metallic zipper teeth rim around outer portfolio edge
+  ctx.save()
+  drawRoundedRect(ctx, padX - 8, padY - 8, binderW + 16, binderH + 16, 40)
+  ctx.setLineDash([4, 7])
+  ctx.strokeStyle = 'rgba(203, 213, 225, 0.42)'
+  ctx.lineWidth = 5
+  ctx.stroke()
+  ctx.restore()
+
+  // Metallic zipper pull tab on right edge
+  ctx.save()
+  const pullX = padX + binderW + 2
+  const pullY = padY + binderH / 2 - 44
+  const pullGrad = ctx.createLinearGradient(pullX, pullY, pullX, pullY + 88)
+  pullGrad.addColorStop(0, '#cbd5e1')
+  pullGrad.addColorStop(0.55, '#475569')
+  pullGrad.addColorStop(1, '#0f172a')
+  drawRoundedRect(ctx, pullX, pullY, 22, 88, 9)
+  ctx.fillStyle = pullGrad
+  ctx.fill()
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'
+  ctx.lineWidth = 2
+  ctx.stroke()
+  ctx.restore()
+
   // Outer cover rim & inner dashed stitching
   drawRoundedRect(ctx, padX, padY, binderW, binderH, 34)
-  ctx.strokeStyle = theme.border
-  ctx.lineWidth = 4
+  ctx.strokeStyle = '#262e3e'
+  ctx.lineWidth = 5
   ctx.stroke()
 
   ctx.save()
   drawRoundedRect(ctx, padX + 14, padY + 14, binderW - 28, binderH - 28, 24)
   ctx.setLineDash([10, 8])
-  ctx.strokeStyle = 'rgba(255,255,255,0.16)'
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)'
   ctx.lineWidth = 2
   ctx.stroke()
   ctx.restore()
@@ -343,11 +368,11 @@ export async function renderPersonalBinderPagePng(
   const headerY = padY + 62
   ctx.fillStyle = '#f8fafc'
   ctx.font = '800 36px system-ui, -apple-system, sans-serif'
-  ctx.fillText(state.binderTitle, padX + 94, headerY)
+  ctx.fillText(state.binderTitle, padX + 58, headerY)
 
   ctx.fillStyle = '#94a3b8'
   ctx.font = '600 22px system-ui, -apple-system, sans-serif'
-  ctx.fillText(`${page.title}  •  Page ${pageIndex + 1} of ${BINDER_PAGE_COUNT}`, padX + 94, headerY + 36)
+  ctx.fillText(`${page.title}  •  Page ${pageIndex + 1} of ${BINDER_PAGE_COUNT}`, padX + 58, headerY + 36)
 
   const pageVal = getPageValueGbp(page)
   const filledCount = page.slots.filter(Boolean).length
@@ -358,10 +383,10 @@ export async function renderPersonalBinderPagePng(
   ctx.fillText(valText, W - padX - 44, headerY + 18)
   ctx.textAlign = 'left'
 
-  // Metallic 3-ring spine on left edge of pocket sheet
-  const sheetX = padX + 90
+  // Ringless Vault-X matte black archival pocket sheet with sewn left gutter
+  const sheetX = padX + 52
   const sheetY = padY + 128
-  const sheetW = binderW - 130
+  const sheetW = binderW - 96
   const sheetH = binderH - 200
 
   drawRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, 22)
@@ -371,25 +396,16 @@ export async function renderPersonalBinderPagePng(
   ctx.lineWidth = 2
   ctx.stroke()
 
-  const ringYs = [sheetY + 230, sheetY + sheetH / 2, sheetY + sheetH - 230]
-  for (const ry of ringYs) {
-    // Punch hole
-    ctx.beginPath()
-    ctx.arc(sheetX + 18, ry, 11, 0, Math.PI * 2)
-    ctx.fillStyle = '#020617'
-    ctx.fill()
-    // Metallic binder ring loop
-    const rGrad = ctx.createLinearGradient(padX + 24, ry - 14, padX + 24, ry + 14)
-    rGrad.addColorStop(0, '#f8fafc')
-    rGrad.addColorStop(0.45, theme.ringColor)
-    rGrad.addColorStop(1, '#334155')
-    drawRoundedRect(ctx, padX + 26, ry - 12, 86, 24, 12)
-    ctx.fillStyle = rGrad
-    ctx.fill()
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)'
-    ctx.lineWidth = 2
-    ctx.stroke()
-  }
+  // Deep sewn book gutter shadow along left binding edge (ringless)
+  ctx.save()
+  const gutterGrad = ctx.createLinearGradient(sheetX, sheetY, sheetX + 44, sheetY)
+  gutterGrad.addColorStop(0, 'rgba(0,0,0,0.82)')
+  gutterGrad.addColorStop(0.55, 'rgba(0,0,0,0.28)')
+  gutterGrad.addColorStop(1, 'rgba(0,0,0,0)')
+  drawRoundedRect(ctx, sheetX, sheetY, 44, sheetH, 22)
+  ctx.fillStyle = gutterGrad
+  ctx.fill()
+  ctx.restore()
 
   // Load all 9 card images concurrently
   const loadedImgs = await Promise.all(

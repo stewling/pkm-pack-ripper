@@ -10747,25 +10747,19 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .pcol-stage.is-screenshot-mode {
-  max-width: 780px;
+  max-width: 1020px;
 }
 
-.pcol-stage.is-screenshot-mode .pcol-binder-book {
-  max-width: min(640px, calc((100vh - 170px) * 0.74));
-  padding: 16px 18px 14px;
-  gap: 10px;
+.pcol-stage.is-screenshot-mode .pcol-zip-board {
+  max-width: min(940px, calc((100vh - 150px) * 1.44));
 }
 
-.pcol-stage.is-screenshot-mode .pcol-pocket-sheet {
-  padding: 12px;
-}
-
-.pcol-stage.is-screenshot-mode .pcol-grid-3x3 {
-  gap: 10px;
+.pcol-stage.is-screenshot-mode .pcol-mobile-zip-board {
+  max-width: min(440px, calc((100vh - 150px) * 0.72));
 }
 
 .pcol-toolbar {
@@ -10774,7 +10768,7 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: 16px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -10783,7 +10777,7 @@ body:has(.series-popover-panel) .scroll-nav-fab {
 .pcol-toolbar-left {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 210px;
 }
 
@@ -10798,7 +10792,7 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-primary);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 800;
   padding: 2px 6px;
   margin-left: -6px;
@@ -10813,15 +10807,88 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   background: rgba(255, 255, 255, 0.05);
 }
 
+.pcol-title-static {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.pcol-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  gap: 3px;
+}
+
+.pcol-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pcol-mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.pcol-mode-btn.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(99, 102, 241, 0.28));
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+}
+
+.pcol-mode-btn.is-edit-tab.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 88, 12, 0.24));
+  border-color: rgba(251, 191, 36, 0.7);
+  color: #fef3c7;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.22);
+}
+
+.pcol-edit-mode-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.1));
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.pcol-edit-mode-banner svg {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.pcol-edit-mode-banner span {
+  flex: 1;
+}
+
 .pcol-summary-meta {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
 .pcol-toolbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
@@ -10892,7 +10959,7 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   flex: 1;
 }
 
-/* 10-Page Strip */
+/* Spread / Page Navigation Strip */
 .pcol-pages-bar {
   display: flex;
   align-items: center;
@@ -10903,11 +10970,18 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   flex-shrink: 0;
 }
 
+.pcol-spread-pills {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+
 .pcol-pages-pills {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .pcol-page-pill {
@@ -10916,7 +10990,7 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  padding: 6px 4px;
+  padding: 6px 6px;
   border-radius: 11px;
   border: 1px solid var(--border);
   background: var(--bg-panel);
@@ -10926,8 +11000,9 @@ body:has(.series-popover-panel) .scroll-nav-fab {
 }
 
 .pcol-page-pill strong {
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .pcol-page-pill span {
@@ -10950,275 +11025,704 @@ body:has(.series-popover-panel) .scroll-nav-fab {
 .pcol-page-pill.is-drop-target {
   border-color: #facc15;
   background: rgba(250, 204, 21, 0.2);
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
-/* Luxury Stitched Leather 9-Pocket Binder Book */
-.pcol-binder-book {
+/* ==================== COVER LEATHER THEME TOKENS ==================== */
+.cover-obsidian {
+  --pcol-bg1: #1b2337;
+  --pcol-bg2: #0a0f1c;
+  --pcol-edge: #384661;
+  --pcol-stitch: rgba(255, 255, 255, 0.2);
+}
+
+.cover-royal {
+  --pcol-bg1: #162e5e;
+  --pcol-bg2: #09152e;
+  --pcol-edge: #3b82f6;
+  --pcol-stitch: rgba(191, 219, 254, 0.28);
+}
+
+.cover-crimson {
+  --pcol-bg1: #4a1420;
+  --pcol-bg2: #1e080e;
+  --pcol-edge: #ef4444;
+  --pcol-stitch: rgba(254, 202, 202, 0.25);
+}
+
+.cover-emerald {
+  --pcol-bg1: #0e3d2d;
+  --pcol-bg2: #061b14;
+  --pcol-edge: #10b981;
+  --pcol-stitch: rgba(167, 243, 208, 0.25);
+}
+
+.cover-gold {
+  --pcol-bg1: #422d0d;
+  --pcol-bg2: #1b1205;
+  --pcol-edge: #f59e0b;
+  --pcol-stitch: rgba(254, 240, 138, 0.28);
+}
+
+/* ==================== 3D VAULT-X RINGLESS ZIP PORTFOLIO ==================== */
+.pcol-book-viewport {
+  perspective: 2400px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 14px 16px;
+  user-select: none;
+  overflow: hidden;
+}
+
+.pcol-book-viewport.is-mobile {
+  padding: 4px 10px 14px;
+}
+
+/* Desktop 2-Page Spread Board */
+.pcol-zip-board {
   position: relative;
   width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px 20px 14px;
-  border-radius: 24px;
-  background: linear-gradient(155deg, #161d2f, #0c111e);
-  border: 2px solid #334155;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 24px 60px rgba(0, 0, 0, 0.55);
+  max-width: 860px;
+  aspect-ratio: 1.44 / 1;
+  border-radius: 22px;
+  padding: 14px 16px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   color: #f8fafc;
 }
 
-.pcol-binder-book::before {
+/* Two leather halves underneath so left half hides smoothly when cover closes without breaking preserve-3d */
+.pcol-board-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border: 2.5px solid #262e3e;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0) 0 0 / 5px 5px,
+    radial-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 0) 2.5px 2.5px / 5px 5px,
+    linear-gradient(155deg, var(--pcol-bg1), var(--pcol-bg2));
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.58),
+    0 8px 18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transform: translateZ(-2px);
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.pcol-board-half.left {
+  left: 0;
+  border-right: none;
+  border-radius: 22px 0 0 22px;
+}
+
+.pcol-board-half.right {
+  right: 0;
+  border-left: none;
+  border-radius: 0 22px 22px 0;
+}
+
+.pcol-board-half::before {
   content: '';
   position: absolute;
-  inset: 9px;
-  border-radius: 19px;
-  border: 1.5px dashed rgba(255, 255, 255, 0.16);
+  top: 7px;
+  bottom: 7px;
   pointer-events: none;
 }
 
-.pcol-binder-book.cover-royal {
-  background: linear-gradient(155deg, #13254b, #0b152b);
-  border-color: #3b82f6;
+.pcol-board-half.left::before {
+  left: 7px;
+  right: 0;
+  border-radius: 15px 0 0 15px;
+  border-top: 1.5px dashed var(--pcol-stitch);
+  border-bottom: 1.5px dashed var(--pcol-stitch);
+  border-left: 1.5px dashed var(--pcol-stitch);
 }
 
-.pcol-binder-book.cover-crimson {
-  background: linear-gradient(155deg, #3a121b, #1e0a10);
-  border-color: #ef4444;
+.pcol-board-half.right::before {
+  left: 0;
+  right: 7px;
+  border-radius: 0 15px 15px 0;
+  border-top: 1.5px dashed var(--pcol-stitch);
+  border-bottom: 1.5px dashed var(--pcol-stitch);
+  border-right: 1.5px dashed var(--pcol-stitch);
 }
 
-.pcol-binder-book.cover-emerald {
-  background: linear-gradient(155deg, #0d3225, #071b14);
-  border-color: #10b981;
-}
-
-.pcol-binder-book.cover-gold {
-  background: linear-gradient(155deg, #33240d, #1b1307);
-  border-color: #f59e0b;
-}
-
-.pcol-binder-header {
-  position: relative;
+/* Vault-X Metallic Zipper Teeth Rim + Pull Tab */
+.pcol-zip-teeth-rim {
+  position: absolute;
+  inset: -5px;
+  border-radius: 26px;
+  border: 3px dotted rgba(203, 213, 225, 0.4);
+  pointer-events: none;
+  transform: translateZ(-1px);
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 2px 8px 0 46px;
+  transition: left 0.45s ease;
 }
 
-.pcol-binder-header-left {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+.pcol-zip-pull-tab {
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 38px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #cbd5e1, #475569 55%, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  z-index: 30;
 }
 
-.pcol-binder-eyebrow {
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(226, 232, 240, 0.62);
-}
-
-.pcol-binder-static-title {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: #ffffff;
-}
-
-.pcol-page-static-sub {
-  font-size: 0.86rem;
-  color: rgba(226, 232, 240, 0.78);
-  font-weight: 600;
-}
-
-.pcol-page-title-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.pcol-page-title-input {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  font-size: 1.02rem;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 9px;
-  outline: none;
-  min-width: 190px;
-}
-
-.pcol-page-title-input:focus {
-  border-color: rgba(96, 165, 250, 0.75);
-}
-
-.pcol-page-num-badge {
-  font-size: 0.74rem;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
-}
-
-.pcol-binder-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pcol-page-value-pill {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(52, 211, 153, 0.42);
-  color: #6ee7b7;
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.pcol-clear-page-btn {
-  width: 32px;
-  height: 32px;
-  color: #fca5a5;
-}
-
-/* Spine + 9-Pocket Sheet Layout */
-.pcol-binder-spread {
-  position: relative;
+/* Stacked Archival Page Edges Peeking Out */
+.pcol-page-stack-edge {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  width: 10px;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  align-items: stretch;
-  gap: 6px;
+  pointer-events: none;
+  border-radius: 3px;
+  transition: opacity 0.35s ease;
 }
 
-.pcol-binder-spine {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  padding: 48px 0;
-  position: relative;
+.pcol-page-stack-edge.left {
+  left: 11px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.24) 0px,
+    rgba(15, 23, 42, 0.85) 1.5px,
+    rgba(226, 232, 240, 0.14) 2.5px
+  );
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.5);
 }
 
-.pcol-ring-unit {
+.pcol-page-stack-edge.right {
+  right: 11px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.14) 0px,
+    rgba(15, 23, 42, 0.85) 1.5px,
+    rgba(226, 232, 240, 0.26) 2.5px
+  );
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Closed Cover State on Desktop */
+.pcol-zip-board.is-closed .pcol-board-half.left,
+.pcol-zip-board.is-closed .pcol-inside-lining.left,
+.pcol-zip-board.is-closed .pcol-page-stack-edge.left,
+.pcol-zip-board.is-closed .pcol-sewn-gutter {
+  opacity: 0;
+}
+
+.pcol-zip-board.is-closed .pcol-board-half.right {
+  border-left: 4px solid rgba(0, 0, 0, 0.65);
+  border-radius: 10px 22px 22px 10px;
+}
+
+.pcol-zip-board.is-closed .pcol-zip-teeth-rim {
+  left: calc(50% - 2px);
+  border-radius: 12px 26px 26px 12px;
+}
+
+/* Inner 3D Book Stage */
+.pcol-book-stage {
   position: relative;
-  width: 44px;
-  height: 22px;
-  display: flex;
-  align-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
   z-index: 4;
 }
 
-.pcol-ring-metal {
-  display: block;
-  width: 42px;
-  height: 12px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 50%, #334155 100%);
-  border: 1px solid rgba(0, 0, 0, 0.5);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.55);
-  transform: translateX(4px);
-}
-
-.pcol-ring-hole {
+.pcol-inside-lining {
   position: absolute;
-  right: -6px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #020617;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(145deg, #0d1220, #060912);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(148, 163, 184, 0.32);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.35s ease;
 }
 
-.pcol-pocket-sheet {
-  padding: 18px;
-  border-radius: 16px;
-  background: linear-gradient(160deg, #0b0f18, #060911);
+.pcol-inside-lining.left {
+  left: 0;
+  border-radius: 14px 4px 4px 14px;
+}
+
+.pcol-inside-lining.right {
+  right: 0;
+  border-radius: 4px 14px 14px 4px;
+}
+
+/* Deep Sewn Center Book Gutter (Ringless!) */
+.pcol-sewn-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateZ(14px);
+  width: 34px;
+  z-index: 50;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.6) 38%,
+    rgba(0, 0, 0, 0.9) 50%,
+    rgba(0, 0, 0, 0.6) 62%,
+    transparent 100%
+  );
+}
+
+.pcol-sewn-gutter::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 3D Physical Turning Leaf (Anchored on Sewn Center Spine) */
+.pcol-zip-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.32, 0.08, 0.18, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.pcol-zip-leaf.is-interactive {
+  pointer-events: auto;
+}
+
+.pcol-stage.is-view-mode .pcol-zip-leaf.is-interactive {
+  cursor: grab;
+}
+
+.pcol-stage.is-view-mode .pcol-zip-leaf.is-interactive:active {
+  cursor: grabbing;
+}
+
+.pcol-zip-leaf.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.pcol-leaf-face {
+  position: absolute;
+  inset: 0;
+  transform-style: flat;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px 13px 13px 4px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #0c101b, #06080f);
   border: 1.5px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 2px 14px rgba(0, 0, 0, 0.72),
-    0 10px 24px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.72);
+  padding: 10px 10px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
+.pcol-leaf-face.front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.pcol-leaf-face.back {
+  transform: rotateY(180deg) translateZ(1px);
+  border-radius: 13px 4px 4px 13px;
+  padding: 10px 16px 10px 10px;
+}
+
+/* Leather Front Cover Leaf (Leaf 0 Front) */
+.pcol-leaf-face.is-leather-cover {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0) 0 0 / 5px 5px,
+    radial-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 0) 2.5px 2.5px / 5px 5px,
+    linear-gradient(155deg, var(--pcol-bg1), var(--pcol-bg2));
+  padding: 24px;
+  border: 2px solid var(--pcol-edge);
+  border-left: 6px solid rgba(0, 0, 0, 0.55);
+  border-radius: 8px 14px 14px 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.06),
+    inset 14px 0 24px rgba(0, 0, 0, 0.55);
+}
+
+.pcol-leaf-face.is-leather-cover::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--pcol-stitch);
+  pointer-events: none;
+}
+
+.pcol-cover-front-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+.pcol-cover-crest {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(252, 211, 77, 0.8);
+  background: linear-gradient(180deg, #ef4444 0 47%, #0f172a 47% 53%, #f8fafc 53% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.pcol-cover-crest-core {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fde68a;
+  border: 2px solid #020617;
+}
+
+.pcol-cover-series {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.78);
+}
+
+.pcol-cover-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pcol-cover-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.74);
+}
+
+.pcol-cover-open-cta {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(252, 211, 77, 0.55);
+  color: #fde68a;
+}
+
+.pcol-back-cover-lining {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: rgba(148, 163, 184, 0.42);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pcol-back-cover-lining small {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  opacity: 0.75;
+}
+
+/* Plastic Sleeve Glare, Spine Turn Shadow & Clickable Corner Curl */
+.pcol-leaf-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.02) 26%,
+    transparent 46%,
+    rgba(255, 255, 255, 0.06) 72%,
+    transparent 88%
+  );
+}
+
+.pcol-leaf-turn-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.14) 18%,
+    transparent 52%
+  );
+  opacity: 0.42;
+}
+
+.pcol-leaf-face.back .pcol-leaf-turn-shade {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.14) 18%,
+    transparent 52%
+  );
+}
+
+.pcol-corner-turn-btn {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border: none;
+  padding: 0;
+  z-index: 15;
+  cursor: pointer;
+  opacity: 0.48;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.pcol-corner-turn-btn.side-right {
+  right: 0;
+  background: linear-gradient(
+    315deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(148, 163, 184, 0.24) 48%,
+    transparent 52%
+  );
+  border-top-left-radius: 10px;
+}
+
+.pcol-corner-turn-btn.side-left {
+  left: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(148, 163, 184, 0.24) 48%,
+    transparent 52%
+  );
+  border-top-right-radius: 10px;
+}
+
+.pcol-corner-turn-btn:hover {
+  opacity: 1;
+  transform: scale(1.16);
+}
+
+/* Per-Sheet Meta Header inside each 3x3 Archival Page */
+.pcol-sheet-meta-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.pcol-sheet-meta-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.pcol-sheet-title-static {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcol-sheet-title-input {
+  width: 100%;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 7px;
+  outline: none;
+}
+
+.pcol-sheet-title-input:hover,
+.pcol-sheet-title-input:focus {
+  border-color: rgba(96, 165, 250, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pcol-sheet-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.pcol-sheet-val-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+.pcol-sheet-pg-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+.pcol-sheet-clear-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: rgba(220, 38, 38, 0.16);
+  color: #fca5a5;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pcol-sheet-clear-btn:hover {
+  background: rgba(220, 38, 38, 0.35);
+}
+
+/* 3x3 Archival Side-Loading Pocket Grid */
 .pcol-grid-3x3 {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 7px;
 }
 
-/* Individual Clear Side-Loading Pocket */
 .pcol-pocket {
   position: relative;
-  aspect-ratio: 0.72;
-  border-radius: 12px;
-  padding: 7px;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 8px;
+  padding: 4px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-.pcol-pocket.is-empty {
+.pcol-pocket.is-empty.is-editable {
   border-style: dashed;
   cursor: pointer;
 }
 
-.pcol-pocket.is-empty:hover {
-  border-color: rgba(96, 165, 250, 0.7);
+.pcol-pocket.is-empty.is-editable:hover {
+  border-color: rgba(96, 165, 250, 0.72);
   background: rgba(59, 130, 246, 0.08);
 }
 
-.pcol-pocket.is-filled {
-  cursor: grab;
-  background: rgba(15, 23, 42, 0.65);
+.pcol-pocket.is-empty.is-view-only {
+  border-color: rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.018);
+  cursor: inherit;
 }
 
-.pcol-pocket.is-filled:active {
+.pcol-pocket.is-filled {
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.pcol-pocket.is-filled.is-editable {
+  cursor: grab;
+}
+
+.pcol-pocket.is-filled.is-editable:active {
   cursor: grabbing;
+}
+
+.pcol-pocket.is-filled.is-view-only {
+  cursor: inherit;
 }
 
 .pcol-pocket.is-moving-source {
   border-color: #facc15;
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.42);
 }
 
 .pcol-pocket.is-move-dest {
   cursor: pointer;
-  border-color: rgba(96, 165, 250, 0.55);
+  border-color: rgba(96, 165, 250, 0.58);
 }
 
 .pcol-pocket.is-move-dest:hover,
 .pcol-pocket.is-drag-over {
   border-color: #34d399;
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.35);
-  transform: scale(1.015);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.42);
 }
 
 .pcol-pocket-gloss {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    128deg,
+    130deg,
     rgba(255, 255, 255, 0.13) 0%,
     rgba(255, 255, 255, 0.02) 26%,
-    transparent 45%,
-    rgba(255, 255, 255, 0.06) 72%,
-    transparent 86%
+    transparent 48%,
+    rgba(255, 255, 255, 0.06) 76%,
+    transparent 90%
   );
   pointer-events: none;
   z-index: 3;
@@ -11232,18 +11736,35 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   justify-content: center;
 }
 
-.pcol-pocket-card-wrap .pkm-card-wrap {
+.pcol-pocket-card-wrap .pkm-card-shell {
   width: 100%;
+  height: 100%;
   max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+
+.pcol-pocket-card-wrap .pkm-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.pcol-pocket-card-wrap .pkm-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .pcol-pocket-actions {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 4px;
+  right: 4px;
   z-index: 6;
   display: flex;
-  gap: 4px;
+  gap: 3px;
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -11255,15 +11776,16 @@ body:has(.series-popover-panel) .scroll-nav-fab {
 }
 
 .pcol-slot-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(15, 23, 42, 0.88);
+  background: rgba(15, 23, 42, 0.9);
   color: #f8fafc;
   display: grid;
   place-items: center;
   cursor: pointer;
+  padding: 0;
 }
 
 .pcol-slot-btn:hover,
@@ -11281,11 +11803,126 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  color: rgba(148, 163, 184, 0.68);
-  font-size: 0.74rem;
+  gap: 3px;
+  color: rgba(148, 163, 184, 0.65);
+  font-size: 0.68rem;
   font-weight: 700;
   text-align: center;
+}
+
+/* ==================== MOBILE RINGLESS VAULT-X ZIP SINGLE-PAGE FLIP ==================== */
+.pcol-mobile-zip-board {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 0.72 / 1;
+  border-radius: 20px;
+  padding: 12px 14px 12px 18px;
+  border: 2.5px solid #262e3e;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0) 0 0 / 5px 5px,
+    radial-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 0) 2.5px 2.5px / 5px 5px,
+    linear-gradient(155deg, var(--pcol-bg1), var(--pcol-bg2));
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 12px 0 20px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  color: #f8fafc;
+}
+
+.pcol-mobile-zip-board::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--pcol-stitch);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pcol-mobile-zip-board .pcol-zip-teeth-rim {
+  inset: -4px;
+  border-radius: 23px;
+}
+
+.pcol-mobile-zip-board .pcol-zip-pull-tab {
+  right: -11px;
+  width: 12px;
+  height: 32px;
+}
+
+.pcol-mobile-zip-board .pcol-page-stack-edge.right {
+  right: 8px;
+  top: 16px;
+  bottom: 16px;
+  width: 7px;
+}
+
+/* Deep Ringless Sewn Left Spine Gutter on Mobile (ZERO Metal Rings!) */
+.pcol-mobile-sewn-gutter {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 14px;
+  width: 20px;
+  z-index: 45;
+  pointer-events: none;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.42) 48%,
+    transparent 100%
+  );
+}
+
+.pcol-mobile-sewn-gutter::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 3px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pcol-mobile-sheets-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  z-index: 4;
+}
+
+.pcol-mobile-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.64s cubic-bezier(0.3, 0.08, 0.16, 1), opacity 0.42s ease;
+  will-change: transform, opacity;
+}
+
+.pcol-mobile-leaf.is-dragging {
+  transition: none;
+}
+
+.pcol-mobile-leaf .pcol-leaf-face {
+  border-radius: 6px 13px 13px 6px;
+  padding: 9px 9px 9px 14px;
+}
+
+.pcol-mobile-leaf-back {
+  background: linear-gradient(145deg, #090d17, #04060b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(148, 163, 184, 0.28);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
 
 .pcol-binder-footer {
@@ -11293,7 +11930,7 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   z-index: 2;
   text-align: center;
   font-size: 0.74rem;
-  color: rgba(203, 213, 225, 0.65);
+  color: var(--text-muted);
 }
 
 /* Add Card Picker Modal */
@@ -11371,75 +12008,39 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   text-overflow: ellipsis;
 }
 
-/* Mobile Responsive 3x3 Binder (keeps authentic 3x3 layout even on phones!) */
-@media (max-width: 720px) {
-  .pcol-pages-pills {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .pcol-binder-book {
-    padding: 14px 10px 12px;
-    border-radius: 18px;
-  }
-
-  .pcol-binder-book::before {
-    inset: 6px;
-    border-radius: 13px;
-  }
-
-  .pcol-binder-header {
-    padding: 0 4px;
-  }
-
-  .pcol-binder-spread {
-    grid-template-columns: 18px 1fr;
-    gap: 4px;
-  }
-
-  .pcol-ring-unit {
-    width: 22px;
-  }
-
-  .pcol-ring-metal {
-    width: 22px;
-    height: 8px;
-    transform: translateX(2px);
-  }
-
-  .pcol-ring-hole {
-    width: 7px;
-    height: 7px;
-    right: -4px;
-  }
-
-  .pcol-pocket-sheet {
-    padding: 8px;
-    border-radius: 12px;
+/* Mobile Compact Tweaks */
+@media (max-width: 767px) {
+  .pcol-toolbar {
+    padding: 10px 12px;
   }
 
   .pcol-grid-3x3 {
-    gap: 6px;
+    gap: 5px;
   }
 
   .pcol-pocket {
     padding: 3px;
-    border-radius: 8px;
+    border-radius: 7px;
   }
 
-  .pcol-pocket-actions {
+  .pcol-stage.is-edit-mode .pcol-pocket-actions {
     opacity: 1;
     top: 3px;
     right: 3px;
     gap: 2px;
   }
 
+  .pcol-stage.is-view-mode .pcol-pocket-actions {
+    display: none;
+  }
+
   .pcol-slot-btn {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
   }
 
   .pcol-empty-pocket-cta {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     gap: 2px;
   }
 
