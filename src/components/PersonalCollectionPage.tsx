@@ -503,6 +503,14 @@ export function PersonalCollectionPage({
       return
     }
 
+    // Prevent browser text highlighting & native image drag while grabbing a page!
+    e.preventDefault()
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // Ignore capture failure
+    }
+
     desktopDragSessionRef.current = {
       leafIdx,
       baseTurned: isTopLeft,
@@ -522,13 +530,8 @@ export function PersonalCollectionPage({
     const dy = e.clientY - sess.startY
 
     if (!sess.engaged) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 0.8) return
+      if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy) * 0.65) return
       sess.engaged = true
-      try {
-        sess.targetEl?.setPointerCapture(sess.pointerId)
-      } catch {
-        // Ignore capture failure
-      }
     }
 
     const stageW = desktopStageRef.current?.getBoundingClientRect().width ?? 820
@@ -551,18 +554,19 @@ export function PersonalCollectionPage({
     if (!sess) return
     desktopDragSessionRef.current = null
 
+    try {
+      sess.targetEl?.releasePointerCapture(e.pointerId)
+    } catch {
+      // Ignore
+    }
+
     if (sess.engaged) {
-      try {
-        sess.targetEl?.releasePointerCapture(e.pointerId)
-      } catch {
-        // Ignore
-      }
       suppressClickUntilRef.current = Date.now() + 260
       setDesktopDrag(null)
 
-      if (!sess.baseTurned && sess.lastAngle < -42 && desktopSpread < 5) {
+      if (!sess.baseTurned && sess.lastAngle < -26 && desktopSpread < 5) {
         goToDesktopSpread(desktopSpread + 1)
-      } else if (sess.baseTurned && sess.lastAngle > -138 && desktopSpread > 0) {
+      } else if (sess.baseTurned && sess.lastAngle > -154 && desktopSpread > 0) {
         goToDesktopSpread(desktopSpread - 1)
       }
       return
@@ -585,6 +589,10 @@ export function PersonalCollectionPage({
     const target = e.target as HTMLElement | null
     if (target?.closest('input, button, .pcol-slot-btn, .pcol-corner-turn-btn')) return
 
+    if (e.pointerType === 'mouse') {
+      e.preventDefault()
+    }
+
     mobileDragSessionRef.current = {
       direction: null,
       leafIdx: activePage,
@@ -604,7 +612,7 @@ export function PersonalCollectionPage({
     const dy = e.clientY - sess.startY
 
     if (!sess.engaged) {
-      if (Math.abs(dx) < 20) return
+      if (Math.abs(dx) < 14) return
       if (Math.abs(dy) * 1.15 > Math.abs(dx)) {
         // User is scrolling vertically — cancel horizontal flip gesture
         mobileDragSessionRef.current = null
@@ -652,9 +660,9 @@ export function PersonalCollectionPage({
       suppressClickUntilRef.current = Date.now() + 260
       setMobileDrag(null)
 
-      if (sess.direction === 'next' && sess.lastAngle < -36 && activePage < BINDER_PAGE_COUNT - 1) {
+      if (sess.direction === 'next' && sess.lastAngle < -26 && activePage < BINDER_PAGE_COUNT - 1) {
         goToMobilePage(activePage + 1)
-      } else if (sess.direction === 'prev' && sess.lastAngle > -122 && activePage > 0) {
+      } else if (sess.direction === 'prev' && sess.lastAngle > -132 && activePage > 0) {
         goToMobilePage(activePage - 1)
       }
     }
@@ -734,7 +742,10 @@ export function PersonalCollectionPage({
                 draggable={Boolean(card) && canEdit}
                 onClick={() => handleSlotClick(pageIdx, slotIdx)}
                 onDragStart={(e) => {
-                  if (!card || !canEdit) return
+                  if (!card || !canEdit) {
+                    e.preventDefault()
+                    return
+                  }
                   setDragSource({ page: pageIdx, slot: slotIdx })
                   e.dataTransfer.effectAllowed = 'move'
                   e.dataTransfer.setData('text/plain', `${pageIdx}:${slotIdx}`)
@@ -781,8 +792,9 @@ export function PersonalCollectionPage({
                       <div className="pcol-pocket-actions">
                         <button
                           type="button"
-                          className="pcol-slot-btn"
+                          className="pcol-slot-btn is-inspect"
                           title="Inspect 3D Card"
+                          onPointerDown={(e) => e.stopPropagation()}
                           onClick={(e) => {
                             e.stopPropagation()
                             onInspectCard(card)
@@ -1229,6 +1241,9 @@ export function PersonalCollectionPage({
                     style={{
                       transform: `rotateY(${angle.toFixed(1)}deg)`,
                       zIndex,
+                    }}
+                    onDragStart={(e) => {
+                      if (!canEdit) e.preventDefault()
                     }}
                     onPointerDown={(e) => handleDesktopLeafPointerDown(e, leafIdx)}
                     onPointerMove={handleDesktopLeafPointerMove}

@@ -11073,7 +11073,30 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   align-items: center;
   padding: 6px 14px 16px;
   user-select: none;
+  -webkit-user-select: none;
   overflow: hidden;
+}
+
+.pcol-stage.is-view-mode .pcol-book-viewport,
+.pcol-stage.is-view-mode .pcol-book-viewport * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pcol-stage.is-view-mode .pcol-pocket-card-wrap {
+  pointer-events: none;
+}
+
+.pcol-stage.is-view-mode .pcol-pocket-actions {
+  pointer-events: auto;
+  z-index: 16;
+}
+
+.pcol-zip-leaf.is-dragging .pcol-pocket-actions,
+.pcol-mobile-leaf.is-dragging .pcol-pocket-actions {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .pcol-book-viewport.is-mobile {
@@ -12031,7 +12054,10 @@ body:has(.series-popover-panel) .scroll-nav-fab {
   }
 
   .pcol-stage.is-view-mode .pcol-pocket-actions {
-    display: none;
+    opacity: 0.78;
+    top: 3px;
+    right: 3px;
+    gap: 2px;
   }
 
   .pcol-slot-btn {
